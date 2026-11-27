@@ -56,6 +56,16 @@ cannot reach it; they log to the CLAUDE.md files only.
 - Routine code edits, small bug fixes, and content that follows an existing pattern in this repo don't
   need this — use judgement, and when unsure, research.
 
+## Meta ads — the work lives outside this repo
+Before any Meta/Facebook/Instagram ad work, read
+**`/Users/vaidikpatel/Downloads/Home/Num Nums Bakery/Meta Ads/CONTEXT.md`**: settled facts,
+the conflicts it settles (they override the ad skills), tool status, the current job.
+- Ad files (footage, renders, research) live in that folder, **never in this repo**, so
+  no video is ever committed or auto-pushed. Do not recreate an `Ads/` or `ads/` folder here.
+- Ad decisions are logged in that CONTEXT.md plus the AI Brain, not in this file.
+- Website facts an ad repeats (prices, hours, notice period, guarantee) still come from
+  this repo; if one changes, update CONTEXT.md in the same pass.
+
 ## Project Overview
 Static multi-page HTML site for Num Nums Bakery (100% eggless cakes + Indian sweets, Sydney).
 No bundler/framework for the main site — `index.html`, `cakes.html`, `order.html`, `about.html`,
@@ -556,8 +566,13 @@ could not see from outside the repo. The research and the parked items are in
   confirms a certification.
 - **AggregateRating sits on the Riverstone Bakery node only.** 4.6 is
   Riverstone's Google rating; it was also on the Harris Park node (2026-11-01).
-  The `reviewCount: 50` is unsourced: replace it with the number read off the
-  profile, never an estimate.
+  **Read off both profiles 2026-11-21: Harris Park 4.2★ / 666 reviews,
+  Riverstone 4.6★ / 88.** `reviewCount` is now 88 (it was an unsourced 50), and
+  the visible "50+ Google reviews" became **"Riverstone 4.6 (88) · 750+ Google
+  reviews"**. The rule: **a rating always sits next to its own shop and count**
+  — "4.6" alone, beside a total that is mostly Harris Park's 4.2, overstates the
+  business (ACL s18), and five gold stars never sit beside a bare count. Re-read
+  both profiles before changing any figure; never round up past what they show.
 - **Logos shown at 56px or less use `Logo_TParent_56.webp` (4KB), not
   `Logo_TParent.png` (1.6MB).** Same artwork. Every page loaded the 1.6MB file
   twice for a 48px circle until 2026-11-01. Keep the PNG for JSON-LD `logo` and large uses.
