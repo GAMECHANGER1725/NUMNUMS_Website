@@ -1,4 +1,4 @@
-Version 3 · Updated 2026-11-21 · Master copy: local folder (this repo, `main`)
+Version 4 · Updated 2026-12-01 · Master copy: local folder (this repo, `main`)
 
 # Num Num's Bakery website — context (READ THIS FIRST)
 
@@ -150,6 +150,9 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | `/shop` is still `noindex` (`shop-app/app/layout.tsx`) and missing from the sitemap, though live since 2026-10-13. Flip it + add to sitemap/`llms.txt`? (found 2026-11-21) | Vaidik | SEO, the only page that takes money | after 8 Dec |
 | Re-run the AI test for the failed questions (Indian sweets, wedding, Jain, Diwali, "tell me about Num Num's") + Perplexity, Copilot, AI Overview | Vaidik | complete baseline | 2026-12-08 |
 | Every `.md` in the repo root is publicly fetchable (`noindex` only, netlify.toml). Accept, or block internal paths? | Vaidik | privacy of strategy docs | open |
+| 146 posts cite "Num Num's internal order data 2025-26" with percentages (only 19 orders are sourced). Verify against Supabase or strip? (found 2026-12-01) | Vaidik | never-invent-evidence rule, trust | 2026-12-08 review |
+| Cupcakes: 46 posts mention them and some say we make them; `ops/catalog.mjs` has none. Do we sell them? (found 2026-12-01) | Vaidik | honest copy | open |
+| Which Instagram/Facebook handles are real (`numnumsbakery` + `Numnumsbakeryharrispark`, or `numnums.bakery` + `numnumsbakery`)? (found 2026-12-01) | Vaidik | schema sameAs | open |
 
 ## Ideas parking lot (never in the plan until chosen)
 - Popup concepts not chosen 2026-10-08: "spin for a flavour", "how many are you feeding".
@@ -172,3 +175,4 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | AI-visibility baseline; review counts sourced and ratings labelled per shop; WhatsApp review asks per shop in ops; "How did you hear about us?" on cart + `/order` | AI-SEO video, Vaidik: "do all 4" | Vaidik |
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
+| 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
