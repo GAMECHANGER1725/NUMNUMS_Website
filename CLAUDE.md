@@ -596,6 +596,25 @@ Fix plan: `plans/SEO Fix Plan — 2026-10.md`. Evidence: `seo-baseline/2026-11-0
   weaker than it is. The fix is a recrawl: Search Console URL Inspection →
   Request indexing on `/cakes`. The API cannot request indexing for this.
 
+### Factual fixes from the 1 Dec 2026 SEO routine
+- **CSP `frame-src` must allow YouTube** (`www.youtube.com`, `www.youtube-nocookie.com`).
+  76 blog posts embed `youtube.com/embed` iframes and the live header blocked every one
+  (blank boxes) until 2026-12-01. Any new embed origin goes into `frame-src`, not only
+  `script-src`/`connect-src`.
+- **Riverstone is daily 9am–6:30pm** (`ops/catalog.mjs`). Three posts still said 8pm
+  weekdays / 7pm weekends. Before writing hours, grep `Riverstone[^<]{0,60}(7|8) ?pm`.
+- **The Harris Park schema node carries no `review` array.** Three Review items with no
+  `aggregateRating` were a Search Console rich-result ERROR, and the reviewer names were
+  not on the page. Do not add 4.2 AggregateRating there instead: the rating stays
+  Riverstone-only (rule above). Ratings in copy say which shop: "4.6 at Riverstone".
+- **llms.txt must mention the online shop** (50% deposit, balance at collection). It said
+  there was no self-serve store, six weeks after `/shop` went live. Do not add the `/shop`
+  URL to it while `/shop` is still noindex.
+- **Open, owner's call, not to be fixed by a routine:** 146 posts cite "Num Num's internal
+  order data 2025-26" with percentages, and 49 posts show "[Personal Experience]" /
+  "[Original Data]" labels (mandated by `skills/blog-write/SKILL.md`). See
+  `SEO/GSC-Analysis/01-12-2026-GSC-Analysis.txt` N2–N3.
+
 ## Anti-Repetition (blog + GBP)
 Repetition is the #1 recurring failure on this project. Before writing anything:
 - **Blog:** `ls blog/` first. Never write a post for a suburb that already has one. Read `blog/topic-ledger.md` before picking a topic — it replaces the old "check the last 10 posts" grep as of 2026-09-01, after the prior calendar-driven process produced 359 posts with no demand validation and real cannibalization (see `blog-cluster-report.md` / `blog-gsc-per-page.md` in the repo root). Topic selection rules live in `skills/blog-write/SKILL.md`'s "Topic selection" checklist item — a topic must come from an open ledger gap or a GSC-validated query, never a fixed calendar.

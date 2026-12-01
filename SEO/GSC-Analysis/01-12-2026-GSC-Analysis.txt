@@ -1,0 +1,791 @@
+================================================================================
+NUM NUM'S BAKERY - SEO / GSC / GA4 MONTHLY ANALYSIS
+================================================================================
+RUN_DATE: 2026-12-01
+RUN_TYPE: NumNums-SEO-Monthly, unattended automated routine
+SITE: https://numnumsbakery.com.au
+BUSINESS: Num Num's Bakery (GNT Ventures Pty Ltd). 100% eggless bakery, Sydney NSW.
+  Custom eggless cakes and Indian sweets ONLY - no snacks, no savoury, no egg products.
+  PICKUP ONLY, no delivery. Not halal-certified. Two shops: Harris Park (Shop 1, 96-98
+  Wigram Street, Harris Park NSW 2150, daily 11:00-22:00) and Riverstone (Shop 8,
+  Riverstone Shopping Centre, Riverstone NSW 2765, daily 09:00-18:30).
+REPO: GAMECHANGER1725/NUMNUMS_Website
+BRANCH THIS RUN PUSHED TO: claude/sleepy-feynman-yznqzi
+REPO STATE AT START: synced to origin/main @ b3392c9 (git pull --rebase clean)
+REPORT PERIOD: November 2026 (the complete prior month), plus rolling windows below.
+
+RUN CONSTRAINT (from CLAUDE.md, overrides the routine's "apply every fix"):
+  "No structural SEO changes until the 8 Dec 2026 read ... The 1 Dec SEO routine
+  reports; it does not restructure. Factual fixes are still fine." Google's November
+  2026 core update began 2026-11-10 and the 12-Nov merge work went live 2026-11-18.
+  This run therefore applied ONLY factual/correctness fixes. Every structural finding
+  (retitles, merges, consolidation, new links/pages, template changes) is listed under
+  DEFERRED in FIXES_APPLIED and in RECOMMENDATIONS for the 8 Dec read.
+
+HOW TO READ THIS FILE
+  Every number carries its window label and unit. clicks/impressions = Google Search
+  Console web search. sessions = GA4. position = average position, LOWER IS BETTER, so
+  a POSITIVE delta is a WORSENING. ctr is already a percentage (1.58 = 1.58%).
+  GSC totals are summed from date-dimension rows; position = impression-weighted mean of
+  daily positions (same basis as prior runs). NO DATA = not obtainable; nothing estimated.
+  GSC query-dimension rows omit anonymised queries: query rows cover 356 of 733 w28 clicks.
+
+--------------------------------------------------------------------------------
+DATA_SOURCES
+--------------------------------------------------------------------------------
+GSC: Search Console Search Analytics API, property sc-domain:numnumsbakery.com.au, via
+     skills/seo-audit/scripts/gsc_query.py with explicit --start-date/--end-date, service
+     account. WORKED for all 9 windows x (date, query, page, desktop, mobile, tablet,
+     AUS, country) + query x page and page x device for w7/w7prev/w28/w28prev.
+GA4: property 531794710. ga4_report.py run for all 4 report types x --days 7/28/91/181/365
+     (WORKED; it only takes --days ending today and filters to Organic Search). The
+     explicit-date windows and CHANNEL/AUDIENCE/EVENT tables were pulled with a direct
+     GA4 Data API v1beta call on the same credentials (google_report.py has no broader
+     report). Nothing under skills/seo-audit/ was changed.
+SERVICE ACCOUNT: num-nums-bakery-seo@central-splice-311105.iam.gserviceaccount.com,
+     decoded from GOOGLE_SA_JSON_B64 to /tmp (outside repo), chmod 600, deleted at end.
+google_auth.py --check output, verbatim:
+     Credential Tier: 2 -- Full (API key + Service Account + GA4)
+       [OK] PageSpeed Insights v5
+       [OK] Chrome UX Report (CrUX) API
+       [OK] CrUX History API
+       [OK] Google Search Console API
+       [OK] Google Indexing API v3
+       [OK] GA4 Data API v1beta
+     NOTE: --check says CrUX [OK]; real CrUX API calls returned 403 again (F1). CrUX field
+     data embedded in PSI responses DID come through this run.
+LIVE CRAWL: WORKED. curl -sI https://numnumsbakery.com.au -> HTTP/2 200. All 226 sitemap
+     URLs return 200 live, no redirects. Live robots.txt, sitemap.xml, llms.txt = disk.
+PAGESPEED INSIGHTS v5: WORKED, 8 URLs mobile + homepage desktop; PSI-embedded CrUX p75.
+URL INSPECTION API: see GSC_INDEXATION.
+BACKLINKS: Tier 0 (no Moz/Bing API keys). Common Crawl only: domain not in crawl.
+WINDSOR.AI: not used (retired 2026-09).
+
+--------------------------------------------------------------------------------
+WINDOW_BOUNDARIES (explicit ISO dates)
+--------------------------------------------------------------------------------
+GSC lags ~3 days. Rolling windows anchored at today-3 = 2026-11-28.
+  w7       2026-11-22 .. 2026-11-28   (current 7 days)
+  w7prev   2026-11-15 .. 2026-11-21   (previous 7 days)
+  w28      2026-11-01 .. 2026-11-28   (current 28 days)
+  w28prev  2026-10-04 .. 2026-10-31   (previous 28 days)
+  w3mo     2026-08-30 .. 2026-11-28   (91 days)
+  w6mo     2026-06-01 .. 2026-11-28   (181 days)
+  w12mo    2025-11-29 .. 2026-11-28   (365 requested; GSC data starts 2026-05-28 -> 185 data-days)
+  nov2026  2026-11-01 .. 2026-11-30   (calendar month; GSC returned 29 data-days)
+  oct2026  2026-10-01 .. 2026-10-31   (calendar month, comparison)
+GA4 uses the SAME explicit dates. ga4_report.py --days runs end today (2026-11-30 or
+  2026-12-01) and are approximations; they are NOT used in the tables below.
+
+MEASUREMENT WARNINGS
+W1. No year-on-year or seasonality claim possible until ~2027-05 (GSC starts 2026-05-28).
+W2. CONFOUND: Google's November 2026 core update (from 2026-11-10, ~2 weeks) and the
+    12-Nov merge round (live 2026-11-18) both sit inside w28. Position moves this month
+    cannot be attributed to either alone. That is why CLAUDE.md froze structural work.
+W3. IMPRESSIONS ARE INFLATED BY NON-COMMERCIAL QUERIES. +15,588 impressions MoM, of which
+    ~3,061 are three diet queries on /blog/are-eggless-cakes-healthy ("is egg free diet
+    safe" 2,007 impr pos 9.4, 0 clicks) and +2,120 are foreign (India, UAE). Do not read
+    the impression rise as demand growth. Non-branded clicks only rose 168 -> 182.
+
+--------------------------------------------------------------------------------
+PRIOR_RUN_BACKLOG
+--------------------------------------------------------------------------------
+OPEN SEO PRs FROM PRIOR RUNS OF THIS MONTHLY ROUTINE: 0
+  The August backlog (#56, #62, #69, #74, #79) is all CLOSED, unmerged (verified via REST:
+  state=closed, merged=false for each). Trend: 0 -> 0. Last month's PR #130 was merged
+  (commit 5274ce9 on main).
+OTHER OPEN SEO PR: #135 "SEO loop 2026-11-12: snippets, round 3 merges, internal links
+  (LOOP-BACKLOG A-E)", opened 2026-11-12 (19 days old), ready-for-review, NOT merged.
+  Not created by this routine; not touched. Its "round 3 merges" are structural and fall
+  under the 8 Dec freeze - owner should decide it at the 8 Dec read.
+OPEN PRs IN THE REPO OVERALL: ~125 (REST, state=open). ~120 are "GBP Harris Park|Riverstone:
+  queue post <date>" drafts (#37 .. #150), still accumulating ~2/day. Owner attention.
+
+--------------------------------------------------------------------------------
+SEO_AUDIT_SCORE
+--------------------------------------------------------------------------------
+METHOD: `seo-audit` project skill invoked by name. 10 specialist agents in parallel:
+  seo-technical, seo-content, seo-schema, seo-sitemap, seo-performance, seo-geo,
+  seo-local, seo-google, seo-sxo (also ran the seo-cluster analysis), seo-backlinks.
+  Excluded per routine: seo-visual, screenshots/, PDF. Excluded as inapplicable:
+  seo-ecommerce (enquiry-led site; /shop noindex), seo-maps + seo-dataforseo (no
+  DataForSEO MCP), seo-drift (no baseline). Images scored by a programmatic pass over all
+  1,418 <img> tags (no dedicated agent). Scored with the skill's Scoring Weights table.
+
+OVERALL: 85/100 post-fix   (83/100 pre-fix measured this run)
+PREVIOUS RUN (01-11-2026): 86/100 post-fix
+DELTA vs LAST RUN: -1. Not a real regression signal: Content Quality was scored stricter
+  this month (the agent found 146 posts citing unverifiable "internal order data" and
+  visible "[Personal Experience]" template labels, both present last month too).
+  Performance lab mean 85 -> 82 is within single-run PSI noise.
+
+PER-CATEGORY (weight | pre-fix | post-fix | basis)
+  Technical SEO        22% | 90 | 92 | live crawl (226 URLs, headers) + local files (553 redirects)
+  Content Quality      23% | 71 | 73 | local file analysis (221 posts + 7 core pages, programmatic)
+  On-Page SEO          20% | 90 | 90 | local file analysis (228 pages)
+  Schema / Structured  10% | 88 | 92 | local file analysis (230 JSON-LD blocks, 567 entity nodes)
+  Performance (CWV)    10% | 82 | 82 | PSI v5 LAB, mobile mean of 8 URLs; field p75 from PSI-embedded
+                                       CrUX is all-green (LCP 0.86s origin); direct CrUX API 403.
+  AI Search Readiness  10% | 78 | 80 | local file analysis + live robots/llms.txt
+  Images                5% | 85 | 85 | local file analysis (1,418 <img>: 100% alt attr, 16% alt="",
+                                       99% width+height, 82% webp, 1 local file >400KB)
+  WEIGHTED TOTAL           | 83.2 | 84.7 -> 83 and 85
+
+SUPPLEMENTARY (diagnostic, excluded from the weighted total):
+  Sitemap integrity      97/100  local + live (last month 96)
+  Local SEO              82/100  local files (last month 66; different agent rubric)
+  SXO / page-type fit    52/100  GSC query x page (last month 58)
+  Topic cluster health   61/100  local link graph (last month 52)
+  Indexation             see GSC_INDEXATION
+  Backlinks              N/A     Tier 0, no link data; not guessed
+
+--------------------------------------------------------------------------------
+FIXES_APPLIED  (file | change | audit severity | verification)
+--------------------------------------------------------------------------------
+Verification for every file below (programmatic, no screenshots): `node serve.mjs`,
+curl HTTP 200 on every changed URL; changed text grepped present in served HTML; every
+JSON-LD block on every changed page parses and still carries the Wikidata sameAs;
+0 single-quoted style=/on*= attributes in the diff; netlify.toml parses (tomllib, 553
+redirects); sitemap.xml well-formed, 226 <loc> = 220 posts + /blog/ + 5 static pages;
+`node verify-blog.mjs` -> "all blog invariants hold". Nothing reverted.
+
+netlify.toml | CSP frame-src += https://www.youtube.com https://www.youtube-nocookie.com. 76 blog posts embed youtube.com/embed iframes; the live CSP header blocked them (blank boxes) | High (technical) | PASS (toml parses; goes live only on publish)
+blog/same-day-cake-sydney.html | Riverstone hours "Mon-Fri until 8pm, Sat-Sun until 7pm" -> "daily 9am-6:30pm" (ops/catalog.mjs) | High (content) | PASS 200
+blog/eggless-cakes-yalda-night-sydney.html | 5 wrong Riverstone closing times (8pm/7pm) -> 6:30pm daily, incl. FAQ JSON-LD | High (content) | PASS 200, JSON-LD parses
+blog/eggless-cakes-karwa-chauth-sydney.html | "Riverstone closes at 7 pm on weekends" -> "6:30 pm daily" | High (content) | PASS 200
+blog/eggless-cake-for-vegetarians-sydney.html | "Delivery may be available for select occasions" -> "We are pickup only - we do not deliver."; unqualified 4.6 rating x2 -> removed / "at the Riverstone shop"; "Seven years of customer reviews" -> "Years of" (founding year unresolved); Bakery nodes given Instagram/Facebook sameAs | High/Medium/Low (content, local, schema) | PASS 200
+blog/eggless-cakes-eid-ul-adha-sydney.html | "no need to wait for a delivery window" -> "at a time you choose" | High (content) | PASS 200
+blog/eggless-cake-for-pooja-sydney.html | "4.6-star Google rating" -> "(Riverstone)" | Medium (local) | PASS 200
+llms.txt | Ordering section said "does not currently sell online via a self-serve store" and "a deposit may be requested" - false since /shop went live 2026-10-13 with a 50% deposit; rewritten. /shop URL NOT added (still noindex, owner decision). "Order Online" label -> "Custom Cakes (order form)" | High/Medium (geo) | PASS 200
+indian-sweet.html | removed schema.org/HalalDiet from 2 Product suitableForDiet arrays (we are not halal-certified) | Low (schema) | PASS 200, JSON-LD parses
+blog/eggless-cake-delivery-sydney.html | wrong social handles instagram.com/numnums.com.au + facebook.com/numnum.com.au (schema + footer) -> the site-majority handles | Medium (schema) | PASS 200
+locations.html | removed the 3-item Review array from the #harrispark Bakery node: GSC URL Inspection reports a rich-result ERROR "Multiple reviews without aggregateRating object"; the reviewer names appear nowhere in visible page copy (self-serving markup), and CLAUDE.md keeps AggregateRating on Riverstone only, so adding one was not an option. Riverstone node unchanged | Medium (google) | PASS 200, JSON-LD parses, Wikidata sameAs present, 1 aggregateRating (Riverstone)
+blog/{eggless-cake-bulk-order,eggless-cakes-retirement,same-day-cake,eggless-cake-for-pregnancy,eggless-cake-for-toddlers,eggless-cakes-auburn,eggless-cakes-carlingford,how-to-design-birthday-cake}-sydney*.html | 16 Bakery nodes whose sameAs held only Wikidata given the Instagram + Facebook URLs (Wikidata kept) | Medium (schema) | PASS 200, JSON-LD parses
+
+FINDINGS NOT REPRODUCED (no change needed):
+  "21 Article authors lack url" (schema) - re-scan: 0 Article/BlogPosting authors without url.
+  "228 img lack alt" (content) - re-scan: 0 <img> without alt; the 228 are alt="".
+
+DEFERRED - STRUCTURAL, frozen until the 2026-12-08 read (CLAUDE.md):
+  D1 consolidate "eggless cake(s) near me / sydney" onto one owner (SXO F1/F2)
+  D2 point Indian-sweet queries at /indian-sweet (SXO F3)
+  D3 8 titles >60 chars incl. locations (68), eggless-chocolate-cake-sydney (70)
+  D4 internal links: 5 posts with no money link, 37-40 near-orphans, /locations links 0 posts
+  D5 visible "Updated" date on posts (template); tables + answer-first openers on top pages
+  D6 site-wide "48 hours" -> "2 days' notice" (~1,000 strings, 214 files; stricter than rule, not harmful)
+  D7 stale "In 2025" framing (114 hits, manual)
+  D8 Tailwind CDN -> compiled /style.css (3 posts flagged by technical, ~240 by performance); needs visual QA
+  D9 /order TBT 590ms / LCP 3.9s lab; /about TBT 420ms
+  D10 heading-level skips on 7 pages; about.html 743 words, no Person schema; no post bylines
+
+--------------------------------------------------------------------------------
+NON_CODE_ACTIONS (a human must do these; ranked)
+--------------------------------------------------------------------------------
+N1. PUBLISH this build in the Netlify UI (auto-publish OFF). The YouTube CSP fix, the
+    Riverstone hours and the delivery wording are live errors until then.
+N2. DECIDE ON INVENTED-LOOKING "INTERNAL ORDER DATA" (CRITICAL, trust). 146 posts cite
+    "Num Num's internal order data 2025-26" with percentages/charts (e.g. "64% of red
+    velvet orders choose cream cheese"). The only sourced order sample is 19 orders.
+    CLAUDE.md: never invent evidence. Either verify each figure against Supabase `orders`
+    or delete the figures. Not auto-fixed: 146 earning pages mid-core-update, and the
+    truth needs data this routine cannot see.
+N3. DECIDE ON VISIBLE "[Personal Experience]" / "[Original Data]" / "[Unique Insight]"
+    LABELS (109 labels, 49 posts). They are mandated by skills/blog-write/SKILL.md, which
+    belongs to the blog routine; the labels assert first-hand evidence. Owner call.
+N4. CUPCAKES: 46 posts mention them; eggless-cupcakes-sydney, eggless-cupcakes-kids-
+    birthday-party-sydney and index.html:1337 say we make them; ops/catalog.mjs has none.
+    Confirm whether cupcakes are sold.
+N5. Confirm the real social handles: ~26 nodes still use instagram.com/numnums.bakery +
+    facebook.com/numnumsbakery vs the majority instagram.com/numnumsbakery +
+    facebook.com/Numnumsbakeryharrispark. Then normalise.
+N6. locations.html shows "Factory, 10-12A Wingate Road, Mulgrave NSW 2756" as a third
+    location card with a Maps link (lines ~728-740, 836). Label it "production kitchen,
+    not open to the public" or remove it - a third NAP confuses GBP matching.
+N7. 12 remaining Review nodes (Riverstone node on locations.html/index.html and others)
+    carry named authors and 2024-25 dates not shown on the page; confirm they are real
+    Google reviews, else remove (the 3 on the Harris Park node were removed this run).
+N8. Enable the Chrome UX Report API on the GOOGLE_API_KEY's Cloud project (403 again).
+N9. Add Moz + Bing Webmaster API keys for backlink data (Bing WMT set up 2026-11-21).
+N10. Search Console: request indexing for /cakes (still 1,851 impr in w28, pos 18.2;
+    see GSC_INDEXATION) - already an open item for after 8 Dec.
+N11. Decide PR #135 (round 3 merges) at the 8 Dec read; decide /shop noindex then too.
+N13. Search Console: resubmit sitemap.xml (last submitted 2026-10-10) and remove the legacy
+    sitemap_index.xml entry (2025-10-10, 3 warnings).
+N12. .design-pickup/*.dc.html says "4.6 - 50+ Google reviews" (stale) and is publicly
+    fetchable; review/ is indexable and not in the sitemap. Decide both.
+
+--------------------------------------------------------------------------------
+GSC_TOTALS  (window | data-days | clicks | impressions | ctr_% | avg_position)
+--------------------------------------------------------------------------------
+w7      | 7   | 184   | 11,611  | 1.58 | 11.46
+w7prev  | 7   | 169   | 10,034  | 1.68 | 10.90
+w28     | 28  | 733   | 46,448  | 1.58 | 10.40
+w28prev | 28  | 723   | 30,860  | 2.34 | 10.02
+w3mo    | 91  | 2,414 | 114,111 | 2.12 | 10.44
+w6mo    | 181 | 4,394 | 184,910 | 2.38 | 10.82
+w12mo   | 185 | 4,451 | 186,070 | 2.39 | 10.84
+nov2026 | 29  | 761   | 48,007  | 1.59 | 10.48
+oct2026 | 31  | 779   | 33,848  | 2.30 | 10.05
+
+--------------------------------------------------------------------------------
+GSC_WOW (w7 vs w7prev)
+--------------------------------------------------------------------------------
+clicks       184 vs 169       | +15    | +8.9%
+impressions  11,611 vs 10,034 | +1,577 | +15.7%
+ctr_%        1.58 vs 1.68     | -0.10pp
+position     11.46 vs 10.90   | +0.56 (WORSE)
+READ: last two days of w7 (11-27, 11-28) averaged pos 13.8 vs ~10.4 earlier - the core
+  update tail. Clicks held.
+
+--------------------------------------------------------------------------------
+GSC_MOM (w28 vs w28prev)
+--------------------------------------------------------------------------------
+clicks       733 vs 723       | +10     | +1.4%
+impressions  46,448 vs 30,860 | +15,588 | +50.5%
+ctr_%        1.58 vs 2.34     | -0.76pp
+position     10.40 vs 10.02   | +0.38 (WORSE)
+CALENDAR: Nov 761 clicks / 29 days = 26.2/day vs Oct 779 / 31 = 25.1/day (+4.4%).
+READ: clicks flat; impressions +50% are mostly informational/foreign (W3), so CTR fell.
+  The commercial head terms collapsed (see GSC_QUERY_MOVERS) while branded held.
+
+--------------------------------------------------------------------------------
+GSC_BY_DEVICE  (window | device | clicks | impr | ctr_% | pos)
+--------------------------------------------------------------------------------
+w7      | desktop | 48    | 4,128  | 1.16 | 19.27
+w7      | mobile  | 135   | 7,400  | 1.82 | 7.15
+w7      | tablet  | 1     | 83     | 1.20 | 8.66
+w7prev  | desktop | 24    | 3,099  | 0.77 | 19.40
+w7prev  | mobile  | 142   | 6,852  | 2.07 | 7.06
+w7prev  | tablet  | 3     | 83     | 3.61 | 9.08
+w28     | desktop | 164   | 16,748 | 0.98 | 16.20
+w28     | mobile  | 560   | 29,379 | 1.91 | 7.11
+w28     | tablet  | 9     | 321    | 2.80 | 9.10
+w28prev | desktop | 136   | 10,102 | 1.35 | 15.70
+w28prev | mobile  | 580   | 20,540 | 2.82 | 7.23
+w28prev | tablet  | 7     | 218    | 3.21 | 8.14
+w3mo    | desktop | 535   | 41,732 | 1.28 | 15.97
+w3mo    | mobile  | 1,858 | 71,632 | 2.59 | 7.23
+w6mo    | desktop | 976   | 68,878 | 1.42 | 16.67
+w6mo    | mobile  | 3,384 | 114,861| 2.95 | 7.33
+w12mo   | desktop | 989   | 69,207 | 1.43 | 16.72
+w12mo   | mobile  | 3,426 | 115,683| 2.96 | 7.33
+MOBILE vs DESKTOP: mobile ranks 9.1 places BETTER than desktop in w28 (7.11 vs 16.20),
+  12.1 better in w7. Mobile = 76% of clicks. Only page where mobile trails desktop by >2
+  (both >=30 impr, w28): /blog/best-cake-sydney mobile 23.4 vs desktop 19.5.
+  Mobile clicks -3.4% MoM (580 -> 560); desktop +20.6% (136 -> 164).
+
+--------------------------------------------------------------------------------
+GSC_BY_QUERY
+--------------------------------------------------------------------------------
+BRANDED vs NON-BRANDED (branded = num num / numnum / num nums / nums variants; from query rows)
+window  | branded clicks | branded impr | non-branded clicks | non-branded impr
+w7      | 48  | 373   | 41  | 4,860
+w7prev  | 35  | 334   | 47  | 4,042
+w28     | 174 | 1,396 | 182 | 20,844
+w28prev | 187 | 1,378 | 168 | 12,977
+w3mo    | 631 | 4,635 | 567 | 50,396
+w12mo   | 1,190 | 9,029 | 1,015 | 69,299
+(Misspellings "nam nam bakery" 8 clicks, "nom nom bakery" 3 are counted non-branded.)
+
+TOP 50 BY CLICKS w28 (query | clicks | impr | ctr_% | pos | w28prev clicks | w28prev pos)
+num num bakery|69|361|19.11|2.5|70|2.0
+num nums bakery|28|122|22.95|5.2|22|1.5
+eggless cake near me|23|1043|2.21|18.2|23|8.2
+numnum bakery|19|74|25.68|1.4|27|1.4
+num num harris park|13|67|19.4|1.0|11|1.0
+nam nam bakery|8|20|40.0|1.1|4|1
+num num bakery riverstone|7|62|11.29|3.9|9|1
+num num riverstone|7|51|13.73|1|18|1
+cake shop near me|5|259|1.93|6.5|10|5.9
+cake shop harris park|4|76|5.26|5.8|2|5.6
+num nums bakery riverstone|4|29|13.79|1.7|5|1.0
+num num bakery wentworthville|4|26|15.38|1.9|1|2.1
+eggless cake parramatta|4|25|16.0|4.5|3|3.4
+rasmalai cake sydney|4|18|22.22|3.8|1|4.9
+num nums|3|223|1.35|3.0|4|4.0
+gender reveal cake sydney|3|135|2.22|6.6|1|9.6
+num num|3|114|2.63|3.4|2|3.0
+number cakes sydney|3|94|3.19|32.1|0|32.7
+cakes near me|3|47|6.38|8.7|1|9.6
+nom nom bakery|3|45|6.67|6.8|3|7.1
+cake shops near me|3|37|8.11|8.2|1|7.6
+num nums bakery menu|3|26|11.54|2.7|0|2.9
+cake shop riverstone|3|23|13.04|1.3|1|1.9
+nums nums bakery|3|22|13.64|7.4|3|1.1
+riverstone cake shop|3|20|15.0|1.6|1|1.5
+num num bakery harris park|3|15|20.0|1|4|1.1
+eggless cakes near me|2|331|0.6|31.0|6|11.6
+cake near me|2|53|3.77|7|2|8.3
+rasmalai cake near me|2|53|3.77|5.2|3|5.4
+smash cakes sydney|2|52|3.85|8.7|0|7.6
+harris park cake shop|2|45|4.44|13.5|3|4.4
+cake shop in harris park|2|36|5.56|3.2|1|9.2
+cake|2|33|6.06|8.3|0|7.3
+photo cake sydney|2|32|6.25|6.3|0|5.7
+cake shop marsden park|2|18|11.11|6.9|0|5.8
+indian sweets delivery sydney|2|12|16.67|10.9|0|10.9
+num num cakes|2|11|18.18|1.5|2|1.1
+pineapple cake|2|7|28.57|4|0|3.7
+eggless birthday cake|2|6|33.33|8.5|0|8
+birthday cake near me|2|4|50.0|2|0|14.1
+rasamalai cake|2|2|100|1|-|-
+eggless cake sydney|1|435|0.23|34.9|1|18.6
+eggless cakes|1|367|0.27|26.2|1|13.9
+eggless cakes sydney|1|323|0.31|39.4|1|19.8
+indian sweets|1|148|0.68|20.1|0|37.8
+indian sweet shop near me|1|118|0.85|9.3|1|8.0
+sweet shop harris park|1|81|1.23|5.5|0|6.4
+halal cake|1|73|1.37|16.8|0|18.5
+indian bakery|1|66|1.52|11.2|0|11.9
+how long does fresh cream cake last|1|62|1.61|6.4|1|8.3
+
+TOP 50 BY IMPRESSIONS w28 (query | clicks | impr | ctr_% | pos | w28prev impr | w28prev pos)
+is egg free diet safe|0|2007|0|9.4|3|8.7
+eggless cake near me|23|1043|2.21|18.2|826|8.2
+eggless cake shop|0|614|0|29.1|293|16.3
+clean eating vs egg free diet|0|540|0|6.3|8|7.9
+indian sweets near me|0|524|0|9.3|187|8.9
+egg free vs calorie counting diet|0|514|0|3.8|9|2.1
+eggless cake sydney|1|435|0.23|34.9|409|18.6
+eggless cakes|1|367|0.27|26.2|181|13.9
+num num bakery|69|361|19.11|2.5|266|2.0
+eggless cakes near me|2|331|0.6|31.0|369|11.6
+eggless cakes sydney|1|323|0.31|39.4|471|19.8
+cake shop near me|5|259|1.93|6.5|294|5.9
+num nums|3|223|1.35|3.0|212|4.0
+egg free cakes|0|172|0|22.3|36|27.5
+smash cake|0|160|0|10.6|6|11.2
+kids birthday cakes sydney|0|153|0|34.1|63|20.7
+halal cakes sydney|0|151|0|28.2|107|27.3
+indian sweets|1|148|0.68|20.1|35|37.8
+gender reveal cake sydney|3|135|2.22|6.6|74|9.6
+num nums bakery|28|122|22.95|5.2|115|1.5
+indian sweet shop near me|1|118|0.85|9.3|40|8.0
+num num|3|114|2.63|3.4|127|3.0
+best cakes sydney|0|113|0|23.4|35|20.2
+halal bakery sydney|0|111|0|23.4|43|14.3
+riverstone bakery|0|109|0|5.3|86|5.9
+harris park sweet shop|0|104|0|5.5|26|6.5
+halal cakes|0|103|0|11.7|80|12.2
+buy indian bakery online|0|102|0|6.8|76|5.7
+photo cake|0|102|0|13.7|109|13.5
+number cakes sydney|3|94|3.19|32.1|50|32.7
+egg free cakes parramatta|0|89|0|13.6|50|11.7
+kids cake sydney|0|89|0|26.9|27|22.6
+indian sweets sydney|0|88|0|11.8|39|13.6
+print cake|0|85|0|14.0|65|15.9
+best cakes in sydney|0|83|0|24.6|42|21.2
+sweet shop harris park|1|81|1.23|5.5|27|6.4
+halal cake shop sydney|0|79|0|32.3|73|37.5
+cake shop harris park|4|76|5.26|5.8|48|5.6
+number cake sydney|0|76|0|41.4|40|37.8
+sydney office cakes|0|76|0|17.1|91|10.9
+egg free cakes castle hill|0|75|0|10.4|56|5.8
+numnum bakery|19|74|25.68|1.4|88|1.4
+kids cakes sydney|0|74|0|35.3|14|31.6
+halal cake|1|73|1.37|16.8|57|18.5
+egg free cakes sydney|0|73|0|16.3|43|12
+photo print cake|0|70|0|11|93|10.8
+how long does fresh cream cake last in the fridge|0|69|0|6.8|79|7.4
+num num harris park|13|67|19.4|1.0|76|1.0
+indian bakery|1|66|1.52|11.2|53|11.9
+eggless cake means|0|64|0|8.1|16|7.8
+
+--------------------------------------------------------------------------------
+GSC_QUERY_MOVERS  (query | old_pos -> new_pos | impr old -> new)
+--------------------------------------------------------------------------------
+WoW GAINS (w7prev -> w7, both >=10 impr)
+num nums bakery|15.7->1.8|30->25
+eggless cakes|40->29.4|113->43
+eggless cake near me|22.4->14.2|247->207
+halal cake shop sydney|34.2->27.7|17->27
+halal cakes sydney|39.8->34.9|16->29
+best cakes sydney|26.3->21.7|37->36
+indian bakery|14.5->12.1|16->23
+how long does fresh cream cake last in the fridge|6.8->4.9|17->21
+cake near me|6.9->5.1|20->18
+WoW LOSSES
+number cakes sydney|28.5->51.0|21->30
+harris park cake shop|3.7->26.2|13->11
+egg free cakes parramatta|10.9->33.3|35->12
+egg free cakes castle hill|8.1->19.5|17->21
+cake shop|10->18.8|12->18
+cake shop harris park|3.6->11.9|16->22
+egg free cakes|21.1->28.6|62->32
+num num bakery riverstone|1->8.2|12->25
+num num|2.2->6.8|22->33
+halal bakery sydney|22.3->26.7|19->69
+kids birthday cakes sydney|33->36.3|16->94
+MoM GAINS (w28prev -> w28, both >=30 impr)
+indian sweets|37.8->20.1|35->148
+cake shop in harris park|9.2->3.2|33->36
+egg free cakes|27.5->22.3|36->172
+gender reveal cake sydney|9.6->6.6|74->135
+bakery riverstone|5.7->3.3|47->35
+how long does a fresh cream cake last in the fridge|8.3->5.9|83->51
+how long does fresh cream cake last|8.3->6.4|70->62
+print cake|15.9->14.0|65->85
+harris park bakery|5.7->3.9|30->39
+indian sweets sydney|13.6->11.8|39->88
+MoM LOSSES (the commercial head terms - the most important table this month)
+eggless cakes sydney|19.8->39.4|471->323
+eggless cakes near me|11.6->31.0|369->331
+eggless cake sydney|18.6->34.9|409->435
+kids birthday cake sydney|22.8->37.0|32->57
+kids birthday cakes sydney|20.7->34.1|63->153
+eggless cake shop|16.3->29.1|293->614
+eggless cakes|13.9->26.2|181->367
+eggless cake near me|8.2->18.2|826->1043
+harris park cake shop|4.4->13.5|64->45
+halal bakery sydney|14.3->23.4|43->111
+egg free cakes cherrybrook|15.3->22.7|46->60
+sydney office cakes|10.9->17.1|91->76
+WRONG-PAGE SIGNAL: "eggless cakes" (97 impr) and "eggless cake sydney" (78) rank on
+  /blog/eggless-cake-nut-free-sydney; "eggless cake near me" is split over 5 URLs
+  (near-me hub 314 @9.5, quakers-hill 218 @8.8, schofields 179 @9.3, / 171 @13.8,
+  riverstone 259 @33). Google has no clear owner for the head terms.
+
+--------------------------------------------------------------------------------
+GSC_BY_PAGE  w28 TOP 50 by clicks (page | clicks | impr | ctr_% | pos | w28prev clicks | w28prev pos | w7 clicks | w7prev clicks | FLAG)
+--------------------------------------------------------------------------------
+/|358|7143|5.01|11.3|399|12.6|88|87|
+/blog/cake-serving-size-guide-sydney|44|5152|0.85|6.2|9|6.8|17|10|
+/blog/eggless-cake-storage-freshness-guide|25|4565|0.55|5.9|22|5.9|7|3|
+/blog/cake-smash-cakes-sydney|22|948|2.32|10.5|4|8.7|4|6|LOST_WOW
+/cakes|20|1851|1.08|18.2|36|9.2|2|4|LOST_WOW
+/blog/cake-price-guide-sydney|20|1256|1.59|10.8|8|7.8|5|6|LOST_WOW
+/blog/indian-sweets-harris-park-riverstone-sydney|18|2954|0.61|7.2|7|7.0|3|3|
+/indian-sweet|17|2423|0.7|10.5|14|10.4|1|1|
+/blog/photo-cake-sydney|17|1494|1.14|10.3|32|9.5|4|5|LOST_WOW
+/blog/eggless-cakes-schofields|15|871|1.72|5.6|21|4.8|4|4|
+/order|12|1600|0.75|18.0|11|12.5|6|1|
+/blog/same-day-cake-sydney|11|1592|0.69|9.6|5|8.6|2|1|
+/blog/best-eggless-cake-shops-sydney-2026|10|1189|0.84|17.1|22|9.4|4|4|
+/blog/first-birthday-cake-sydney|10|744|1.34|18.3|4|12.5|3|1|
+/blog/eggless-cakes-quakers-hill|10|704|1.42|10.7|0|10.7|3|5|LOST_WOW
+/blog/eggless-cake-lower-sugar-options-sydney|10|497|2.01|10.7|13|12.3|4|2|
+/blog/eggless-cake-bakery-harris-park-riverstone-sydney|10|473|2.11|12.4|15|6.9|2|1|
+/blog/eggless-cakes-gender-reveal-sydney|9|350|2.57|8.6|2|9.7|2|3|LOST_WOW
+/blog/eggless-cake-vs-regular-cake|8|2821|0.28|7.0|7|7.3|2|1|
+/locations|8|1491|0.54|4.7|12|5.4|2|3|LOST_WOW
+/blog/halal-friendly-cakes-eggless-sydney|8|1102|0.73|9.7|1|10.5|3|1|
+/blog/eggless-cake-nut-free-sydney|8|711|1.13|12.6|6|12.0|2|0|
+/blog/eggless-cake-indian-flavours|7|283|2.47|7.6|4|8.3|1|2|LOST_WOW
+/blog/number-cakes-sydney|6|286|2.1|8.8|2|7.2|0|2|LOST_WOW
+/blog/eggless-cakes-riverstone|4|998|0.4|14.3|2|7.0|3|0|
+/blog/eggless-cakes-mays-hill|4|300|1.33|14.8|5|9.4|1|0|
+/blog/farewell-cake-sydney|4|186|2.15|8.1|0|7.1|1|1|
+/blog/eggless-cakes-soft-moist-myths-vs-facts|3|914|0.33|6.4|7|7.2|1|1|
+/blog/eggless-cake-reviews-sydney|3|64|4.69|8.7|0|8.5|0|2|LOST_WOW
+/blog/birthday-cake-for-men-sydney|3|61|4.92|8.3|0|8.2|1|0|
+/about|2|730|0.27|3.0|0|3.6|0|0|
+/blog/best-cake-sydney|2|506|0.4|21.1|2|18.7|0|2|LOST_WOW
+/blog/eggless-cakes-dean-park|2|349|0.57|9.2|9|7.4|1|0|
+/blog/eggless-cake-for-birthday|2|258|0.78|25.1|0|19.3|0|0|
+/blog/eggless-cakes-baulkham-hills|2|116|1.72|12.4|0|7.5|0|1|LOST_WOW
+/blog/sheet-cake-sydney|2|63|3.17|6.9|1|7.8|0|0|
+/blog/novelty-sculpted-cake-designs-sydney|2|11|18.18|5|1|3.8|0|1|LOST_WOW
+/blog/are-eggless-cakes-healthy|1|3813|0.03|7.3|4|5.6|0|0|
+/blog/eggless-cakes-near-me-sydney|1|1166|0.09|14.1|0|9.1|1|0|
+/blog/kids-birthday-cake-sydney|1|386|0.26|27.7|2|14.5|0|0|
+/blog/eggless-cakes-harris-park|1|228|0.44|6.8|0|9.4|0|1|LOST_WOW
+/blog/eggless-cake-egg-substitutes|1|176|0.57|6.8|1|7.2|0|0|
+/blog/eggless-cake-vs-ice-cream-cake-sydney|1|110|0.91|6.1|0|8.2|1|0|
+/blog/eggless-cakes-winston-hills|1|82|1.22|8.9|-|-|1|0|
+/blog/eggless-cake-for-toddlers-sydney|1|64|1.56|8.8|1|8.8|1|0|
+/blog/tiered-cakes-sydney|1|57|1.75|8.0|-|-|0|0|
+/blog/unique-birthday-cake-ideas-sydney|1|32|3.12|11.5|0|10.6|0|1|LOST_WOW
+/blog/naked-cake-sydney|1|27|3.7|11.2|1|11.0|1|0|
+/blog/eggless-cakes-chhath-puja-sydney|1|26|3.85|7.8|1|10.9|0|0|
+/blog/eggless-cake-types|1|22|4.55|8.2|0|6.6|0|0|
+BIGGEST CLICK LOSERS MoM: / 399->358 (pos improved 12.6->11.3); /cakes 36->20 (9.2->18.2,
+  the 301 finally being processed); photo-cake 32->17; best-eggless-cake-shops 22->10
+  (9.4->17.1); eggless-cake-bakery-harris-park-riverstone 15->10 (6.9->12.4); dean-park 9->2.
+GAINERS: cake-serving-size-guide 9->44 (impr 1,748->5,152); cake-smash 4->22; cake-price
+  -guide 8->20; indian-sweets-harris-park-riverstone 7->18; quakers-hill 0->10.
+HIGH IMPR, ~ZERO CLICKS (w28, impr>=300, ctr<0.5%): are-eggless-cakes-healthy 3,813/1;
+  eggless-cake-vs-regular-cake 2,821/8; eggless-cakes-near-me-sydney 1,166/1;
+  eggless-cakes-riverstone 998/4; soft-moist-myths 914/3; /about 730/2 (pos 3.0);
+  best-cake-sydney 506/2; kids-birthday-cake 386/1.
+MERGED URLS (12-Nov): 54 retired /blog/ URLs still drew 1-50 impr each in w28; all 301.
+
+STRIKING_DISTANCE w28 (query | page | clicks | impr | ctr_% | pos) pos 5-20, impr>=40, top 30
+is egg free diet safe | /blog/are-eggless-cakes-healthy | 0 | 2007 | 0 | 9.4
+clean eating vs egg free diet | /blog/are-eggless-cakes-healthy | 0 | 540 | 0 | 6.3
+indian sweets near me | /blog/indian-sweets-harris-park-riverstone-sydney | 0 | 387 | 0 | 8.5
+eggless cake near me | /blog/eggless-cakes-near-me-sydney | 0 | 314 | 0 | 9.5
+cake shop near me | / | 5 | 256 | 1.95 | 6.4
+eggless cake near me | /blog/eggless-cakes-quakers-hill | 7 | 218 | 3.21 | 8.8
+eggless cake shop | /blog/eggless-cakes-near-me-sydney | 0 | 181 | 0 | 10.2
+eggless cake near me | /blog/eggless-cakes-schofields | 8 | 179 | 4.47 | 9.3
+eggless cake near me | / | 5 | 171 | 2.92 | 13.8
+smash cake | /blog/cake-smash-cakes-sydney | 0 | 157 | 0 | 10.7
+eggless cake shop | /blog/best-eggless-cake-shops-sydney-2026 | 0 | 154 | 0 | 12.8
+eggless cakes | /blog/eggless-cakes-near-me-sydney | 0 | 143 | 0 | 11.7
+indian sweets near me | /indian-sweet | 0 | 138 | 0 | 11.5
+gender reveal cake sydney | /blog/eggless-cakes-gender-reveal-sydney | 3 | 135 | 2.22 | 8.2
+eggless cake near me | /blog/best-eggless-cake-shops-sydney-2026 | 0 | 124 | 0 | 18.7
+halal cakes sydney | /blog/halal-friendly-cakes-eggless-sydney | 0 | 104 | 0 | 10.6
+halal cakes | /blog/halal-friendly-cakes-eggless-sydney | 0 | 103 | 0 | 11.7
+buy indian bakery online | /indian-sweet | 0 | 102 | 0 | 6.8
+photo cake | /blog/photo-cake-sydney | 0 | 101 | 0 | 13.7
+egg free cakes | /blog/eggless-cake-nut-free-sydney | 0 | 99 | 0 | 15.1
+eggless cakes | /blog/eggless-cake-nut-free-sydney | 0 | 97 | 0 | 11.9
+indian sweet shop near me | /blog/indian-sweets-harris-park-riverstone-sydney | 1 | 95 | 1.05 | 8.0
+eggless cakes near me | /blog/eggless-cakes-near-me-sydney | 0 | 85 | 0 | 17
+print cake | /blog/photo-cake-sydney | 0 | 85 | 0 | 14.0
+halal bakery sydney | /blog/halal-friendly-cakes-eggless-sydney | 0 | 83 | 0 | 11.3
+harris park sweet shop | /blog/indian-sweets-harris-park-riverstone-sydney | 0 | 82 | 0 | 5.1
+eggless cake sydney | /blog/eggless-cake-nut-free-sydney | 0 | 78 | 0 | 15.1
+riverstone bakery | /locations | 0 | 78 | 0 | 5.5
+indian sweets sydney | /indian-sweet | 0 | 74 | 0 | 12.3
+halal cake | /blog/halal-friendly-cakes-eggless-sydney | 1 | 73 | 1.37 | 16.8
+
+GSC_INDEXATION (URL Inspection API, seo-google agent)
+Indexation score 72/100 (44 URLs inspected; last month 88 on 28 URLs - different sample).
+CORE: /, /order, /locations, /about, /indian-sweet, /blog/ all "Submitted and indexed".
+  Last crawl: / 2026-12-01, /order 11-25, /indian-sweet 11-24, /locations + /about 11-21, /blog/ 11-10.
+/cakes: still "Submitted and indexed", last crawl 2026-09-19 (unchanged since last month);
+  Google canonical /cakes vs declared /order. Live = 301. Needs manual Request indexing (N10).
+BLOG SAMPLE (23: 5 named + 18 random, seed 1201): 17 indexed, 6 "Crawled - currently not
+  indexed" (26%; last crawled Jun-Jul 2026), e.g. eggless-cake-for-pregnancy-sydney,
+  eggless-cakes-eid-ul-adha-sydney, eggless-cakes-first-communion-sydney, eggless-cake-
+  seasonal-flavours, eggless-birthday-cakes-every-age-sydney. best-cake-sydney and
+  eggless-cake-vs-regular-cake (merge targets) recrawled 2026-11-29. No canonical mismatch
+  except /cakes. Mobile usability: API returns VERDICT_UNSPECIFIED (no data).
+14 MERGED URLs (967f3eb): 301 live (curl sample); Google still shows them as "Crawled -
+  currently not indexed" with last crawls 2026-06-12..08-13 (pre-redirect). Recrawl lag.
+RICH RESULTS: /locations FAIL - ERROR "Multiple reviews without aggregateRating object" on
+  the #harrispark node (3 Review items) -> FIXED this run (review array removed; see
+  FIXES_APPLIED). /indian-sweet FAIL verdict, warnings only seen (Product without
+  review/aggregateRating). /, /order, /about PASS.
+SITEMAPS (GSC): sitemap.xml 226 submitted, 0 errors, last submitted 2026-10-10 (before the
+  12-Nov removals) -> resubmit. sitemap_index.xml last submitted 2025-10-10, 3 warnings,
+  legacy -> remove in GSC (N13).
+
+--------------------------------------------------------------------------------
+GSC_BY_GEO  (window | AUS clicks | AUS impr | AUS pos | all clicks | all impr | AUS % of clicks | AUS % of impr)
+--------------------------------------------------------------------------------
+w7      | 165   | 8,119   | 13.17 | 184   | 11,611  | 89.7 | 69.9
+w7prev  | 162   | 7,163   | 12.46 | 169   | 10,034  | 95.9 | 71.4
+w28     | 666   | 33,041  | 11.56 | 733   | 46,448  | 90.9 | 71.1
+w28prev | 675   | 23,470  | 10.66 | 723   | 30,860  | 93.4 | 76.1
+w3mo    | 2,230 | 85,415  | 11.39 | 2,414 | 114,111 | 92.4 | 74.9
+w6mo    | 4,107 | 142,646 | 11.56 | 4,394 | 184,910 | 93.5 | 77.1
+w12mo   | 4,163 | 143,763 | 11.58 | 4,451 | 186,070 | 93.5 | 77.3
+COUNTRY w28 (clicks | impr | pos): AUS 666|33,041|11.5; IND 17|4,196|7.6; GBR 16|2,028|6.1;
+  ARE 0|1,955|9.2; USA 7|1,780|6.8; CAN 3|466|5.8. Foreign impressions +5,852 MoM (IND
+  2,076->4,196; ARE new ~1,955) - informational blog traffic, not customers.
+  GA4 confirms Sydney concentration (GA4_BY_GEO).
+
+--------------------------------------------------------------------------------
+GSC_LONG_TREND (calendar months from w12mo date rows | data-days | clicks | impr | ctr_% | pos | clicks/day)
+--------------------------------------------------------------------------------
+2026-05 | 4  | 57  | 1,160  | 4.91 | 13.49 | 14.2
+2026-06 | 30 | 400 | 13,394 | 2.99 | 12.91 | 13.3
+2026-07 | 31 | 708 | 24,317 | 2.91 | 11.11 | 22.8
+2026-08 | 31 | 929 | 35,018 | 2.65 | 10.99 | 30.0
+2026-09 | 30 | 845 | 31,885 | 2.65 | 10.95 | 28.2
+2026-10 | 31 | 779 | 33,848 | 2.30 | 10.05 | 25.1
+2026-11 | 28 | 733 | 46,448 | 1.58 | 10.40 | 26.2
+DIRECTION: 3mo clicks/day ~26.5 flat-to-down from the August peak (30.0); impressions
+  up sharply (non-commercial); CTR falling every month since June (2.99 -> 1.58);
+  position improved Jun->Oct (12.9 -> 10.05) and slipped in Nov (10.40, core update).
+SEASONALITY: unassessable (6 months of data). Diwali fell 2026-11-08 inside w28; no
+  click spike visible (11-07 15 clicks, 11-08 31). Christmas page owner rewritten 11-12.
+
+--------------------------------------------------------------------------------
+GA4_TOTALS  (window | sessions | users | new users | engaged sessions | engagement rate % | avg session sec | key events) ALL CHANNELS || ORGANIC SEARCH ONLY
+--------------------------------------------------------------------------------
+w7      | 377   | 322   | 309   | 190   | 50.4 | 103 | 13 || 216   | 167   | 155   | 148   | 68.5 | 144 | 2
+w7prev  | 350   | 285   | 268   | 199   | 56.9 | 159 | 4  || 208   | 161   | 147   | 136   | 65.4 | 199 | 1
+w28     | 1,491 | 1,241 | 1,203 | 807   | 54.1 | 121 | 22 || 897   | 694   | 660   | 624   | 69.6 | 165 | 7
+w28prev | 1,675 | 1,340 | 1,298 | 801   | 47.8 | 127 | 8  || 891   | 668   | 631   | 600   | 67.3 | 179 | 6
+w3mo    | 5,228 | 4,208 | 4,161 | 2,677 | 51.2 | 127 | 30 || 2,896 | 2,173 | 2,127 | 2,029 | 70.1 | 175 | 13
+w6mo    | 8,553 | 6,749 | 6,702 | 4,620 | 54.0 | 126 | 30 || 5,336 | 3,872 | 3,827 | 3,677 | 68.9 | 159 | 13
+w12mo   | 9,527 | 7,461 | 7,441 | 5,262 | 55.2 | 134 | 30 || 6,037 | 4,342 | 4,314 | 4,199 | 69.6 | 163 | 13
+nov2026 | 1,624 | 1,351 | 1,313 | 863   | 53.1 | 121 | 22 || 964   | 739   | 704   | 664   | 68.9 | 167 | 7
+oct2026 | 1,816 | 1,450 | 1,408 | 868   | 47.8 | 126 | 8  || 973   | 723   | 685   | 653   | 67.1 | 178 | 6
+NOTE: key events were 0 before October; w3mo/w6mo/w12mo key events are all Oct-Nov.
+
+GA4_WOW (w7 vs w7prev): all sessions 377 vs 350 (+7.7%); organic 216 vs 208 (+3.8%);
+  organic engagement 68.5% vs 65.4%; key events all 13 vs 4, organic 2 vs 1.
+GA4_MOM (w28 vs w28prev): all sessions 1,491 vs 1,675 (-11.0%, all from Direct 673->467);
+  organic 897 vs 891 (+0.7%); organic engagement 69.6% vs 67.3%; key events all 22 vs 8
+  (+175%), organic 7 vs 6.
+
+GA4_BY_CHANNEL (window | channel | sessions | engagement % | key events)
+w28     | Organic Search 897 | 69.6 | 7 ; Direct 467 | 19.9 | 12 ; AI Assistant 95 | 71.6 | 3 ;
+          Referral 15 | 46.7 | 0 ; Organic Social 14 | 92.9 | 0 ; Organic Shopping 4 ; Unassigned 3
+w28prev | Organic Search 891 | 67.3 | 6 ; Direct 673 | 19.8 | 1 ; AI Assistant 74 | 70.3 | 1 ;
+          Referral 17 ; Organic Shopping 11 ; Organic Social 4 ; Unassigned 4
+w7      | Organic 216 | 68.5 | 2 ; Direct 131 | 16.0 | 11 ; AI Assistant 15 | 73.3 | 0 ; Social 9 ; Referral 4
+w7prev  | Organic 208 | 65.4 | 1 ; Direct 101 | 35.6 | 0 ; AI Assistant 36 | 66.7 | 3 ; Referral 5
+READ: AI Assistant sessions 74 -> 95 MoM (+28%), 6.4% of all sessions, engagement 71.6%.
+  Direct fell 206 sessions at ~20% engagement (bot/no-referrer noise shrinking).
+
+GA4_BY_LANDING_PAGE (organic, w28 | w28prev: sessions | engagement % | key events)
+/ 402|81.6|4 vs 427|79.2|3 ; /order 55|49.1|0 vs 72|54.2|2 ; cake-serving-size-guide 44 vs 11 ;
+(not set) 32 vs 33 ; cake-price-guide 29 vs 11 ; cake-smash-cakes 23 vs - ; storage-freshness
+-guide 23 vs 25 ; /indian-sweet 22|77.3 vs 17 ; indian-sweets-harris-park-riverstone 21 vs 6 ;
+photo-cake 19 vs 27 ; schofields 17 (1 key event) vs 19 ; best-eggless-cake-shops 15 vs 27 ;
+/locations 13|38.5 vs 15 ; lower-sugar 11 vs 13 ; bakery-harris-park-riverstone 10 (1 KE) vs 13 ;
+nut-free 10 ; quakers-hill 10 ; first-birthday 9 ; same-day 8 ; gender-reveal 7.
+/shop/ organic landings 29 (w28prev) -> not in top 20 (w28).
+
+GA4_BY_DEVICE (w28 | w28prev)
+all:     mobile 995 (58.4% eng, 10 KE) vs 1,114 ; desktop 492 (44.7%, 12 KE) vs 549 ; tablet 9 vs 13
+organic: mobile 679 (66.4%) vs 688 ; desktop 210 (79.5%) vs 192 ; tablet 9 vs 12
+Mobile = 76% of organic sessions (matches GSC 76% of clicks).
+
+GA4_BY_GEO (organic, w28 | w28prev)
+region: NSW 707 vs 714 ; Victoria 73 vs 74 ; Queensland 41 vs 34 ; England 14 vs 15
+city:   Sydney 622 (69.3% of organic) vs 639 ; Melbourne 57 vs 59 ; Brisbane 28 vs 11 ;
+        Newcastle 8 ; Albury 8 ; Parkes 7 ; Perth 6
+
+GA4_BY_AUDIENCE (all channels, newVsReturning: sessions | engagement % | key events)
+w28:     new 1,197 | 57.7 | 22 ; returning 223 | 52.0 | 0 ; (not set) 70
+w28prev: new 1,298 | 51.2 | 8  ; returning 255 | 53.3 | 0 ; (not set) 122
+
+GA4_BY_EVENT (eventName | count | users)
+w28:     page_view 2,983|1,239 ; user_engagement 1,858|812 ; session_start 1,498 ; first_visit
+         1,203 ; scroll 509|375 ; form_start 161|122 ; click 45|33 ; enquiry_click 16|7 ;
+         order_form_submit 6|6 ; view_search_results 4
+w28prev: page_view 3,469 ; scroll 652 ; form_start 183|139 ; view_search_results 29 ;
+         click 22 ; enquiry_click 6 ; order_form_submit 4 ; marketplace_click 1
+READ: order_form_submit 4 -> 6, enquiry_click 6 -> 16 (users 6 -> 7). form_start ->
+  submit = 6/161 = 3.7% (was 2.2%). Shop funnel events (view_item/add_to_cart/
+  begin_checkout/purchase) did not appear in the top 30 events in either window.
+
+--------------------------------------------------------------------------------
+CROSS_SOURCE  (GSC clicks vs GA4 organic sessions)
+--------------------------------------------------------------------------------
+w28: GSC 733 clicks vs GA4 Organic Search 897 sessions (GA4 = 122% of GSC)
+w28prev: 723 vs 891 (123%) ; w7: 184 vs 216 (117%) ; nov2026: 761 vs 964 (127%)
+RECONCILE: GA4 organic includes Bing/DuckDuckGo/Yahoo/Ecosia and Google Discover/Images,
+  which GSC web search excludes; consent-mode/ad-block gaps push the other way. A stable
+  ~120% ratio month to month means no tracking break. GSC homepage 358 clicks vs GA4 /
+  landing 402 organic sessions (112%), same pattern.
+
+--------------------------------------------------------------------------------
+COMPARISON_VS_LAST_MONTH  (vs SEO/GSC-Analysis/01-11-2026-GSC-Analysis.txt)
+--------------------------------------------------------------------------------
+HEADLINE (28-day, consecutive periods):
+  last month w28 (10-02..10-29): 716 clicks | 30,247 impr | 2.37% | pos 10.03
+  this month w28 (11-01..11-28): 733 clicks | 46,448 impr | 1.58% | pos 10.40
+  -> clicks +2.4%, impressions +53.6%, CTR -0.79pp, position +0.37 (worse).
+  ledger 7d: 190 clicks / 8,863 impr / 2.14% / 9.97 -> 184 / 11,611 / 1.58% / 11.46.
+  GA4 organic: Oct 973 / 31d = 31.4/day; Nov 964 / 30d = 32.1/day (+2%).
+WHAT MOVED: clicks steady; the head commercial terms halved in rank ("eggless cake near
+  me" 8.2 -> 18.2, "eggless cakes sydney" 19.8 -> 39.4, "eggless cake shop" 16.3 -> 29.1)
+  during the core update; branded held (num num bakery pos 2.0 -> 2.5, 70 -> 69 clicks).
+  Click volume was rescued by informational guides: cake-serving-size-guide 9 -> 44,
+  cake-price-guide 8 -> 20, cake-smash 4 -> 22, indian-sweets post 7 -> 18.
+QUERIES ENTERING top-50-by-clicks: rasmalai cake sydney (4), gender reveal cake sydney (3),
+  number cakes sydney (3), num nums bakery menu (3), smash cakes sydney (2), photo cake sydney (2),
+  cake shop marsden park (2), indian sweets delivery sydney (2), eggless birthday cake (2).
+QUERIES LEAVING: bakery harris park, barfi near me, baby smash cake near me, 18th birthday cake
+  near me (last month's entrants).
+DID LAST MONTH'S FIXES CORRELATE? PR #130 merged; published 2026-11-18 alongside the 12-Nov
+  merges, mid core update - not separable (W2). Titles rewritten last run: storage guide
+  pos 6.0 -> 5.9, CTR 0.78 -> 0.55% (impr 2,965 -> 4,565); /order title: pos 11.7 -> 18.0;
+  bakery hub retitled "Eggless Cake Near Me...": pos 6.9 -> 12.4, clicks 15 -> 10.
+
+RECOMMENDATION_FOLLOWUP (last month's R1-R10):
+RECOMMENDATION_FOLLOWUP: R1 Publish, then check /shop and the delivery post | acted: yes (published 2026-11-18 per CLAUDE.md) | observed effect: delivery/halal fixes live; this run found 2 more delivery hints + wrong hours in 3 posts (fixed)
+RECOMMENDATION_FOLLOWUP: R2 One page owns "near me" | acted: no (frozen until 8 Dec) | observed effect: "eggless cake near me" pos 8.2 -> 18.2, still split over 5 URLs; best-eggless-cake-shops clicks 22 -> 10
+RECOMMENDATION_FOLLOWUP: R3 Rewrite /order first screen | acted: no | observed effect: /order pos 12.5 -> 18.0, 12 clicks, CTR 0.75%; organic landings 72 -> 55
+RECOMMENDATION_FOLLOWUP: R4 Cut main-thread JS on /locations, /indian-sweet, /about | acted: no | observed effect: TBT /locations 550 -> 140ms, /indian-sweet 350 -> 40ms (lab noise/publish); /about 290 -> 420ms
+RECOMMENDATION_FOLLOWUP: R5 Crawled-not-indexed tail | acted: yes (12-Nov round 2 merged 14 dropped pages; PR #135 round 3 pending) | observed effect: too early to tell
+RECOMMENDATION_FOLLOWUP: R6 Fresh-cream queries on storage guide | acted: no further | observed effect: CTR 0.78% -> 0.55% (<1.5% threshold), pos 5.9; "how long does a fresh cream cake last in the fridge" 8.3 -> 5.9. Table recommended (R4 below)
+RECOMMENDATION_FOLLOWUP: R7 Kids-birthday slide | acted: no | observed effect: "kids birthday cakes sydney" 20.7 -> 34.1, kids-birthday-cake page pos 14.5 -> 27.7
+RECOMMENDATION_FOLLOWUP: R8 Retarget the 61 festival redirects | acted: partly (12-Nov repointed older redirects; technical audit: 0 chains, 0 missing targets) | observed effect: n/a
+RECOMMENDATION_FOLLOWUP: R9 Indian sweets price table | acted: no | observed effect: /indian-sweet 2,423 impr, pos 10.5, CTR 0.70%; "indian sweets" 37.8 -> 20.1
+RECOMMENDATION_FOLLOWUP: R10 No new suburb posts | acted: yes (220 posts; blog routine idle "needs topic") | observed effect: consistent
+
+--------------------------------------------------------------------------------
+RECOMMENDATIONS  (ranked; each cites its trigger. Items marked [8 DEC] are structural and
+must wait for the 2026-12-08 read per CLAUDE.md)
+--------------------------------------------------------------------------------
+R1. PUBLISH THIS BUILD. [human, Netlify UI, now]
+    TRIGGER: 76 posts' YouTube embeds blocked by the live CSP frame-src; Riverstone hours
+    wrong (8pm/7pm vs 6:30pm) in 3 posts; delivery implied in 2 posts; llms.txt told AI
+    systems there is no online shop. All factual, all live until published.
+
+R2. RESOLVE THE "INTERNAL ORDER DATA" CLAIMS BEFORE ANY OTHER CONTENT WORK. [owner]
+    TRIGGER: 146 of 220 posts cite "Num Num's internal order data 2025-26" with specific
+    percentages; the only sourced sample is 19 orders (00-context.md). Under the core
+    update (which rewards trust) and the never-invent-evidence rule this is the largest
+    content liability on the site. Verify against Supabase or strip; do it as one pass.
+
+R3. [8 DEC] GIVE THE HEAD TERMS ONE OWNER.
+    TRIGGER: "eggless cake near me" 1,043 impr pos 8.2 -> 18.2; "eggless cakes sydney"
+    19.8 -> 39.4; "eggless cake shop" 614 impr 16.3 -> 29.1; "eggless cakes" ranks on the
+    nut-free post. 45 queries have 3+ URLs sharing >=60 impr. Read the 8 Dec data first:
+    if positions recover on their own, it was the update; if not, consolidate onto /order
+    (sydney/shop) and one near-me owner, and point suburb posts' near-me anchors at it.
+
+R4. [8 DEC] TURN THE INFORMATIONAL WINNERS INTO ORDERS.
+    TRIGGER: cake-serving-size-guide 5,152 impr pos 6.2, 44 clicks (was 9); storage guide
+    4,565 impr pos 5.9 CTR 0.55%; cake-price-guide 20 clicks (was 8). These now carry the
+    non-branded clicks. Add the FACTS-gated size/serves/price table and a shop link high on
+    each; for the storage guide add the room/fridge/freezer table (last month's R6 trigger
+    hit: CTR <1.5%).
+
+R5. [8 DEC] POINT INDIAN-SWEET QUERIES AT /indian-sweet.
+    TRIGGER: "indian sweets near me" 524 impr pos 9.3 (387 on the blog post, 138 on
+    /indian-sweet @11.5); "harris park sweet shop" 104 @5.5 and "sweet shop harris park"
+    81 @5.5 on the blog post; "indian sweets" 37.8 -> 20.1. Add a price <table> to
+    /indian-sweet (carried R9) and link the blog post to it with "Indian sweet shop" anchors.
+
+R6. [8 DEC] /order: FIRST SCREEN + SPEED.
+    TRIGGER: /order pos 12.5 -> 18.0, CTR 0.75%; organic landings 72 -> 55; PSI mobile 65
+    (LCP 3.9s, TBT 590ms, ~450ms unused JS). Carried R3. form_start -> submit 3.7%.
+
+R7. DON'T CHASE THE DIET-QUERY IMPRESSIONS. [watch]
+    TRIGGER: /blog/are-eggless-cakes-healthy 3,813 impr, 1 click; "is egg free diet safe"
+    2,007 impr pos 9.4. No commercial intent; it depresses site CTR. Leave it; report
+    non-branded commercial clicks separately from now on.
+
+R8. [8 DEC] KIDS / FIRST BIRTHDAY RECOVERY.
+    TRIGGER: "kids birthday cakes sydney" 153 impr, 20.7 -> 34.1; kids-birthday-cake page
+    14.5 -> 27.7; first-birthday-cake 12.5 -> 18.3 (but clicks 4 -> 10). Carried R7:
+    real photo gallery + size table on the existing post, no new post.
+
+R9. STRIKING DISTANCE, LOW EFFORT. [8 DEC for titles]
+    TRIGGER: "gender reveal cake sydney" 135 impr pos 6.6 (3 clicks); "cake shop near me"
+    259 @6.5 on /; "riverstone bakery" 109 @5.3 on /locations, 0 clicks; "smash cake"
+    160 @10.6, 0 clicks; "photo cake"/"print cake"/"photo print cake" 257 combined @11-14.
+    /about pos 3.0 with 730 impr and 2 clicks -> its title/meta is the cheapest CTR fix.
+
+R10. NO NEW SUBURB PAGES (explicit non-recommendation).
+    `ls blog/` = 220 posts. Demand-only suburbs in GSC ("egg free cakes parramatta" 89 @13.6,
+    "egg free cakes castle hill" 75 @10.4, "egg free cakes cherrybrook" 60 @22.7,
+    "cake shop marsden park" 18 @6.9) are already served by existing posts or the hubs;
+    the problem is 5+ URLs splitting "near me" (R3), and blog/topic-ledger.md rejects new
+    suburb pages. Improve owners; add nothing.
+
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+F1. CrUX API: 403 on queryRecord and queryHistoryRecord (direct API) although
+    google_auth.py --check says [OK]. PSI-embedded CrUX field data did return. Fix: N8.
+F2. Backlinks: Tier 0 (no Moz/Bing keys); Common Crawl: domain not in crawl. N/A. Fix: N9.
+F3. seo-visual, screenshots/, PDF: skipped by design (data-only routine). Not a failure.
+F4. `gh pr list` unavailable (GraphQL blocked); REST `gh api repos/.../pulls` used.
+F5. pip: cryptography's Rust binding panicked (_cffi_backend missing) as last month; fixed
+    with `python3 -m pip install --ignore-installed cryptography cffi`. No data lost.
+F6. verify-blog.mjs needs stripe + @supabase/supabase-js: installed --no-save, tracked
+    node_modules/.package-lock.json restored. Gate PASSES.
+F7. seo-content returned its report in-message only; transcribed to
+    SEO/GSC-Analysis/01-12-2026-findings/content.md. seo-technical hit its turn limit and
+    was asked to write up; it marked unchecked items (live curl of redirect sources, CWV).
+F8. The `frontend-design` skill required by CLAUDE.md does not exist in this sandbox.
+    Only text/JSON/CSP edits were made; no layout or CSS was written.
+F9. STEP 2 SCOPE LIMITED BY CLAUDE.md: the routine says apply every fix; CLAUDE.md freezes
+    structural SEO until 2026-12-08 and says the 1 Dec routine reports. CLAUDE.md wins
+    (the routine says obey it in full). Deferred items: FIXES_APPLIED -> DEFERRED.
+
+================================================================================
+END OF FILE - 01-12-2026
+================================================================================
