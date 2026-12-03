@@ -1,0 +1,17 @@
+NEEDS-TOPIC 2026-12-03 - no work published this run.
+
+GSC credentials: OK (GOOGLE_SA_JSON_B64 set and valid; Search Console API [OK], Tier 2).
+Note: gsc_query.py needed the python3.13 interpreter (google-api-python-client installs
+there); system python3 is 3.11. This is NOT a credential problem.
+
+Path 1 (ledger gap): FAILED - no open gap. Tier 3 rasmalai row is claimed.
+Path 2 (live GSC gap, 28d, 300 queries): FAILED - every non-brand query with volume has an
+  owner page: eggless cake(s) near me / sydney (location pillars), gender reveal cake sydney
+  (127 impr, pos 9.5 -> eggless-cakes-gender-reveal-sydney), smash cake(s) sydney
+  (cake-smash-cakes-sydney), photo cake sydney (photo-cake-sydney), number cakes sydney
+  (89 impr, pos 36.7 -> number-cakes-sydney), cake shop near me (local-pack intent).
+Path 3 (improve rows): FAILED - every Tier 1/Tier 2 row is DONE or CLOSED in the ledger.
+  Also, the SEO freeze (context/00-context.md) bars structural changes and retitles of
+  earning pages until the 2026-12-08 read.
+Observation for a human: number-cakes-sydney "number cakes sydney" slid to pos 36.7 (was 8.4
+  on 2026-11-26) - likely core-update volatility; re-check at the 8 Dec read, do not act now.
