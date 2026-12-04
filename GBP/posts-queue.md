@@ -6,6 +6,28 @@
 
 ---
 
+### post-rs-2026-12-04
+
+```yaml
+id: post-rs-2026-12-04
+status: published
+published_at: 2026-12-04
+location: riverstone
+post_type: "Call to action"
+title: "Griha pravesh cake near The Gables or Box Hill? 100% eggless, Riverstone"
+cta_action: LEARN_MORE
+cta_url: "https://numnumsbakery.com.au/#order"
+media_items:
+  - "https://numnums-images.netlify.app/IMG_2170.jpeg"
+keywords_baited:
+  - eggless housewarming cake The Gables
+  - griha pravesh cake Box Hill Riverstone
+  - cake vegetarian and egg-allergic guests can all eat
+webhook: "https://hook.eu1.make.com/ln75oiz3e6gy3wj2m71wuol9ngstu48o"
+```
+
+---
+
 ### post-hp-2026-12-03
 
 ```yaml
