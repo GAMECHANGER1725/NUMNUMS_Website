@@ -6,6 +6,28 @@
 
 ---
 
+### post-hp-2026-12-04
+
+```yaml
+id: post-hp-2026-12-04
+status: published
+published_at: 2026-12-04
+location: harris-park
+post_type: "Call to action"
+title: "Christmas Eve table near Auburn or Lidcombe? One 100% eggless cake for everyone"
+cta_action: LEARN_MORE
+cta_url: "https://numnumsbakery.com.au/#order"
+media_items:
+  - "https://numnums-images.netlify.app/IMG_1999.jpg"
+keywords_baited:
+  - Christmas Eve cake Auburn
+  - eggless Christmas cake Lidcombe
+  - cake for guests who don't eat eggs Silverwater
+webhook: "https://hook.eu1.make.com/6eti0dap0suc96rq2kj815bifuzkow3r"
+```
+
+---
+
 ### post-rs-2026-12-04
 
 ```yaml
