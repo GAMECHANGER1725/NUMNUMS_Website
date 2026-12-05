@@ -6,6 +6,28 @@
 
 ---
 
+### post-hp-2026-12-05
+
+```yaml
+id: post-hp-2026-12-05
+status: published
+published_at: 2026-12-05
+location: harris-park
+post_type: "Call to action"
+title: "January birthday cake near Greystanes or Smithfield? Order 48 hours out"
+cta_action: LEARN_MORE
+cta_url: "https://numnumsbakery.com.au/#order"
+media_items:
+  - "https://numnums-images.netlify.app/IMG_1629.jpg"
+keywords_baited:
+  - eggless January birthday cake Greystanes
+  - custom eggless cake Smithfield
+  - eggless cake pickup Harris Park
+webhook: "https://hook.eu1.make.com/6eti0dap0suc96rq2kj815bifuzkow3r"
+```
+
+---
+
 ### post-rs-2026-12-05
 
 ```yaml
