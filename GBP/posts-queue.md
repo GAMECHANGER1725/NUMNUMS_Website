@@ -6,6 +6,28 @@
 
 ---
 
+### post-rs-2026-12-05
+
+```yaml
+id: post-rs-2026-12-05
+status: published
+published_at: 2026-12-05
+location: riverstone
+post_type: "Call to action"
+title: "New Year's Eve cake near Marsden Park or Schofields? 100% eggless, Riverstone"
+cta_action: LEARN_MORE
+cta_url: "https://numnumsbakery.com.au/#order"
+media_items:
+  - "https://numnums-images.netlify.app/IMG_0928.jpg"
+keywords_baited:
+  - eggless New Year's Eve cake Marsden Park
+  - New Year's Eve cake Schofields
+  - 100% eggless custom cake Riverstone
+webhook: "https://hook.eu1.make.com/ln75oiz3e6gy3wj2m71wuol9ngstu48o"
+```
+
+---
+
 ### post-hp-2026-12-04
 
 ```yaml
