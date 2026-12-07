@@ -60,7 +60,7 @@ Never write a number into a plan or page that is not here or in `ops/catalog.mjs
 | Ops app | Done — in daily use since 2026-09-03 | `ops/CLAUDE.md` | — |
 | SEO fix plan | On hold until the 2026-12-08 read (core update) | `plans/SEO Fix Plan — 2026-10.md` | 8 Dec read |
 | Blog writer routine | Idle — "needs topic" 2026-11-05/12/19 (ledger exhausted, no unowned GSC demand) | `blog/topic-ledger.md` | SEO read |
-| GBP posting | Running (automated) | `GBP/` | — |
+| GBP auto-posting | Removed 2026-12-07 (routines paused) | root `CLAUDE.md` → Architecture | — |
 | Phone assistant | Built, not live — no Twilio number, no voice chosen | `phone-agent/CLAUDE.md` | Vaidik |
 | Web push on Tarun's iPhone (VAPID key, bell re-tap) | Parked 2026-11-20 | `ops/CLAUDE.md` | — |
 | Make templates showing the cake fields | Parked 2026-11-20 | Make scenario 7790457 | — |
@@ -112,6 +112,9 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ### The homepage keeps "custom slots are limited each week" (2026-11-21)
 - **Why:** Vaidik: "keep it". Raised because the no-cap decision (2026-10-07) says there is nothing true to count; the line is about peak dates (Diwali, Eid, long weekends) booking out, not a daily cap. **Source:** Vaidik, 2026-11-21. Do not flag it again.
 
+### GBP auto-posting removed (2026-12-07)
+- **Why:** ~70 posts over 6 months with no measurable effect: no UTM on links, Google organic flat-to-down Aug→Nov, published tests find posts do not move local rankings. Profiles and reviews stay. **Source:** Vaidik, 2026-12-07. **Rules:** root `CLAUDE.md` → Architecture.
+
 ### CLAUDE.md split by area; this context file added (2026-11-20)
 - **Why:** the single file was 146 KB and loaded in full every session. Root is now ~46 KB, and the area files load only where they apply. Moved word for word. **Source:** /restructure, Vaidik 2026-11-20.
 
@@ -149,6 +152,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | Request indexing for `/cakes` in Search Console (the API cannot) | Vaidik | SEO | after 8 Dec |
 | `/shop` is still `noindex` (`shop-app/app/layout.tsx`) and missing from the sitemap, though live since 2026-10-13. Flip it + add to sitemap/`llms.txt`? (found 2026-11-21) | Vaidik | SEO, the only page that takes money | after 8 Dec |
 | Re-run the AI test for the failed questions (Indian sweets, wedding, Jain, Diwali, "tell me about Num Num's") + Perplexity, Copilot, AI Overview | Vaidik | complete baseline | 2026-12-08 |
+| Switch off the two GBP scenarios in Make.com (webhooks now receive nothing) | Vaidik | tidy | anytime |
 | Every `.md` in the repo root is publicly fetchable (`noindex` only, netlify.toml). Accept, or block internal paths? | Vaidik | privacy of strategy docs | open |
 | 146 posts cite "Num Num's internal order data 2025-26" with percentages (only 19 orders are sourced). Verify against Supabase or strip? (found 2026-12-01) | Vaidik | never-invent-evidence rule, trust | 2026-12-08 review |
 | Cupcakes: 46 posts mention them and some say we make them; `ops/catalog.mjs` has none. Do we sell them? (found 2026-12-01) | Vaidik | honest copy | open |
@@ -176,3 +180,4 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-07 | GBP auto-posting removed; routines paused; image bank → `brand_assets/` | no measurable improvement | Vaidik |

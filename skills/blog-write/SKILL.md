@@ -653,7 +653,7 @@ three more appear in 86-89 each. This is the single most common quality failure 
 It went unchecked for months because this rule lived in a copy of SKILL.md that was never loaded.
 
 - [ ] **Prefer Num Num's own photos.** The bakery has **342 real photos** on its CDN, listed in
-  `GBP/image-bank.md` (`https://numnums-images.netlify.app/…`). Real product photography beats
+  `brand_assets/image-bank.md` (`https://numnums-images.netlify.app/…`). Real product photography beats
   stock for both E-E-A-T and conversion, and the pool is 3× larger than the stock set currently
   in rotation. Use the bank for the hero and at least one inline image before reaching for stock.
 - [ ] **If you do use stock, it must be genuinely new to the site.** Run:

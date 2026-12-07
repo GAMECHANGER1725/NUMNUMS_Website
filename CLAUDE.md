@@ -106,17 +106,22 @@ deployed as the `review/` directory; treat it as an independent subproject, not 
 - **Blog** (`blog/*.html`, 221 posts on disk 2026-11-20): each post is a standalone file. `blog/index.html` holds the
   card grid with topic filters. A new post must land in three places — `blog/index.html`, `sitemap.xml`,
   `llms.txt` — or `verify-blog.mjs` fails.
-- **GBP automation** (`GBP/`): per-location posting rules (`gbp-posts-harris-park.md`,
-  `gbp-posts-riverstone.md`), `image-bank.md`, and a `posts-queue.md`/`used-images.txt` dedup ledger.
-  `.github/workflows/gbp-post.yml` watches `GBP/outbox/*.json` on push and relays queued posts to a
-  Make.com webhook.
+- **GBP auto-posting was removed 2026-12-07 (Vaidik: "if not useful, remove it").** Two cloud
+  routines (`GBP Post - Harris Park` / `- Riverstone`, paused, not deleted) wrote 3 posts a week per
+  shop via `.github/workflows/gbp-post.yml` → Make.com, Jun–Dec 2026 (~70 posts). Removed because
+  nothing showed it working: post links carried **no UTM**, so GA4 could never see a click; Google
+  organic sessions went 1,072 (Aug) → 985 → 944 → 918 (Nov) while posting ramped; published tests
+  (Sterling Sky) find posts do not move local-pack rankings. The **profiles themselves stay** — the
+  reviews and Maps listing are the valuable part. The photo bank moved to `brand_assets/image-bank.md`
+  (the blog skill uses it). ⚠️ Do not restart posting without a UTM on `cta_url`
+  (`?utm_source=gbp&utm_medium=post`) and a 6-week read, or it is unmeasurable again.
 - **Reviews**: `netlify/functions/submit-review.js` (Netlify Function) forwards review submissions to
   a Make.com webhook. `reviews-app/` is the Next.js review form; its static export is the `review/` dir.
 - **Ops app** (`ops/`): internal order log / baker queue / analytics for staff, backed by Supabase.
   Its own Netlify site, its own `ops/netlify.toml`, its own CSP. Rules: `ops/CLAUDE.md`.
 - **Skills**: project-local skills live in `skills/<name>/`, symlinked into `.claude/skills/<name>/`
   for auto-discovery — see "Skill Resolution" below before editing any skill.
-- Content workflows (blog, GBP, SEO audit) are largely claude-routine-driven — the rest of this file
+- Content workflows (blog, SEO audit) are largely claude-routine-driven — the rest of this file
   is their non-negotiable rule set.
 - **`plans/`**: business/strategy plans (quarterly plans, roadmaps, decision docs — not code plans
   or PR descriptions). See **Business plans** under Deployment Workflow below for where these live
@@ -195,7 +200,6 @@ Email is not the web, and these differences are load-bearing:
 ## Always Do First
 - **Invoke the `frontend-design` skill** before writing any frontend code, every session, no exceptions.
 - **Invoke the `blog-write` skill** before writing any blog post, every session, no exceptions — including scheduled/claude routine runs. Never hand-write a post by copying an existing one from `blog/`.
-- **Invoke the GBP rules file** before writing any Google Business Profile post: read `GBP/gbp-posts-harris-park.md` or `GBP/gbp-posts-riverstone.md` and complete its **Anti-repetition check** before drafting.
 
 ## Skill Resolution — read this before writing content
 Project skills live as real, git-tracked files under **`skills/<name>/`**. Each is symlinked from
@@ -630,10 +634,9 @@ Fix plan: `plans/SEO Fix Plan — 2026-10.md`. Evidence: `seo-baseline/2026-11-0
   "[Original Data]" labels (mandated by `skills/blog-write/SKILL.md`). See
   `SEO/GSC-Analysis/01-12-2026-GSC-Analysis.txt` N2–N3.
 
-## Anti-Repetition (blog + GBP)
+## Anti-Repetition (blog)
 Repetition is the #1 recurring failure on this project. Before writing anything:
 - **Blog:** `ls blog/` first. Never write a post for a suburb that already has one. Read `blog/topic-ledger.md` before picking a topic — it replaces the old "check the last 10 posts" grep as of 2026-09-01, after the prior calendar-driven process produced 359 posts with no demand validation and real cannibalization (see `blog-cluster-report.md` / `blog-gsc-per-page.md` in the repo root). Topic selection rules live in `skills/blog-write/SKILL.md`'s "Topic selection" checklist item — a topic must come from an open ledger gap or a GSC-validated query, never a fixed calendar.
-- **GBP:** follow the Anti-repetition check in the location's rules file — last 6 suburbs, last 6 angles, and a random unused image from `GBP/image-bank.md`.
 - **Images:** run the image-reuse grep in the blog-write checklist. A stock ID reused across posts is a failure, not a shortcut.
 
 ## Reference Images

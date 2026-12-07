@@ -3366,11 +3366,6 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/GBP/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
   for = "/SEO/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
