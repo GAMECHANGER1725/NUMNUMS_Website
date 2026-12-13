@@ -302,7 +302,7 @@ export default function CartPage() {
                       <p className="w-[5.5rem] shrink-0 text-right">
                         <span className="block tabular-nums text-[0.98rem] font-semibold">{money(lineTotal[i])}</span>
                         {l.qty > 1 && (
-                          <span className="block text-[0.7rem] text-muted-foreground">
+                          <span className="block text-[0.75rem] text-muted-foreground">
                             {money(lineUnit[i])} each
                           </span>
                         )}
@@ -319,7 +319,7 @@ export default function CartPage() {
                     </div>
 
                     {room <= l.qty && (
-                      <p className="mt-2 text-[0.72rem] text-muted-foreground">
+                      <p className="mt-2 text-[0.75rem] text-muted-foreground">
                         {MAX_CAKES} cakes is the most we take in one online order.{" "}
                         <a href="/order" className="font-semibold text-[#C85478]">Ask us about a bigger one</a>.
                       </p>
@@ -473,7 +473,7 @@ export default function CartPage() {
                   ? <><Loader2 className="h-4 w-4 animate-spin" />Opening secure checkout</>
                   : <><Lock className="h-4 w-4" />Pay deposit {money(deposit)} <ArrowRight className="h-4 w-4" /></>}
               </button>
-              <p className="mt-2 text-center text-[0.72rem] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-center text-[0.75rem] leading-relaxed text-muted-foreground">
                 Paying confirms you accept our{" "}
                 <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-[#C85478] underline-offset-2 hover:underline">
                   Terms &amp; Conditions
@@ -538,7 +538,7 @@ export default function CartPage() {
             payVisible ? "pointer-events-none translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}>
           <div className="mx-auto flex max-w-[40rem] items-center gap-3">
             <div className="min-w-0 leading-tight">
-              <p className="text-[0.72rem] text-muted-foreground">Pay today</p>
+              <p className="text-[0.75rem] text-muted-foreground">Pay today</p>
               <p className="font-display text-[1.35rem] tabular-nums text-[#C85478]">{money(deposit)}</p>
             </div>
             <button type="button" onClick={go} disabled={busy} tabIndex={payVisible ? -1 : 0}
@@ -550,7 +550,7 @@ export default function CartPage() {
           </div>
           {/* The rest of the deal, at the moment of tapping: the summary card
               that says it is a screen or more above this bar on a phone. */}
-          <p className="mx-auto mt-1.5 max-w-[40rem] text-center text-[0.7rem] text-muted-foreground">
+          <p className="mx-auto mt-1.5 max-w-[40rem] text-center text-[0.75rem] text-muted-foreground">
             {money(total - deposit)} on collection · full refund up to 24h before
           </p>
         </div>

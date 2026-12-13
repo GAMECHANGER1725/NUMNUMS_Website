@@ -65,7 +65,7 @@ export function AccountMenu() {
       <Popover.Portal>
         <Popover.Positioner className="z-50 outline-none" sideOffset={8} align="end" collisionPadding={12}>
           <Popover.Popup className="nd-menu w-[15rem] max-w-[var(--available-width)] p-2">
-            <p className="px-2 pb-2 pt-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+            <p className="px-2 pb-2 pt-1 text-[0.75rem] font-semibold text-muted-foreground">
               My account
             </p>
 

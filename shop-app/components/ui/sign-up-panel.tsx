@@ -170,7 +170,7 @@ export function SignUpPanel({ className }: { className?: string }) {
                 className={cn("field-input", emailBad && "border-destructive")}
               />
               {emailBad && (
-                <p id="su-email-err" className="mt-1 text-[0.72rem] leading-snug text-destructive">
+                <p id="su-email-err" className="mt-1 text-[0.75rem] leading-snug text-destructive">
                   Enter an email like name@example.com.
                 </p>
               )}
@@ -203,7 +203,7 @@ export function SignUpPanel({ className }: { className?: string }) {
                 </button>
               </div>
               {passwordBad && (
-                <p id="su-password-err" className="mt-1 text-[0.72rem] leading-snug text-destructive">
+                <p id="su-password-err" className="mt-1 text-[0.75rem] leading-snug text-destructive">
                   Use at least {MIN_PASSWORD} characters.
                 </p>
               )}
@@ -228,7 +228,7 @@ export function SignUpPanel({ className }: { className?: string }) {
               />
               <p
                 id="su-phone-help"
-                className="mt-1 text-[0.72rem] leading-snug text-muted-foreground"
+                className="mt-1 text-[0.75rem] leading-snug text-muted-foreground"
               >
                 {phoneShown
                   ? "So we can reach you if anything about your order changes."

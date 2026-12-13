@@ -203,7 +203,7 @@ export default function ShopPage() {
                         most on list-page quick-adds. The whole card is the
                         link; this is its visible verb. */}
                     <span className="mt-1.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-                      <span className="whitespace-nowrap text-[0.74rem] text-muted-foreground">
+                      <span className="whitespace-nowrap text-[0.75rem] text-muted-foreground">
                         from {money(listPriceCents("6 inch", f.name) ?? 0)}
                       </span>
                       <span className="cake-order">

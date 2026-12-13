@@ -135,7 +135,7 @@ export function VerifyEmail({
         >
           {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend the code"}
         </button>
-        {sent && <p className="mt-1 text-[0.74rem] text-muted-foreground">{sent}</p>}
+        {sent && <p className="mt-1 text-[0.75rem] text-muted-foreground">{sent}</p>}
       </div>
     </div>
   );

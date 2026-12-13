@@ -124,7 +124,7 @@ export const AnimatedTicket = React.forwardRef<HTMLDivElement, TicketProps>(
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#5C3A22]/70">
+              <p className="text-[0.75rem] font-medium text-[#5C3A22]/70">
                 {orderNos.length === 1 ? "Order no." : "Order nos."}
               </p>
               {orderNos.length
@@ -132,7 +132,7 @@ export const AnimatedTicket = React.forwardRef<HTMLDivElement, TicketProps>(
                 : <p className="text-[0.9rem] text-[#5C3A22]/80">Coming shortly</p>}
             </div>
             <div className="text-right">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#5C3A22]/70">Paid today</p>
+              <p className="text-[0.75rem] font-medium text-[#5C3A22]/70">Paid today</p>
               <p className="text-[1.15rem] font-medium tabular-nums">{amount}</p>
             </div>
           </div>
