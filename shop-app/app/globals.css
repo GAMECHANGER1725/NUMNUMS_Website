@@ -63,6 +63,10 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Jost is loaded 300-500 only (brand rule: never above 500). With weight
+     synthesis off, a stray font-semibold renders at 500 instead of a faux
+     bold — same as the static pages' html{font-synthesis:none}. */
+  html { font-synthesis-weight: none; }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-jost), sans-serif;
@@ -925,7 +929,7 @@
   margin-left: 8px; padding: 8px 20px; border-radius: 9999px;
   border: 2px solid #C85478; background: transparent; color: #C85478;
   font-family: var(--font-jost), sans-serif;
-  font-weight: 600; font-size: 0.8rem; letter-spacing: 0.02em;
+  font-weight: 500; font-size: 0.8rem; letter-spacing: 0.02em;
   text-decoration: none; white-space: nowrap;
   transition: background-color 0.3s ease, color 0.3s ease;
 }

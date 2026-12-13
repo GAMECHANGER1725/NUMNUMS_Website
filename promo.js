@@ -107,12 +107,12 @@
     + 'max-width:calc(100vw - 24px);padding:8px;background:#FFF8F2;border:1px solid rgba(200,84,120,0.18);'
     + 'border-radius:0.7rem;box-shadow:0 2px 6px rgba(44,26,14,.06),0 18px 38px -14px rgba(44,26,14,.28);'
     + 'font-family:Jost,sans-serif;text-align:left;}'
-    + '.nn-acct-pop h4{margin:4px 8px 8px;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;'
+    + '.nn-acct-pop h4{margin:4px 8px 8px;font-size:0.7rem;font-weight:500;letter-spacing:0.1em;'
     + 'text-transform:uppercase;color:rgba(92,58,34,0.55);}'
     + '.nn-acct-who{margin:0 8px 10px;padding-bottom:10px;font-size:0.84rem;font-weight:500;color:#2C1A0E;'
     + 'border-bottom:1px solid rgba(200,84,120,0.15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
     + '.nn-acct-pop a,.nn-acct-pop button.nn-acct-item{display:block;width:100%;margin:6px 0 0;padding:10px 12px;'
-    + 'border-radius:9999px;font-size:0.85rem;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;}'
+    + 'border-radius:9999px;font-size:0.85rem;font-weight:500;text-align:center;text-decoration:none;cursor:pointer;}'
     + '.nn-acct-primary{background:#C85478;color:#FFF8F2;border:2px solid #C85478;}'
     + '.nn-acct-primary:hover{background:#A03D5E;border-color:#A03D5E;}'
     + '.nn-acct-ghost{background:transparent;color:#C85478;border:2px solid #C85478;}'
@@ -235,7 +235,7 @@
       '#nav-cart .bhi-bg,#nav-cart .bhi-hover{display:none!important;}'
       + '#nav-cart .bhi-text{transform:none!important;opacity:1!important;'
       + 'display:inline-flex;align-items:center;gap:6px;}'
-      + '#nav-cart{transition:background-color .3s ease,color .3s ease,border-color .3s ease;}'
+      + '#nav-cart{font-weight:500!important;transition:background-color .3s ease,color .3s ease,border-color .3s ease;}'
       + '#nav-cart:hover{background:#C85478!important;color:#FFF8F2!important;}'
       // Holding something: solid, at EVERY width — this is the bit that was
       // hidden behind a media query. Cream, not #fff, because that is what

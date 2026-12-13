@@ -34,12 +34,13 @@ const icing = Dancing_Script({
   subsets: ["latin"],
   weight: ["600", "700"],
   display: "swap",
+  preload: false,
 });
 
 const jost = Jost({
   variable: "--font-jost",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500"],
   display: "swap",
 });
 

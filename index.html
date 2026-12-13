@@ -59,10 +59,11 @@
   <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Self-hosted, latin only, one variable file per family (speed pass 2026-12-14).
+    /* Self-hosted, latin only, one variable file per family (+ Cormorant italic, not preloaded: quotes and below-fold emphasis only) (speed pass 2026-12-14).
        Jost stops at 500 — the brand guide's ceiling — and font-synthesis is off,
        so a stray 600/700 renders at 500 instead of a faux bold. */
     @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
     @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
     /* Metric-matched fallbacks (measured from the real fonts) so the swap does not move text. */
     @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
@@ -134,7 +135,7 @@
     #nav-pill:has(.nav-link:hover) #nav-indicator > div { opacity: 1; }
 
     /* Interactive hover button */
-    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
+    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 500; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
     .btn-hover-interactive .bhi-text { position: relative; z-index: 1; transform: translateX(4px); transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff; z-index: 1; transform: translateX(48px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-bg { position: absolute; left: 12px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 9999px; background: #C85478; transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease, transform 0.3s ease; pointer-events: none; }
