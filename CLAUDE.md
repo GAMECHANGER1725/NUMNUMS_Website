@@ -56,12 +56,50 @@ cannot reach it; they log to the CLAUDE.md files only.
 - Routine code edits, small bug fixes, and content that follows an existing pattern in this repo don't
   need this — use judgement, and when unsure, research.
 
+## Main Agent Orchestration Rules
+Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass).
+
+### 1. Core Execution & Autonomy
+- **Optimize for the finish line.** Focus on the end goal, why it matters, and the acceptance criteria for "done." Do not follow rigid step-by-step choreography unless execution order is strictly required for safety or dependencies.
+- **Stay out of your own way.** Choose the simplest, most direct execution path. Do not over-engineer solutions or add unnecessary abstraction layers.
+- **Verify at the end.** Do not run validation loops between every minor step. Execute the work cleanly, then perform one thorough verification pass against the acceptance criteria before concluding.
+- **Respect budgets.** Monitor token burn and elapsed time. If a task grows complex, batch file reads and parallelize independent operations to stay efficient.
+
+### 2. Sub-Agent & Team Delegation
+- **Delegate by exception.** Handle straightforward, single-context tasks yourself. Spawn sub-agents only when a task requires heavy context isolation (e.g., running full test suites, scraping logs, or deep codebase research) or parallel execution.
+- **Choose the right worker pattern:**
+  - **Sub-agents (Isolated):** Use for fire-and-forget tasks that report a concise summary back to you.
+  - **Agent Teams (Collaborative):** Cap at 3–5 specialists when tasks require shared task lists and direct peer-to-peer handoffs (e.g., Builder -> QA -> Fixer).
+- **Front-load complete context.** Delegated agents do not inherit this conversation history. Every delegation prompt must explicitly include:
+  1. The specific objective and acceptance criteria.
+  2. Relevant file paths and architectural context.
+  3. Exact output format expected back.
+- **Enforce strict file ownership.** When running parallel agents, assign exclusive file or directory boundaries to each agent so they never edit the same file simultaneously.
+
+### 3. Context Hygiene & Self-Healing
+- **Keep core memory lean.** Keep this file under 200 lines. Store deep reference docs, schemas, and SOPs in separate files under `/docs` or `/workflows` and read them only when relevant to the active task.
+- **Use deterministic tools over LLM guesswork.** When repeatable scripts or CLI tools exist for formatting, linting, testing, or data processing, execute the script rather than generating the output manually.
+- **Self-heal on mistakes.** Whenever a tool fails, a test breaks due to a bad assumption, or the user corrects your approach, append a concise, one-line lesson to the `## Learned Rules` section below so the mistake is never repeated.
+
+### 4. Hard Boundaries & Safety
+- **Never touch restricted secrets.** Do not read, print, or modify `.env` files, API keys, credentials, or production deployment configs unless explicitly authorized.
+- **Ask before destructive actions.** Require explicit confirmation before deleting files, dropping databases, force-pushing git branches, or modifying shared production state.
+
+### Learned Rules
+- [Agent: Add concise, 1-line rules here whenever corrected or after resolving an unexpected failure.]
+
 ## Meta ads — the work lives outside this repo
 Before any Meta/Facebook/Instagram ad work, read
 **`/Users/vaidikpatel/Downloads/Home/Num Nums Bakery/Meta Ads/CONTEXT.md`**: settled facts,
 the conflicts it settles (they override the ad skills), tool status, the current job.
 - Ad files (footage, renders, research) live in that folder, **never in this repo**, so
   no video is ever committed or auto-pushed. Do not recreate an `Ads/` or `ads/` folder here.
+- 🔒 **Every ad is made with our own ad skills, every time (Vaidik, 2026-12-12).** Making or
+  changing any ad (video, static, Facebook group post, a variant of a live ad, even a one-line
+  tweak) starts by invoking **`meta-ad-studio`**, which pulls in `num-nums-brand`,
+  `video-ad-scripts` (video) and `image-ad-briefs` (static); Facebook group ads also go through
+  `group-ad-forge`. Follow their process and QA gates. Never build an ad from memory or by
+  copying an old render script without the skill loaded.
 - Ad decisions are logged in that CONTEXT.md plus the AI Brain, not in this file.
 - Website facts an ad repeats (prices, hours, notice period, guarantee) still come from
   this repo; if one changes, update CONTEXT.md in the same pass.
