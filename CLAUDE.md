@@ -74,6 +74,7 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
   1. The specific objective and acceptance criteria.
   2. Relevant file paths and architectural context.
   3. Exact output format expected back.
+- **The lead is the plan reviewer (Vaidik, 2026-12-14).** In an agent team, a teammate that edits files sends its plan to the lead first (baseline, exact changes and files, risks) and writes no code until the lead approves. Reviewers who only read files skip this.
 - **Enforce strict file ownership.** When running parallel agents, assign exclusive file or directory boundaries to each agent so they never edit the same file simultaneously.
 
 ### 3. Context Hygiene & Self-Healing
