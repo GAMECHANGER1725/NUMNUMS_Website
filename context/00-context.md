@@ -119,6 +119,9 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ### Unslop + speed pass: mobile Lighthouse 100, polish not redesign (2026-12-14)
 - **Decided:** a 3-agent team (frontend dev, code/bug reviewer, customer-persona UI reviewer) runs the vendored `unslop` skill in polish mode on the main static pages + `/shop`, and a speed pass whose bar is **mobile Lighthouse 100 on `/`, `/order`, `/shop`** with proof from Lighthouse CLI. GSAP only where it replaces heavier animation, loaded deferred. Third-party scripts (GTM, Meta pixel, Stripe) are facaded or deferred to interaction/after load. Work lands on branch `unslop-speed`; Vaidik reviews before merge. **The heading font may change** if the pass needs it ("just do it"), with the brand guide and CLAUDE.md updated in the same change — this overrides the 2026-10-06 Cormorant decision only if exercised. **Risk stated once:** deferring GTM/pixel to interaction loses page-views/attribution from visitors who never interact. **Source:** Vaidik, 2026-12-14.
 
+### We sell cupcakes (2026-12-14)
+- **Decided:** cupcakes are a real product; copy that mentions them stays. **Source:** Vaidik, 2026-12-14. Not yet in `ops/catalog.mjs`, so no cupcake price or size may be stated anywhere until it is.
+
 ### CLAUDE.md split by area; this context file added (2026-11-20)
 - **Why:** the single file was 146 KB and loaded in full every session. Root is now ~46 KB, and the area files load only where they apply. Moved word for word. **Source:** /restructure, Vaidik 2026-11-20.
 
@@ -159,7 +162,6 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | Switch off the two GBP scenarios in Make.com (webhooks now receive nothing) | Vaidik | tidy | anytime |
 | Every `.md` in the repo root is publicly fetchable (`noindex` only, netlify.toml). Accept, or block internal paths? | Vaidik | privacy of strategy docs | open |
 | 146 posts cite "Num Num's internal order data 2025-26" with percentages (only 19 orders are sourced). Verify against Supabase or strip? (found 2026-12-01) | Vaidik | never-invent-evidence rule, trust | 2026-12-08 review |
-| Cupcakes: 46 posts mention them and some say we make them; `ops/catalog.mjs` has none. Do we sell them? (found 2026-12-01) | Vaidik | honest copy | open |
 | Which Instagram/Facebook handles are real (`numnumsbakery` + `Numnumsbakeryharrispark`, or `numnums.bakery` + `numnumsbakery`)? (found 2026-12-01) | Vaidik | schema sameAs | open |
 
 ## Ideas parking lot (never in the plan until chosen)
@@ -184,5 +186,6 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-14 | Cupcakes confirmed: we sell them (Vaidik). Cupcake mentions in copy are true; `ops/catalog.mjs` still has no cupcake entry | open item closed | Vaidik |
 | 2026-12-14 | Orchestration rules added to CLAUDE.md; `unslop` skill vendored; unslop + Lighthouse-100 team started on `unslop-speed` | first agent-team run | Vaidik |
 | 2026-12-07 | GBP auto-posting removed; routines paused; image bank → `brand_assets/` | no measurable improvement | Vaidik |
