@@ -71,6 +71,16 @@
     html{font-synthesis:none;}
     .material-symbols-outlined{display:inline-flex;width:1em;height:1em;flex-shrink:0;vertical-align:-0.125em;}
     .material-symbols-outlined svg{width:100%;height:100%;}
+
+    /* Glyph shapes drawn as masks, not characters: the self-hosted latin fonts
+       have no ★ ✓ → ●, and each missing glyph sent Chrome hunting through the
+       system fonts during the first layout (~200ms of TBT on a throttled phone). */
+    .nn-g{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;}
+    .nn-star{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");}
+    .nn-stars{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");width:5.4em;-webkit-mask:var(--m) left center/1.08em 1em repeat-x;mask:var(--m) left center/1.08em 1em repeat-x;}
+    .nn-tick{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");}
+    .nn-arrow{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");width:1.05em;margin-left:0.15em;}
+    .nn-dot{display:inline-block;width:0.4rem;height:0.4rem;border-radius:50%;background:currentColor;}
     /* Off-screen sections skip style, layout and paint until they near the viewport. */
     body > section:not(.hero-section):not(#custom-form), body > #gallery, body > footer{content-visibility:auto;contain-intrinsic-size:auto 900px;}
   </style>
@@ -494,7 +504,7 @@
     /* CTA trust badges + static hero social proof */
     .cta-badges{display:flex;flex-wrap:wrap;gap:7px 16px;margin-bottom:0.85rem;max-width:540px;}
     .cta-badges span{display:inline-flex;align-items:center;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.01em;color:rgba(255,255,255,0.82);white-space:nowrap;}
-    .cta-badges span::before{content:'\2713';margin-right:5px;color:#E8A4B5;font-weight:700;}
+    .cta-badges span::before{content:'';display:inline-block;width:0.85em;height:0.85em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:5px;color:#E8A4B5;font-weight:700;}
     .cta-badges a{color:inherit;text-decoration:underline;text-decoration-color:rgba(232,164,181,0.6);text-underline-offset:2px;}
     .cta-badges a:hover{color:#fff;}
     .cta-badges a:focus-visible{outline:2px solid #E8A4B5;outline-offset:2px;border-radius:2px;}
@@ -983,7 +993,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            who just wants one of our cakes had no way in except the
            hamburger. A text link, not a third button: custom stays the hero's
            main job, and this catches the shopper it would otherwise lose. -->
-      <p class="hero-shop-link">Don&rsquo;t need a custom design? <a href="/shop">Shop our 15 flavours &rarr;</a></p>
+      <p class="hero-shop-link">Don&rsquo;t need a custom design? <a href="/shop">Shop our 15 flavours<span class="nn-g nn-arrow" aria-hidden="true"></span></a></p>
 
       <!-- Pickup-only, in the homepage's own trust-row vocabulary.
            The hero subline already names the two shops; what it never said is
@@ -1006,7 +1016,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Rotating social proof — cycles through real reviews every 3 s -->
       <div class="hero-proof" id="hero-proof">
-        <span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="hp-stars"><span class="nn-g nn-stars" aria-hidden="true"></span></span>
         <span class="hp-rating">Riverstone 4.6 (88) &middot; 750+ Google reviews</span>
         <span class="hp-quote" id="hero-rotating-quote">&ldquo;It matched the picture we shared exactly.&rdquo; &mdash; Ankit A.</span>
       </div>
@@ -1019,13 +1029,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="trust-track" style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; overflow:hidden;">
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#F4B400; font-size:1rem;">★★★★★</span>
+          <span style="color:#F4B400; font-size:1rem;"><span class="nn-g nn-stars" aria-hidden="true"></span></span>
           <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">750+ Google Reviews</span>
         </div>
         <div class="trust-divider"></div>
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#C85478; font-size:1rem;">✓</span>
+          <span class="nn-g nn-tick" style="color:#C85478; font-size:1rem;" aria-hidden="true"></span>
           <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">100% Eggless, Every Cake</span>
         </div>
         <div class="trust-divider"></div>
@@ -1043,13 +1053,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- Duplicates for seamless mobile scroll — hidden on desktop -->
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#F4B400; font-size:1rem;">★★★★★</span>
+          <span style="color:#F4B400; font-size:1rem;"><span class="nn-g nn-stars" aria-hidden="true"></span></span>
           <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">750+ Google Reviews</span>
         </div>
         <div class="trust-dupe trust-divider"></div>
 
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#C85478; font-size:1rem;">✓</span>
+          <span class="nn-g nn-tick" style="color:#C85478; font-size:1rem;" aria-hidden="true"></span>
           <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">100% Eggless, Every Cake</span>
         </div>
         <div class="trust-dupe trust-divider"></div>
@@ -1205,11 +1215,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               Beyond cakes, our stores carry croissants, pastries, sweets, brownies and the Shake Cake, our signature cake-inside-a-milkshake creation.
             </p>
             <ul style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:400; color:#5C3A22; margin:0 0 1.25rem; padding:0; list-style:none; display:flex; flex-direction:column; gap:0.35rem;">
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Cupcakes</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Croissants</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Pastries</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Sweets</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> CakeShake™</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Cupcakes</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Croissants</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Pastries</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Sweets</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> CakeShake™</li>
             </ul>
             <a href="/order" class="view-link" style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
                onmouseenter="this.style.gap='8px'" onmouseleave="this.style.gap='4px'">
@@ -1335,7 +1345,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="material-symbols-outlined" style="font-size:0.9rem;vertical-align:-0.05em;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span> Order Now
           </a>
           <p style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(44,26,14,0.5);margin:0.75rem 0 0;display:flex;align-items:center;gap:5px;">
-            <span style="color:#F4B400;">★</span> 750+ Google reviews across both shops
+            <span class="nn-g nn-star" style="color:#F4B400;" aria-hidden="true"></span> 750+ Google reviews across both shops
           </p>
         </div>
       </div>
@@ -1356,7 +1366,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div style="display:flex; align-items:baseline; gap:12px;">
             <span class="font-display" style="font-size:4.5rem; font-weight:700; color:#2C1A0E; line-height:1;">4.6</span>
             <div>
-              <div style="color:#F4B400; font-size:1.3rem; line-height:1;">★★★★★</div>
+              <div style="color:#F4B400; font-size:1.3rem; line-height:1;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:500; color:#5C3A22; letter-spacing:0.06em; text-transform:uppercase; margin-top:3px;">Riverstone Google rating</div>
               <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.65; margin-top:2px;">From 88 reviews</div>
             </div>
@@ -1379,7 +1389,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"Absolutely love Num Num's Bakery! The cakes are soft, flavorful, and beautifully decorated. Fantastic variety. Every bite is pure joy. The quality is top-notch and the staff is warm and attentive. Perfect for any occasion!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Vijit_Marble.jpeg" style="background-image:url('brand_assets/review_photos/Vijit_Marble.jpeg');" aria-label="View marble birthday cake photo"></button>
             </div>
@@ -1397,7 +1407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"I've purchased around 5 customised cakes for special occasions and always received the perfect eggless cake at a reasonable price. Consistently excellent quality every single time. Highly recommended!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Naina_Designer.png" style="background-image:url('brand_assets/review_photos/Naina_Designer.png');" aria-label="View designer cake photo"></button>
             </div>
@@ -1415,7 +1425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"Excellent Mango flavour cake, great customer service, and value for money. Thank you for making our day."</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Nilesh_Mango.jpg" style="background-image:url('brand_assets/review_photos/Nilesh_Mango.jpg');" aria-label="View mango cake photo"></button>
             </div>
@@ -1433,7 +1443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"I always order from Num Nums and the cakes are so yum and eggless, always fresh and juicy. My personal favourites are pineapple and mango flavours. Highly recommend!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Pineapple.webp" style="background-image:url(cake_photos/Product%20Images/Pineapple.webp);" aria-label="View pineapple cake photo"></button>
             </div>
@@ -1451,7 +1461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"Would really recommend Num Num's Bakery for anyone who is after good custom eggless cakes. You made my son's 3rd birthday super cool with this beautiful jungle theme cake and special thanks for taking my order. All my guests loved it and praised the customization. Thanks a lot for making our son's special day more special with your cake."</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Surbhi_Jungle.png" style="background-image:url('brand_assets/review_photos/Surbhi_Jungle.png');" aria-label="View jungle birthday cake photo"></button>
             </div>
@@ -1469,7 +1479,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"Num Num's Bakery delivered a fantastic experience! I ordered a 14&quot; Butterscotch Cake and pickup was perfectly on time. The cake was so delicious that everyone at the party complimented it. Thank you!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Butter_Scotch.webp" style="background-image:url(cake_photos/Product%20Images/Butter_Scotch.webp);" aria-label="View butterscotch cake photo"></button>
             </div>
@@ -1487,7 +1497,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"We ordered a custom racing-theme cake for our little one's 2nd birthday and it turned out far beyond our expectations. The design was incredibly detailed, from the checkered pattern to the miniature cars and vibrant colours. Stunning work!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Sivasankar_Racing.png" style="background-image:url('brand_assets/review_photos/Sivasankar_Racing.png');" aria-label="View racing birthday cake photo"></button>
             </div>
@@ -1505,7 +1515,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"The cake was absolutely delightful, beautifully made and delicious. The best part was how closely it matched the picture we shared. We're always impressed by Num Num's Bakery and have never been disappointed. Thanks again!"</p>
             </div>
           </div>
@@ -1522,7 +1532,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
                 <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost','Jost Fallback',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"We ordered a cookies and cream cake for my son's 5th birthday. It looked so beautiful, was nicely presented, and tasted amazing. Exactly what we wanted. Thank you!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Cookies_And_Cream.webp" style="background-image:url(cake_photos/Product%20Images/Cookies_And_Cream.webp);" aria-label="View cookies and cream cake photo"></button>
             </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, Lock, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, Lock, Trash2, ArrowUpRight } from "lucide-react";
 import { ShopHeader } from "@/components/ui/shop-header";
 import { CheckoutSteps } from "@/components/ui/checkout-steps";
 import { QtyStepper } from "@/components/ui/qty-stepper";
@@ -369,7 +369,7 @@ export default function CartPage() {
                   {STORES.filter((st) => st.code === cart.store).map((st) => (
                     <a key={st.code} href={st.maps} target="_blank" rel="noopener"
                       className="mt-1 inline-flex min-h-[36px] items-center text-[0.8rem] font-semibold text-[#C85478] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C85478]">
-                      Directions to {st.label} ↗
+                      Directions to {st.label} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
                     </a>
                   ))}
                 </fieldset>

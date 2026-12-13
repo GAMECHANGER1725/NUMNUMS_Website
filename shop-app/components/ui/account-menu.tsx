@@ -20,10 +20,19 @@ import { LogOut, User } from "lucide-react";
 export function AccountMenu() {
   const [email, setEmail] = useState<string | null>(null);
 
-  // The Supabase client (gotrue + realtime, ~64KB gzipped) is pulled in after
-  // hydration rather than with the page, so "Add to order" is not waiting on
-  // the account menu's session check.
+  // The Supabase client (gotrue + realtime, ~64KB gzipped) is pulled in only
+  // when it can matter: a session is already stored, the page is one where you
+  // sign in, or the visitor reaches for this menu. A signed-out shopper on
+  // /shop never pays for it — parsing it during load was a long task on a
+  // throttled phone (speed pass 2026-12-14).
+  const [want, setWant] = useState(false);
   useEffect(() => {
+    let stored = false;
+    try { stored = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { /* private mode */ }
+    if (stored || /\/(log-in|sign-up|reset-password|forgot-password)/.test(location.pathname)) setWant(true);
+  }, []);
+  useEffect(() => {
+    if (!want) return;
     let live = true;
     let unsub = () => {};
     import("@/lib/supabase").then(({ supabase }) => {
@@ -37,12 +46,16 @@ export function AccountMenu() {
       unsub = () => sub.subscription.unsubscribe();
     });
     return () => { live = false; unsub(); };
-  }, []);
+  }, [want]);
+  const intent = () => setWant(true);
 
   return (
     <Popover.Root>
       <Popover.Trigger
         className="nn-icon-btn"
+        onPointerEnter={intent}
+        onFocus={intent}
+        onPointerDown={intent}
         aria-label={email ? `Account — signed in as ${email}` : "Account"}
       >
         <User className="h-[18px] w-[18px]" />

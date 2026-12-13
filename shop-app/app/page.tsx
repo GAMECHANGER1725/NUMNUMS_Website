@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, EggOff, RotateCcw, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, CalendarCheck, EggOff, RotateCcw, ShieldCheck, Star, ArrowUpRight } from "lucide-react";
 import { ShopHeader } from "@/components/ui/shop-header";
 import { CakeRow } from "@/components/ui/cake-row";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
@@ -145,7 +145,7 @@ export default function ShopPage() {
                 {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
               </span>
               <b className="font-semibold text-foreground">{GOOGLE_RATING.rating}</b>
-              {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} ↗
+              {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
             </a>
           )}
 

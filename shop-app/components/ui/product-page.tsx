@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet } from "lucide-react";
+import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet, ArrowUpRight } from "lucide-react";
 import { cartStore, writeCart, money, addLine, cartCount, MAX_CAKES, depositCents } from "@/lib/cart";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
 import { SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, sizeLabel, sizeServes } from "@/lib/catalog";
@@ -143,7 +143,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
                     {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3 w-3 fill-current" />)}
                   </span>
                   {GOOGLE_RATING.rating}
-                  {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} ↗
+                  {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
                 </a>
                 <span aria-hidden className="text-border">|</span>
               </>
