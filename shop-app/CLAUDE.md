@@ -464,6 +464,10 @@ content link to the shop at all. It stays a text link, never a third button.
   and Stripe collects the mobile after the code is applied, so one-per-person
   can only match on email). The `coupons` table and `coupon_person_status()`
   are still in Supabase, unused; dropping them is a separate decision.
+- **The popup opens on 50% scroll only — no timer (2026-12-14).** The 5s
+  `DELAY_MS` timer was removed: on a phone it covered the whole hero on `/` and
+  `/indian-sweet` before anyone had read it (customer-persona finding, unslop
+  pass; approved by the team lead). Do not add a time trigger back.
 - **The popup is a newsletter signup and nothing else.** It asks for a first name
   and an email and posts to `/api/subscribe` → `netlify/functions/subscribe.mjs`,
   which upserts `marketing_contacts` with the **service role** (RLS, no write

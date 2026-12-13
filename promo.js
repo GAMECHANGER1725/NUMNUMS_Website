@@ -19,14 +19,15 @@
  *
  * It deliberately does NOT open on arrival. Google penalises interstitials that
  * block content immediately after a click from search, and this business runs on
- * local SEO. It opens after real engagement instead: 5s or half a page.
+ * local SEO. It opens after real engagement instead: half a page scrolled.
+ * (The 5s timer was dropped 2026-12-14: on phones it covered the hero before
+ * anyone had read it — customer-persona finding, unslop pass.)
  */
 (function () {
   'use strict';
 
   var SEEN_KEY = 'nn_promo_seen_v1';
   var AUTH_KEY_RE = /^sb-.+-auth-token$/;
-  var DELAY_MS = 5000;
   var SCROLL_FRACTION = 0.5;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -773,12 +774,10 @@
   /* ---------------------------------------------------------------- trigger */
 
   // Never on arrival — see the note at the top of this file.
-  var timer = setTimeout(open, DELAY_MS);
   function onScroll() {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (max > 0 && window.scrollY / max >= SCROLL_FRACTION) {
-      clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
       open();
     }

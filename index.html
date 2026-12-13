@@ -28,7 +28,7 @@
         });
       }
       evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
-      function later(){ setTimeout(go, 5000); }
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
       if (document.readyState === 'complete') later(); else addEventListener('load', later);
     })();
   </script>
