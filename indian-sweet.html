@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WFVK3VJ6F6');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14). Everything pushed before then is queued
+    // in dataLayer / the fbq stub and replays when the libraries arrive.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    gtag('js', new Date());
+    gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(go, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -41,19 +54,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Eggless Indian Sweets Sydney | Num Num's Bakery">
   <meta name="twitter:description" content="100% eggless Indian sweets made fresh in Sydney. Barfi, kaju katri, peda, laddoo and gulab jamun, from $33.99/kg.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/brand_assets/og-home.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted, latin only, one variable file per family (speed pass 2026-12-14).
+       Jost stops at 500 — the brand guide's ceiling — and font-synthesis is off,
+       so a stray 600/700 renders at 500 instead of a faux bold. */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    /* Metric-matched fallbacks (measured from the real fonts) so the swap does not move text. */
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+    html{font-synthesis:none;}
+    .material-symbols-outlined{display:inline-flex;width:1em;height:1em;flex-shrink:0;vertical-align:-0.125em;}
+    .material-symbols-outlined svg{width:100%;height:100%;}
+    /* Off-screen sections skip style, layout and paint until they near the viewport. */
+    body > section:not(.hero-section):not(#custom-form), body > #gallery, body > footer{content-visibility:auto;contain-intrinsic-size:auto 900px;}
+  </style>
   <link rel="stylesheet" href="/style.css">
 
   <!-- menu-style-fix -->
   <style>
     #mobile-menu > a {
       display: block;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 1.35rem;
       font-weight: 500;
       color: #2C1A0E;
@@ -75,7 +99,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: 14px 34px;
       background: #C85478;
       color: #fff;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 600;
       font-size: 1rem;
       border-radius: 9999px;
@@ -89,8 +113,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <style>
     html { overflow-x: hidden; }
     * { box-sizing: border-box; }
-    body { background-color: #FFF8F2; color: #2C1A0E; font-family: 'Jost', sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
-    .font-display { font-family: 'Cormorant Garamond', serif; }
+    body { background-color: #FFF8F2; color: #2C1A0E; font-family: 'Jost','Jost Fallback',sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+    .font-display { font-family: 'Cormorant Garamond','Cormorant Fallback',serif; }
 
     /* Scroll reveal */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s cubic-bezier(0.34,1.56,0.64,1), transform 0.55s cubic-bezier(0.34,1.56,0.64,1); }
@@ -105,13 +129,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* Navbar */
     #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
     #navbar.scrolled { background-color: rgba(255,248,242,0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 2px 20px rgba(44,26,14,0.10); }
-    .nav-link { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.875rem; letter-spacing: 0.02em; color: rgba(44,26,14,0.75); text-decoration: none; padding: 8px 20px; border-radius: 9999px; position: relative; z-index: 1; transition: color 0.2s ease; white-space: nowrap; }
+    .nav-link { font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 500; font-size: 0.875rem; letter-spacing: 0.02em; color: rgba(44,26,14,0.75); text-decoration: none; padding: 8px 20px; border-radius: 9999px; position: relative; z-index: 1; transition: color 0.2s ease; white-space: nowrap; }
     .nav-link:hover, .nav-link.nav-active { color: #C85478; }
     .nav-link:focus-visible { outline: 2px solid #C85478; outline-offset: 2px; border-radius: 9999px; }
     #nav-pill { background: rgba(200,84,120,0.05); border-color: rgba(200,84,120,0.22); }
     #nav-indicator > div { opacity: 0; transition: opacity 0.2s ease; }
     #nav-pill:has(.nav-link:hover) #nav-indicator > div { opacity: 1; }
-    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
+    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
     .btn-hover-interactive .bhi-text { position: relative; z-index: 1; transform: translateX(4px); transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff; z-index: 1; transform: translateX(48px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-bg { position: absolute; left: 12px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 9999px; background: #C85478; transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease, transform 0.3s ease; pointer-events: none; }
@@ -119,36 +143,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn-hover-interactive:hover .bhi-hover { transform: translateX(-4px); opacity: 1; }
     .btn-hover-interactive:hover .bhi-bg { left: 0; top: 0; width: 100%; height: 100%; transform: scale(1.8); }
     .btn-hover-interactive:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
-    .nav-wordmark { font-family: 'Jost', sans-serif; font-weight: 600; font-size: 1.5rem; color: #2C1A0E; letter-spacing: -0.01em; }
+    .nav-wordmark { font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 1.5rem; color: #2C1A0E; letter-spacing: -0.01em; }
 
     /* CTA buttons */
-    .btn-cta { display: inline-flex; align-items: center; gap: 6px; padding: 12px 28px; border-radius: 9999px; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; color: #fff; background: #C85478; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s cubic-bezier(0.34,1.56,0.64,1), transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease; box-shadow: 0 4px 18px rgba(200,84,120,0.32); }
+    .btn-cta { display: inline-flex; align-items: center; gap: 6px; padding: 12px 28px; border-radius: 9999px; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; color: #fff; background: #C85478; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s cubic-bezier(0.34,1.56,0.64,1), transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease; box-shadow: 0 4px 18px rgba(200,84,120,0.32); }
     .btn-cta:hover { background: #A03D5E; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,84,120,0.38); }
     .btn-cta:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
     .btn-cta:active { transform: scale(0.97); }
     /* Secondary "Order Online" buttons — class-based (no inline single-quotes, immune to HTML minifier) */
-    .btn-sweet-glass { display: inline-flex; align-items: center; gap: 6px; padding: 12px 28px; border-radius: 9999px; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.9rem; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); text-decoration: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-sweet-glass { display: inline-flex; align-items: center; gap: 6px; padding: 12px 28px; border-radius: 9999px; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 0.9rem; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); text-decoration: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
     .btn-sweet-glass:hover { background: rgba(255,255,255,0.20); transform: translateY(-2px); }
     .btn-sweet-glass:focus-visible { outline: 2px solid rgba(255,255,255,0.85); outline-offset: 3px; }
     .btn-sweet-glass:active { transform: scale(0.97); }
-    .btn-sweet-outline { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; border-radius: 9999px; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.9rem; color: #C85478; background: transparent; border: 2px solid rgba(200,84,120,0.35); text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-sweet-outline { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; border-radius: 9999px; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 600; font-size: 0.9rem; color: #C85478; background: transparent; border: 2px solid rgba(200,84,120,0.35); text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
     .btn-sweet-outline:hover { background: rgba(200,84,120,0.08); border-color: #C85478; transform: translateY(-2px); }
     .btn-sweet-outline:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
     .btn-sweet-outline:active { transform: scale(0.97); }
 
     /* Grain texture overlay */
-    .grain-bg::before { content: ''; position: fixed; inset: 0; opacity: 0.025; pointer-events: none; z-index: 100; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px 200px; }
 
     /* Section label */
-    .section-label { display: inline-flex; align-items: center; gap: 12px; font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #C85478; }
+    .section-label { display: inline-flex; align-items: center; gap: 12px; font-family: 'Jost','Jost Fallback',sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #C85478; }
     .section-label::before { content: ''; display: block; width: 28px; height: 2px; background: #C85478; border-radius: 2px; }
 
     /* No scrollbar */
     .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
-
-    /* Material Symbols */
-    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; display: inline-block; line-height: 1; text-transform: none; letter-spacing: normal; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 300, 'OPSZ' 24, 'GRAD' 0; }
 
     /* Page hero */
     .page-hero {
@@ -166,7 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 640px) { .page-hero { padding: 120px 1.5rem 60px; } }
 
     /* Filter tabs */
-    .filter-tab { display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 9999px; font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; border: 2px solid rgba(200,84,120,0.2); color: #5C3A22; background: transparent; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease; white-space: nowrap; }
+    .filter-tab { display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 9999px; font-family: 'Jost','Jost Fallback',sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; border: 2px solid rgba(200,84,120,0.2); color: #5C3A22; background: transparent; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease; white-space: nowrap; }
     .filter-tab:hover { border-color: #C85478; color: #C85478; }
     .filter-tab.active { background: #C85478; color: #fff; border-color: #C85478; box-shadow: 0 4px 14px rgba(200,84,120,0.28); }
     .filter-tab:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
@@ -213,7 +233,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sweet-visual-badge {
       position: absolute;
       top: 12px; left: 12px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -228,7 +248,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sweet-price-badge {
       position: absolute;
       bottom: 12px; right: 12px;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond','Cormorant Fallback',serif;
       font-size: 1.25rem;
       font-weight: 600;
       color: #fff;
@@ -248,7 +268,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       gap: 6px;
     }
     .sweet-name {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond','Cormorant Fallback',serif;
       font-size: 1.35rem;
       font-weight: 600;
       color: #2C1A0E;
@@ -265,7 +285,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border-top: 1px solid rgba(44,26,14,0.07);
     }
     .sweet-price-label {
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.06em;
@@ -276,7 +296,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.06em;
@@ -291,7 +311,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer-social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,248,242,0.07);border:1px solid rgba(255,248,242,0.10);display:flex;align-items:center;justify-content:center;color:rgba(255,248,242,0.55);text-decoration:none;transition:background 0.25s ease,color 0.25s ease,border-color 0.25s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1);}
     .footer-social-btn:hover{background:#C85478;color:#fff;border-color:#C85478;transform:translateY(-2px);}
     .footer-social-btn:focus-visible{outline:2px solid #C85478;outline-offset:3px;}
-    .footer-nav-link{font-family:'Jost',sans-serif;font-size:0.875rem;color:rgba(255,248,242,0.55);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s ease;}
+    .footer-nav-link{font-family:'Jost','Jost Fallback',sans-serif;font-size:0.875rem;color:rgba(255,248,242,0.55);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s ease;}
     .footer-nav-link::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#C85478;opacity:0;transition:opacity 0.2s ease;}
     .footer-nav-link:hover{color:#E8A4B5;}
     .footer-nav-link:hover::before{opacity:1;}
@@ -745,131 +765,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
+<!-- Meta Pixel Code: loader is at the top of <head> -->
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 
-<body class="grain-bg">
-<div id="sk-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99998;background:#FFF8F2;overflow:hidden;pointer-events:all;will-change:opacity;">
-  <style>
-    .sk{background:linear-gradient(90deg,#EDE0D6 0%,#F8EEE6 35%,#FFF8F2 50%,#F8EEE6 65%,#EDE0D6 100%);background-size:300% 100%;animation:sk-shine 1.8s ease-in-out infinite;border-radius:6px;}
-    @keyframes sk-shine{0%{background-position:100% 0}100%{background-position:-100% 0}}
-    #sk-overlay *{box-sizing:border-box;margin:0;padding:0;}
-    @media(max-width:767px){.sk-d{display:none!important;}.sk-m{display:flex!important;}}
-    @media(min-width:768px){.sk-d{display:flex!important;}.sk-m{display:none!important;}}
-  </style>
-
-  <!-- NAV -->
-  <div style="position:absolute;top:0;left:0;right:0;height:72px;background:#fff;border-bottom:1px solid rgba(200,84,120,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="sk" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;"></div>
-      <div class="sk" style="width:110px;height:16px;border-radius:4px;"></div>
-    </div>
-    <!-- desktop links -->
-    <div class="sk-d" style="align-items:center;gap:28px;">
-      <div class="sk" style="width:72px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:96px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:48px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:90px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:68px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:36px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:108px;height:36px;border-radius:9999px;"></div>
-    </div>
-    <!-- mobile hamburger -->
-    <div class="sk-m" style="flex-direction:column;gap:5px;">
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-    </div>
-  </div>
-
-  <!-- HERO — dark espresso band -->
-  <div style="position:absolute;top:72px;left:0;right:0;background:#2C1A0E;padding:72px 2.5rem 68px;overflow:hidden;">
-    <div style="max-width:1280px;margin:0 auto;text-align:center;">
-      <div class="sk" style="width:160px;height:20px;border-radius:9999px;margin:0 auto 1.5rem;opacity:0.35;"></div>
-      <div class="sk" style="width:520px;max-width:90%;height:56px;border-radius:8px;margin:0 auto 12px;opacity:0.28;"></div>
-      <div class="sk" style="width:380px;max-width:80%;height:56px;border-radius:8px;margin:0 auto 28px;opacity:0.22;"></div>
-      <div class="sk" style="width:480px;max-width:85%;height:14px;border-radius:4px;margin:0 auto 8px;opacity:0.18;"></div>
-      <div class="sk" style="width:340px;max-width:75%;height:14px;border-radius:4px;margin:0 auto 32px;opacity:0.14;"></div>
-      <div style="display:flex;justify-content:center;gap:14px;">
-        <div class="sk" style="width:152px;height:48px;border-radius:9999px;opacity:0.30;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTENT AREA (below hero) -->
-  <div id="sk-body" style="position:absolute;left:0;right:0;padding:2rem 2.5rem 0;">
-    <!-- filter tabs strip -->
-    <div style="max-width:1280px;margin:0 auto 2.5rem;display:flex;gap:10px;flex-wrap:wrap;">
-      <div class="sk" style="width:90px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:110px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:64px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:68px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:104px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:180px;height:36px;border-radius:9999px;"></div>
-      <div class="sk" style="width:90px;height:36px;border-radius:9999px;"></div>
-    </div>
-
-    <!-- sweet card grid desktop (4 col) -->
-    <div class="sk-d" style="max-width:1280px;margin:0 auto;gap:1.5rem;">
-      <div class="sk" style="flex:1;height:260px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:260px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:260px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:260px;border-radius:1.25rem;"></div>
-    </div>
-    <!-- sweet card mobile -->
-    <div class="sk-m" style="flex-direction:column;gap:1rem;">
-      <div class="sk" style="height:200px;border-radius:1.25rem;"></div>
-      <div class="sk" style="height:200px;border-radius:1.25rem;"></div>
-    </div>
-  </div>
-
-  <script>
-    (function(){
-      function positionBody(){
-        var hero = document.querySelector('#sk-overlay [style*="background:#2C1A0E"]');
-        var body = document.getElementById('sk-body');
-        if(hero && body) body.style.top = (72 + hero.offsetHeight) + 'px';
-      }
-      positionBody();
-      window.addEventListener('resize', positionBody);
-
-      function hideSkeleton(){
-        var el = document.getElementById('sk-overlay');
-        if(!el || el._hiding) return;
-        el._hiding = true;
-        el.style.transition = 'opacity 0.55s cubic-bezier(0.4,0,0.2,1)';
-        el.style.opacity = '0';
-        setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 580);
-      }
-      // Cleared at DOM readiness plus one frame — NEVER on window 'load'.
-      // 'load' waits for the hero video, GTM and the Meta pixel, which on
-      // this site settle at 22-31s, so the old 3000ms fallback was doing
-      // 100% of the work: every visitor waited 3s to see a page that had
-      // already painted at ~250-1200ms. The cap below is a safety net for
-      // a parse failure, not the normal path.
-      function revealPage(){ requestAnimationFrame(hideSkeleton); }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealPage);
-      else revealPage();
-      setTimeout(hideSkeleton, 1200);
-    })();
-  </script>
-</div>
+<body>
 
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NM5H6SSZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -928,8 +831,8 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <h1 class="font-display" style="font-size:clamp(2rem,5vw,4.5rem); font-weight:600; letter-spacing:-0.03em; color:#fff; margin:0 0 0.5rem; line-height:1.05;">
       Freshly Made Indian Sweets in Sydney
     </h1>
-    <p style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.10em; text-transform:uppercase; color:rgba(232,164,181,0.85); margin:0 0 0.75rem;">100% Eggless · Harris Park &amp; Riverstone</p>
-    <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:1.05rem; color:rgba(255,255,255,0.7); max-width:520px; margin:0 0 2rem;">
+    <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.10em; text-transform:uppercase; color:rgba(232,164,181,0.85); margin:0 0 0.75rem;">100% Eggless · Harris Park &amp; Riverstone</p>
+    <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:1.05rem; color:rgba(255,255,255,0.7); max-width:520px; margin:0 0 2rem;">
       Every mithai is made fresh to order — Kaju Katri, Barfi, Peda, Gulab Jamun, Laddoos and more. All 100% eggless, crafted with care in Sydney. Pickup only from Harris Park (Sydney&rsquo;s Little India) or Riverstone.
     </p>
     <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
@@ -964,8 +867,8 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 
   <!-- PRICE NOTE -->
   <div class="reveal" style="margin:1.5rem 0 2rem; padding:1rem 1.25rem; background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1rem; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-    <span class="material-symbols-outlined" style="color:#C85478; font-size:1.2rem; flex-shrink:0;">info</span>
-    <p style="font-family:'Jost',sans-serif; font-size:0.82rem; color:#5C3A22; margin:0; line-height:1.6;">
+    <span class="material-symbols-outlined" style="color:#C85478; font-size:1.2rem; flex-shrink:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></span>
+    <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; color:#5C3A22; margin:0; line-height:1.6;">
       <strong style="color:#2C1A0E;">Box prices</strong> (Kaju, Barfi, Peda, Milk Sweets &amp; Laddoos) are per kg. <strong style="color:#2C1A0E;">Individual prices</strong> (Gulab Jamun, Rasgulla, Rasmali) are per piece. Contact us for custom quantities &amp; bulk orders.
     </p>
   </div>
@@ -973,7 +876,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 
   <!-- ── LEAD-IN ── -->
   <section class="reveal" style="margin:0 0 0.5rem;">
-    <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:1.02rem; color:#5C3A22; line-height:1.75; max-width:780px; margin:0 0 1rem;">
+    <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:1.02rem; color:#5C3A22; line-height:1.75; max-width:780px; margin:0 0 1rem;">
       Every Indian sweet on this page is <strong style="font-weight:600; color:#2C1A0E;">100% eggless</strong> and made fresh to order in our own Sydney kitchen. Boxed mithai &mdash; kaju, barfi, peda, milk sweets and laddoos &mdash; is sold by the kilo from $33.99, and syrup sweets like gulab jamun, rasgulla and rasmali are sold per piece. Everything is made for pickup from <a href="/locations" style="color:#C85478; text-decoration:none; border-bottom:1px solid rgba(200,84,120,0.35);">Harris Park or Riverstone</a>.
     </p>
     <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -989,7 +892,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="category-heading reveal">
       <h2 class="font-display" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; white-space:nowrap; margin:0;">
         Kaju Sweets
-        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$39.99 / kg</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$39.99 / kg</span>
       </h2>
     </div>
     <div class="sweets-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1.25rem;">
@@ -1114,7 +1017,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="category-heading reveal">
       <h2 class="font-display" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; white-space:nowrap; margin:0;">
         Barfi
-        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$34.99 / kg</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$34.99 / kg</span>
       </h2>
     </div>
     <div class="sweets-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1.25rem;">
@@ -1223,7 +1126,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="category-heading reveal">
       <h2 class="font-display" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; white-space:nowrap; margin:0;">
         Peda
-        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$34.99 / kg</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$34.99 / kg</span>
       </h2>
     </div>
     <div class="sweets-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1.25rem;">
@@ -1300,7 +1203,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="category-heading reveal">
       <h2 class="font-display" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; white-space:nowrap; margin:0;">
         Milk Sweets
-        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$36.99 / kg</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">$36.99 / kg</span>
       </h2>
     </div>
     <div class="sweets-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1.25rem;">
@@ -1469,7 +1372,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="category-heading reveal">
       <h2 class="font-display" style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; white-space:nowrap; margin:0;">
         Laddoos
-        <span style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">From $33.99 / kg</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; background:rgba(200,84,120,0.10); padding:3px 10px; border-radius:9999px; vertical-align:middle; margin-left:8px;">From $33.99 / kg</span>
       </h2>
     </div>
     <div class="sweets-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1.25rem;">
@@ -1531,28 +1434,28 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="reveal" style="max-width:680px; margin:0 0 2rem;">
       <div class="section-label" style="margin-bottom:0.9rem;">Why Our Mithai</div>
       <h2 class="font-display" style="font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 0.75rem; line-height:1.1;">What makes these Indian sweets different</h2>
-      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
         Three things, and they are the reasons most of our regulars started ordering from us in the first place.
       </p>
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
 
       <div class="reveal" style="background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1.25rem; padding:1.6rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.06);">
-        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;">verified</span>
+        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></svg></span>
         <h3 class="font-display" style="font-size:1.35rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.5rem; line-height:1.2;">No eggs anywhere in the kitchen</h3>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Num Num&rsquo;s is a 100% eggless bakery, not a bakery with an eggless option. There is no egg in the sweets, no egg in the cakes, and no egg in the kitchen they are made in &mdash; so there is nothing to double-check before you order. Vegetarian and Jain-friendly families can pick anything on this page.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Num Num&rsquo;s is a 100% eggless bakery, not a bakery with an eggless option. There is no egg in the sweets, no egg in the cakes, and no egg in the kitchen they are made in &mdash; so there is nothing to double-check before you order. Vegetarian and Jain-friendly families can pick anything on this page.</p>
       </div>
 
       <div class="reveal reveal-d1" style="background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1.25rem; padding:1.6rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.06);">
-        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;">schedule</span>
+        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
         <h3 class="font-display" style="font-size:1.35rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.5rem; line-height:1.2;">Made fresh to order, here in Sydney</h3>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Mithai is made fresh to order rather than mass-produced &mdash; the same kitchen, the same day. Tell us the date you need the box for and we will have it ready for the time you collect. For festival weeks and large trays, the earlier you message, the easier it is for us to say yes.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Mithai is made fresh to order rather than mass-produced &mdash; the same kitchen, the same day. Tell us the date you need the box for and we will have it ready for the time you collect. For festival weeks and large trays, the earlier you message, the easier it is for us to say yes.</p>
       </div>
 
       <div class="reveal reveal-d2" style="background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1.25rem; padding:1.6rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.06);">
-        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;">scale</span>
+        <span class="material-symbols-outlined" style="color:#C85478; font-size:1.6rem; display:block; margin-bottom:0.6rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg></span>
         <h3 class="font-display" style="font-size:1.35rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.5rem; line-height:1.2;">Sold by the kilo, priced up front</h3>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Boxed sweets are priced per kilogram and every price is printed on this page, so you know roughly what a 500 g or a 2 kg box costs before you message us. Syrup sweets &mdash; gulab jamun, rasgulla and rasmali &mdash; are priced per piece if you only want a few.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Boxed sweets are priced per kilogram and every price is printed on this page, so you know roughly what a 500 g or a 2 kg box costs before you message us. Syrup sweets &mdash; gulab jamun, rasgulla and rasmali &mdash; are priced per piece if you only want a few.</p>
       </div>
 
     </div>
@@ -1563,7 +1466,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="reveal" style="max-width:680px; margin:0 0 2rem;">
       <div class="section-label" style="margin-bottom:0.9rem;">Know Your Mithai</div>
       <h2 class="font-display" style="font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 0.75rem; line-height:1.1;">A short guide to the six ranges</h2>
-      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
         What each sweet actually is, who it suits, and how it is sold. Prices are the ones on the cards above.
       </p>
     </div>
@@ -1571,38 +1474,38 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 
       <div class="reveal" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #C8A84B; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Kaju Sweets</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$39.99 per kg</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Cashew mithai: finely ground cashews cooked down with sugar into a soft, dense fudge. This is the range people reach for when the box is a gift. <strong style="font-weight:600; color:#2C1A0E;">Kaju Katri</strong> is the classic diamond-cut cashew slice usually searched for as kaju katli; alongside it we make Kaju Kalash, Kaju Pan, Kaju Cassata and the rolled Laju Pista, Laju Kasata and Kaju Anjeer. Mild rather than syrupy, and easy to hand around.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$39.99 per kg</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Cashew mithai: finely ground cashews cooked down with sugar into a soft, dense fudge. This is the range people reach for when the box is a gift. <strong style="font-weight:600; color:#2C1A0E;">Kaju Katri</strong> is the classic diamond-cut cashew slice usually searched for as kaju katli; alongside it we make Kaju Kalash, Kaju Pan, Kaju Cassata and the rolled Laju Pista, Laju Kasata and Kaju Anjeer. Mild rather than syrupy, and easy to hand around.</p>
       </div>
 
       <div class="reveal reveal-d1" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #C85478; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Barfi</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">A milk-based fudge set firm and cut into squares or diamonds &mdash; the everyday mithai of most Indian households, and the sweet people most often come looking for near them. We make it Plain, Almond, Pista, Mathura, Chocolate and Basan. It travels well, keeps its shape on a tray and is the safest choice if you are buying for a crowd with mixed tastes.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">A milk-based fudge set firm and cut into squares or diamonds &mdash; the everyday mithai of most Indian households, and the sweet people most often come looking for near them. We make it Plain, Almond, Pista, Mathura, Chocolate and Basan. It travels well, keeps its shape on a tray and is the safest choice if you are buying for a crowd with mixed tastes.</p>
       </div>
 
       <div class="reveal reveal-d2" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #C87850; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Peda</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Thickened milk rolled into small rounds and pressed flat &mdash; softer and milkier than barfi, with a gentler sweetness. Peda is the traditional pick for a puja, a naming ceremony or handing out good news, and it suits people who find syrup sweets too rich. Plain, Almond, Mathura and Pista, sold by the kilo.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Thickened milk rolled into small rounds and pressed flat &mdash; softer and milkier than barfi, with a gentler sweetness. Peda is the traditional pick for a puja, a naming ceremony or handing out good news, and it suits people who find syrup sweets too rich. Plain, Almond, Mathura and Pista, sold by the kilo.</p>
       </div>
 
       <div class="reveal reveal-d3" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #7A5030; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Milk Sweets</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$36.99 per kg</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">The grainier, richer end of the counter. <strong style="font-weight:600; color:#2C1A0E;">Milk Cake</strong> is the caramelised, crumbly one people search for by name; <strong style="font-weight:600; color:#2C1A0E;">Kalakand</strong> is softer and more granular; Chumchum is light and syrup-kissed; and the Mix Sweet box is there for when you cannot decide. For anyone who likes mithai dense and properly milky, start here.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$36.99 per kg</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">The grainier, richer end of the counter. <strong style="font-weight:600; color:#2C1A0E;">Milk Cake</strong> is the caramelised, crumbly one people search for by name; <strong style="font-weight:600; color:#2C1A0E;">Kalakand</strong> is softer and more granular; Chumchum is light and syrup-kissed; and the Mix Sweet box is there for when you cannot decide. For anyone who likes mithai dense and properly milky, start here.</p>
       </div>
 
       <div class="reveal reveal-d4" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #8C2818; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Gulab Jamun &amp; Rasgulla</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg box &middot; from $2.49 each</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">The syrup sweets, served soft and soaked. Gulab jamun are dark, dense and best eaten warm; rasgulla are pale, spongy and much lighter. Buy them boxed by the kilo at $34.99, or individually &mdash; Syrup Gulab Jamun and Syrup Rasgulla are $2.49 each and Rasmali is $2.99 each &mdash; which is the easy way to add a few to a cake order.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">$34.99 per kg box &middot; from $2.49 each</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">The syrup sweets, served soft and soaked. Gulab jamun are dark, dense and best eaten warm; rasgulla are pale, spongy and much lighter. Buy them boxed by the kilo at $34.99, or individually &mdash; Syrup Gulab Jamun and Syrup Rasgulla are $2.49 each and Rasmali is $2.99 each &mdash; which is the easy way to add a few to a cake order.</p>
       </div>
 
       <div class="reveal reveal-d5" style="background:#fff; border:1px solid rgba(44,26,14,0.08); border-left:3px solid #D4963B; border-radius:1rem; padding:1.4rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.05);">
         <h3 class="font-display" style="font-size:1.3rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.15rem;">Laddoos</h3>
-        <p style="font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">From $33.99 per kg</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Round, hand-rolled and the traditional sweet for festivals, prasad and celebrations. Kesar Laddo and Yellow Laddo are $33.99 per kg; Panjari Laddo, the coarser, nuttier one, is $35.99 per kg. Laddoos are the most practical mithai to buy in bulk because they hold their shape and portion out neatly.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#C85478; margin:0 0 0.6rem;">From $33.99 per kg</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0;">Round, hand-rolled and the traditional sweet for festivals, prasad and celebrations. Kesar Laddo and Yellow Laddo are $33.99 per kg; Panjari Laddo, the coarser, nuttier one, is $35.99 per kg. Laddoos are the most practical mithai to buy in bulk because they hold their shape and portion out neatly.</p>
       </div>
 
     </div>
@@ -1613,10 +1516,10 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div class="reveal" style="max-width:780px; margin:0 0 2rem;">
       <div class="section-label" style="margin-bottom:0.9rem;">Ordering &amp; Pickup</div>
       <h2 class="font-display" style="font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 0.9rem; line-height:1.1;">How to order, pick up and buy in bulk</h2>
-      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0 0 0.9rem;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0 0 0.9rem;">
         Order by messaging us on <a href="https://wa.me/61425697725" target="_blank" rel="noopener" style="color:#C85478; text-decoration:none; border-bottom:1px solid rgba(200,84,120,0.35);">WhatsApp</a>, calling <a href="tel:+61425697725" style="color:#C85478; text-decoration:none; border-bottom:1px solid rgba(200,84,120,0.35);">+61 425 697 725</a>, or using the <a href="/order" style="color:#C85478; text-decoration:none; border-bottom:1px solid rgba(200,84,120,0.35);">online order form</a>. Tell us which sweets you want, the weight or number of pieces, the date, and which store you will collect from. Every order is made fresh for pickup from our Harris Park or Riverstone stores, ready at the time you choose.
       </p>
-      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.95rem; color:#5C3A22; line-height:1.75; margin:0;">
         Buying for Diwali, Raksha Bandhan, a wedding, a naming ceremony or an office tray? Because the boxed ranges are sold by the kilo, bulk and mixed orders are simple &mdash; choose the ranges, tell us the total weight, and we will quote it. We also put together gift boxes across the ranges for festivals and events. Peak festival dates fill up first, so message early with your date rather than on the day.
       </p>
     </div>
@@ -1626,16 +1529,16 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
       <div class="reveal" style="background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1.25rem; padding:1.6rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.06);">
         <div class="section-label" style="margin-bottom:0.7rem;">Pickup Store</div>
         <h3 class="font-display" style="font-size:1.4rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.55rem;">Harris Park</h3>
-        <p style="font-family:'Jost',sans-serif; font-weight:400; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0 0 0.35rem;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.88rem; color:#8B6A5A; line-height:1.7; margin:0 0 1rem;">Daily 11 am &ndash; 10 pm</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:400; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0 0 0.35rem;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.88rem; color:#8B6A5A; line-height:1.7; margin:0 0 1rem;">Daily 11 am &ndash; 10 pm</p>
         <a href="/locations" class="btn-sweet-outline" style="padding:9px 20px; font-size:0.82rem;">Store details</a>
       </div>
 
       <div class="reveal reveal-d1" style="background:#fff; border:1px solid rgba(200,84,120,0.15); border-radius:1.25rem; padding:1.6rem 1.5rem; box-shadow:0 2px 12px rgba(44,26,14,0.06);">
         <div class="section-label" style="margin-bottom:0.7rem;">Pickup Store</div>
         <h3 class="font-display" style="font-size:1.4rem; font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.55rem;">Riverstone</h3>
-        <p style="font-family:'Jost',sans-serif; font-weight:400; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0 0 0.35rem;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765</p>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.88rem; color:#8B6A5A; line-height:1.7; margin:0 0 1rem;">Daily 9 am &ndash; 6:30 pm</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:400; font-size:0.9rem; color:#5C3A22; line-height:1.7; margin:0 0 0.35rem;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.88rem; color:#8B6A5A; line-height:1.7; margin:0 0 1rem;">Daily 9 am &ndash; 6:30 pm</p>
         <a href="/locations" class="btn-sweet-outline" style="padding:9px 20px; font-size:0.82rem;">Store details</a>
       </div>
 
@@ -1646,7 +1549,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
   <section style="margin-top:4.5rem;" aria-label="Indian sweets frequently asked questions">
     <style>
       .faq-item{background:#fff;border:1px solid rgba(200,84,120,0.12);border-radius:1rem;margin-bottom:1rem;box-shadow:0 2px 12px rgba(44,26,14,0.04);overflow:hidden;}
-      .faq-item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:'Jost',sans-serif;font-size:1rem;font-weight:600;color:#2C1A0E;transition:color 0.2s ease;}
+      .faq-item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:'Jost','Jost Fallback',sans-serif;font-size:1rem;font-weight:600;color:#2C1A0E;transition:color 0.2s ease;}
       .faq-item summary::-webkit-details-marker{display:none;}
       .faq-item summary:hover{color:#C85478;}
       .faq-item summary:focus-visible{outline:2px solid #C85478;outline-offset:-2px;border-radius:1rem;}
@@ -1655,7 +1558,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
       .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);}
       .faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) rotate(0deg);}
       .faq-item[open] summary{color:#C85478;}
-      .faq-answer{padding:0 1.5rem 1.4rem;font-family:'Jost',sans-serif;font-weight:300;font-size:0.9rem;color:#5C3A22;line-height:1.7;}
+      .faq-answer{padding:0 1.5rem 1.4rem;font-family:'Jost','Jost Fallback',sans-serif;font-weight:300;font-size:0.9rem;color:#5C3A22;line-height:1.7;}
       @media (prefers-reduced-motion: reduce){.faq-icon,.faq-icon::before,.faq-icon::after{transition:none;}}
     </style>
     <div style="max-width:760px; margin:0 auto;">
@@ -1709,7 +1612,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     <div>
       <div class="section-label" style="margin-bottom:0.5rem;">Order Your Sweets</div>
       <h3 class="font-display" style="font-size:clamp(1.4rem,3vw,2rem); font-weight:600; letter-spacing:-0.02em; color:#2C1A0E; margin:0 0 0.35rem;">Ready to place an order?</h3>
-      <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; margin:0;">Order online or get in touch via WhatsApp for custom quantities, gift boxes, and event orders.</p>
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.9rem; color:#5C3A22; margin:0;">Order online or get in touch via WhatsApp for custom quantities, gift boxes, and event orders.</p>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:0.75rem; flex-shrink:0;">
       <a href="https://wa.me/61425697725" target="_blank" rel="noopener" class="btn-cta">
@@ -1733,19 +1636,19 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
       <div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
           <picture><source srcset="brand_assets/Logo_TParent_56.webp" type="image/webp"><img loading="lazy" decoding="async" src="brand_assets/Logo_TParent_56.webp" alt="Num Num's Bakery" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:50%;"></picture>
-          <span style="font-family:'Jost',sans-serif;font-size:1.2rem;font-weight:600;color:#FFF8F2;letter-spacing:-0.01em;">Num Num's Bakery</span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:1.2rem;font-weight:600;color:#FFF8F2;letter-spacing:-0.01em;">Num Num's Bakery</span>
         </div>
-        <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.875rem;color:rgba(255,248,242,0.55);line-height:1.75;margin:0 0 1.5rem;max-width:260px;">100% eggless cakes and sweets made fresh to order in Sydney. Pick up from Harris Park or Riverstone.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif;font-weight:300;font-size:0.875rem;color:rgba(255,248,242,0.55);line-height:1.75;margin:0 0 1.5rem;max-width:260px;">100% eggless cakes and sweets made fresh to order in Sydney. Pick up from Harris Park or Riverstone.</p>
         <div style="display:flex;gap:8px;">
           <a href="https://www.instagram.com/numnumsbakery/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
           <a href="https://www.facebook.com/Numnumsbakeryharrispark/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           <a href="https://wa.me/61425697725" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
           <a href="tel:+61425697725" class="footer-social-btn" aria-label="Phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
         </div>
-        <a href="mailto:info.numnumsbakery@gmail.com" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:400;color:rgba(255,248,242,0.5);text-decoration:none;transition:color 0.2s ease;" onmouseenter="this.style.color='#E8A4B5'" onmouseleave="this.style.color='rgba(255,248,242,0.5)'"><span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 0,'wght' 300,'OPSZ' 20,'GRAD' 0;">mail</span>info.numnumsbakery@gmail.com</a>
+        <a href="mailto:info.numnumsbakery@gmail.com" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.8rem;font-weight:400;color:rgba(255,248,242,0.5);text-decoration:none;transition:color 0.2s ease;" onmouseenter="this.style.color='#E8A4B5'" onmouseleave="this.style.color='rgba(255,248,242,0.5)'"><span class="material-symbols-outlined" style="font-size:1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span>info.numnumsbakery@gmail.com</a>
       </div>
       <div>
-        <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Our Sweets</h4>
+        <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Our Sweets</h4>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <a href="/indian-sweet" class="footer-nav-link">Kaju Sweets</a>
           <a href="/indian-sweet" class="footer-nav-link">Barfi &amp; Peda</a>
@@ -1755,15 +1658,15 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
         </div>
       </div>
       <div>
-        <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Visit Us</h4>
+        <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Visit Us</h4>
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div><div style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Harris Park</div><div style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150<br>Daily 11 am – 10 pm</div></div>
-          <div><div style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Riverstone</div><div style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765<br>Daily 9 am – 6:30 pm</div></div>
-          <div><a href="tel:+61425697725" style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:400;color:rgba(255,248,242,0.45);text-decoration:none;">+61 425 697 725</a></div>
+          <div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Harris Park</div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150<br>Daily 11 am – 10 pm</div></div>
+          <div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Riverstone</div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765<br>Daily 9 am – 6:30 pm</div></div>
+          <div><a href="tel:+61425697725" style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:400;color:rgba(255,248,242,0.45);text-decoration:none;">+61 425 697 725</a></div>
         </div>
       </div>
       <div>
-        <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Company</h4>
+        <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Company</h4>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <a href="/shop" class="footer-nav-link">Shop Cakes</a>
             <a href="/about" class="footer-nav-link">About Us</a>
@@ -1776,8 +1679,8 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
       </div>
     </div>
     <div style="border-top:1px solid rgba(255,248,242,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
-      <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
+      <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
+      <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
     </div>
   </div>
 </footer>
