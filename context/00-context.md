@@ -1,4 +1,4 @@
-Version 4 · Updated 2026-12-01 · Master copy: local folder (this repo, `main`)
+Version 5 · Updated 2026-12-14 · Master copy: local folder (this repo, `main`)
 
 # Num Num's Bakery website — context (READ THIS FIRST)
 
@@ -60,6 +60,7 @@ Never write a number into a plan or page that is not here or in `ops/catalog.mjs
 | Ops app | Done — in daily use since 2026-09-03 | `ops/CLAUDE.md` | — |
 | SEO fix plan | On hold until the 2026-12-08 read (core update) | `plans/SEO Fix Plan — 2026-10.md` | 8 Dec read |
 | Blog writer routine | Idle — "needs topic" 2026-11-05/12/19 (ledger exhausted, no unowned GSC demand) | `blog/topic-ledger.md` | SEO read |
+| Unslop + speed pass (agent team) | In progress on branch `unslop-speed` — main pages + `/shop`; Vaidik reviews before merge | this file → Decisions | Vaidik review |
 | GBP auto-posting | Removed 2026-12-07 (routines paused) | root `CLAUDE.md` → Architecture | — |
 | Phone assistant | Built, not live — no Twilio number, no voice chosen | `phone-agent/CLAUDE.md` | Vaidik |
 | Web push on Tarun's iPhone (VAPID key, bell re-tap) | Parked 2026-11-20 | `ops/CLAUDE.md` | — |
@@ -114,6 +115,9 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 
 ### GBP auto-posting removed (2026-12-07)
 - **Why:** ~70 posts over 6 months with no measurable effect: no UTM on links, Google organic flat-to-down Aug→Nov, published tests find posts do not move local rankings. Profiles and reviews stay. **Source:** Vaidik, 2026-12-07. **Rules:** root `CLAUDE.md` → Architecture.
+
+### Unslop + speed pass: mobile Lighthouse 100, polish not redesign (2026-12-14)
+- **Decided:** a 3-agent team (frontend dev, code/bug reviewer, customer-persona UI reviewer) runs the vendored `unslop` skill in polish mode on the main static pages + `/shop`, and a speed pass whose bar is **mobile Lighthouse 100 on `/`, `/order`, `/shop`** with proof from Lighthouse CLI. GSAP only where it replaces heavier animation, loaded deferred. Third-party scripts (GTM, Meta pixel, Stripe) are facaded or deferred to interaction/after load. Work lands on branch `unslop-speed`; Vaidik reviews before merge. **The heading font may change** if the pass needs it ("just do it"), with the brand guide and CLAUDE.md updated in the same change — this overrides the 2026-10-06 Cormorant decision only if exercised. **Risk stated once:** deferring GTM/pixel to interaction loses page-views/attribution from visitors who never interact. **Source:** Vaidik, 2026-12-14.
 
 ### CLAUDE.md split by area; this context file added (2026-11-20)
 - **Why:** the single file was 146 KB and loaded in full every session. Root is now ~46 KB, and the area files load only where they apply. Moved word for word. **Source:** /restructure, Vaidik 2026-11-20.
@@ -180,4 +184,5 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-14 | Orchestration rules added to CLAUDE.md; `unslop` skill vendored; unslop + Lighthouse-100 team started on `unslop-speed` | first agent-team run | Vaidik |
 | 2026-12-07 | GBP auto-posting removed; routines paused; image bank → `brand_assets/` | no measurable improvement | Vaidik |
