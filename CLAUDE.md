@@ -612,7 +612,7 @@ could not see from outside the repo. The research and the parked items are in
   **Read off both profiles 2026-11-21: Harris Park 4.2★ / 666 reviews,
   Riverstone 4.6★ / 88.** `reviewCount` is now 88 (it was an unsourced 50), and
   the visible "50+ Google reviews" became **"Riverstone 4.6 (88) · 750+ Google
-  reviews"**. The rule: **a rating always sits next to its own shop and count**
+  reviews"**. The rule: **a rating always sits next to its own shop and count** (exception, Vaidik 2026-10-06 and reaffirmed 2026-12-14: `/shop` keeps an unnamed "4.6 on Google" in `shop-app/lib/badges.ts`; do not flag it)
   — "4.6" alone, beside a total that is mostly Harris Park's 4.2, overstates the
   business (ACL s18), and five gold stars never sit beside a bare count. Re-read
   both profiles before changing any figure; never round up past what they show.
