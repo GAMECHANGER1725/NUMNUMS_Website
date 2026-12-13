@@ -87,6 +87,9 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
 
 ### Learned Rules
 - [Agent: Add concise, 1-line rules here whenever corrected or after resolving an unexpected failure.]
+- In a Node ESM "is this the entry script" check, compare `import.meta.url` to `pathToFileURL(process.argv[1]).href` — this repo's path has spaces, so a `file://` string compare is always false.
+- A temp dir outside the repo cannot `@import "tailwindcss"`; put Tailwind scratch files under `node_modules/.cache/`.
+- When regex-editing JSX class strings, keep the line's leading whitespace out of the substitution — collapsing double spaces flattened indentation (2026-12-14).
 
 ## Meta ads — the work lives outside this repo
 Before any Meta/Facebook/Instagram ad work, read
@@ -588,6 +591,25 @@ could not see from outside the repo. The research and the parked items are in
 - **The newsletter popup does not open on `/order`.** It locks body scroll and fires
   at 50% scroll depth, which a half-filled form reaches easily, so it was
   covering somebody mid-order to sell them a newsletter.
+
+### Speed pass — what keeps `/`, `/order`, `/shop` at mobile Lighthouse 100 (2026-12-14)
+- **No character the self-hosted fonts lack** on the 7 main pages or the shop. The
+  `/fonts/*.woff2` files are latin-only; a ★ ✓ ● → ✦ ↗ in text sends Chrome through
+  the system fonts during the first layout — measured 279ms → 21ms on `/` (4x CPU)
+  once they became CSS-mask shapes (`.nn-g .nn-star/.nn-stars/.nn-tick/.nn-arrow`,
+  `.nn-dot`) and lucide icons in the shop. General punctuation (— ’ ″ ·) is fine.
+- **The homepage hero video does not autoplay on phones** (<768px): the poster (frame 0)
+  shows until the first touch/scroll/key, then it plays. A 1.9MB file no bouncing
+  visitor downloads, and a first screen that settles (Speed Index 3.4s → 2.1s).
+  Desktop autoplays; reduced motion never does. The review rotator waits too.
+- **Analytics load on first interaction or ~5s after load at idle**, on the static
+  pages and the shop; queued `dataLayer`/`fbq` calls replay. `/shop/thank-you`
+  loads GTM at once so `purchase` cannot be lost.
+- The shop account menu loads Supabase only when a session is stored, on the auth
+  pages, or on intent (hover/focus/press on the icon).
+- Lighthouse on a **deploy preview** includes Netlify's collaboration drawer
+  (`/.netlify/scripts/cdp`, ~200ms long task); production does not. Block it with
+  `--blocked-url-patterns="*/.netlify/scripts/cdp*"` when measuring a preview.
 
 ### Pickup-only, and the marketplace link
 
