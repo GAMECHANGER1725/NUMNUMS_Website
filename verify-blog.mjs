@@ -795,6 +795,28 @@ const FACTS = {
   notes.push(`nav: ${navPages.length} pages are shop-first, ${pills.length} carry the cart pill`);
 }
 
+// ---------- Inlined critical CSS (speed pass 2026-12-14) ----------
+// The main static pages carry their own Tailwind build in <head> instead of
+// linking /style.css. Regenerate in memory; a page whose markup gained a class
+// its block does not have would render unstyled in that spot.
+{
+  let inlined;
+  try { ({ inlined } = await import('./scripts/build-inline-css.mjs')); } catch (e) {
+    fail(`scripts/build-inline-css.mjs failed to load: ${e.message}`);
+  }
+  if (inlined) {
+    const { INLINE_PAGES } = await import('./scripts/build-inline-css.mjs');
+    const stale = [];
+    for (const p of INLINE_PAGES) {
+      const html = read(`${p}.html`);
+      if (!html.includes('<!-- inline-css:start')) { fail(`${p}.html links /style.css instead of its inlined block — run node scripts/build-inline-css.mjs`); continue; }
+      try { if (inlined(html) !== html) stale.push(`${p}.html`); } catch (e) { fail(`inline CSS for ${p}.html: ${e.message}`); }
+    }
+    if (stale.length) fail(`stale inlined CSS in ${stale.join(', ')} — run node scripts/build-inline-css.mjs`);
+    else notes.push(`inline css: ${INLINE_PAGES.length} pages, blocks current`);
+  }
+}
+
 // ---------- Report ----------
 const n = posts.length;
 console.log(`posts ${n} | cards ${cardSlugs.length} | sitemap ${sitemapSlugs.length} | llms ${llmsSlugs.length} | redirects ${redirectSlugs.length} (= posts + 1)`);

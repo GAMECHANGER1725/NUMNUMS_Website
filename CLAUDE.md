@@ -126,6 +126,11 @@ deployed as the `review/` directory; treat it as an independent subproject, not 
 - Tailwind rebuild — only needed for the handful of pages that link `/style.css` (compiled from
   `src/input.css`; most pages use the Tailwind CDN script instead): `npx tailwindcss -i src/input.css -o style.css`.
   No `package.json` script wraps this — run the CLI directly.
+- **Inlined CSS on the 7 main pages** (`index order about indian-sweet locations privacy-policy terms`):
+  `node scripts/build-inline-css.mjs` — writes a per-page Tailwind build between the
+  `inline-css:start/end` markers in `<head>`, so those pages make no render-blocking CSS request.
+  **Re-run it after changing classes on any of them**; `verify-blog.mjs` regenerates in memory and
+  fails the deploy on a stale block. The other pages still link `/style.css` — don't purge it.
 - `reviews-app/`: `cd reviews-app && npm run dev|build|lint` (own `package.json`, own Next.js toolchain).
 - Ops app checks: **`node ops/verify.mjs`** — the ops site's Netlify build command, so a failure
   blocks that deploy the way `verify-blog.mjs` blocks the public one. Runs `ops/stats.test.mjs`
