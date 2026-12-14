@@ -26,8 +26,24 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["300", "400", "600"],
-  style: ["normal", "italic"],
+  style: ["normal"],
   display: "swap",
+});
+
+/*
+ * The italic is its own instance so it is NOT preloaded: it is only used for
+ * product-page review quotes and one sign-up line, never above the fold on
+ * /shop, and its preload competed with the CSS on every first load (speed
+ * pass, 2026-12-14). Same family name, so the browser merges the faces and
+ * `font-style: italic` on var(--font-cormorant) still finds it.
+ */
+const cormorantItalic = Cormorant_Garamond({
+  variable: "--font-cormorant-italic",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  display: "swap",
+  preload: false,
 });
 
 /**
@@ -61,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-AU"
-      className={`${cormorant.variable} ${jost.variable} ${icing.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${cormorantItalic.variable} ${jost.variable} ${icing.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Script id="gtm" strategy="afterInteractive">
