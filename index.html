@@ -1966,16 +1966,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     })();
   </script>
 
-  <script>
-    // Pin hero to exact visible viewport height — fixes Android Chrome address-bar bleed
-    (function() {
-      var hero = document.querySelector('.hero-section');
-      if (!hero) return;
-      function fit() { hero.style.minHeight = window.innerHeight + 'px'; }
-      fit();
-      window.addEventListener('resize', fit, { passive: true });
-    })();
-  </script>
 
   <!-- Lightbox overlay -->
   <div id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Cake photo">
