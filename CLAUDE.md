@@ -91,6 +91,7 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
 - [Agent: Add concise, 1-line rules here whenever corrected or after resolving an unexpected failure.]
 - In a Node ESM "is this the entry script" check, compare `import.meta.url` to `pathToFileURL(process.argv[1]).href` — this repo's path has spaces, so a `file://` string compare is always false.
 - A temp dir outside the repo cannot `@import "tailwindcss"`; put Tailwind scratch files under `node_modules/.cache/`.
+- Never pipe a check through `tail` in an `&&` chain: the pipe returns tail's exit code, so a failing `verify-blog.mjs` let a stale-CSS commit through (2026-12-14). Tailwind scans inline `<script>` text too, so deleting script code can change the inlined CSS.
 - When regex-editing JSX class strings, keep the line's leading whitespace out of the substitution — collapsing double spaces flattened indentation (2026-12-14).
 
 ## Meta ads — the work lives outside this repo
