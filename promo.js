@@ -386,7 +386,11 @@
   // that a half-filled form reaches easily, so it covers somebody mid-order to
   // sell them a newsletter. The shop is already excluded above;
   // the other page that takes an order deserves the same.
-  if (/^\/(terms|privacy-policy|order)\/?$/.test(location.pathname)) return;
+  //
+  // /indian-sweet: its middle half is the ordering steps, the sweet cards and
+  // the eggless FAQ, exactly where a 50% scroll fires (customer review,
+  // 2026-12-14). Someone reading how to order is already buying.
+  if (/^\/(terms|privacy-policy|order|indian-sweet)\/?$/.test(location.pathname)) return;
 
   var opened = false;
   var lastFocus = null;
