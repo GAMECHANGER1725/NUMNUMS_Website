@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Popover } from "@base-ui/react/popover";
 import { LogOut, User } from "lucide-react";
@@ -17,6 +17,13 @@ import { LogOut, User } from "lucide-react";
  * it the day that page exists, along with the `customer_user_id` column and
  * the RLS policy the plan parks until then.
  */
+const noSubscribe = () => () => {};
+function wantsSupabaseNow() {
+  let stored = false;
+  try { stored = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { /* private mode */ }
+  return stored || /\/(log-in|sign-up|reset-password|forgot-password)/.test(location.pathname);
+}
+
 export function AccountMenu() {
   const [email, setEmail] = useState<string | null>(null);
 
@@ -25,12 +32,11 @@ export function AccountMenu() {
   // sign in, or the visitor reaches for this menu. A signed-out shopper on
   // /shop never pays for it — parsing it during load was a long task on a
   // throttled phone (speed pass 2026-12-14).
-  const [want, setWant] = useState(false);
-  useEffect(() => {
-    let stored = false;
-    try { stored = Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { /* private mode */ }
-    if (stored || /\/(log-in|sign-up|reset-password|forgot-password)/.test(location.pathname)) setWant(true);
-  }, []);
+  // Read on the client snapshot rather than set from a mount effect: same
+  // answer, one render fewer, and no set-state-in-effect.
+  const auto = useSyncExternalStore(noSubscribe, wantsSupabaseNow, () => false);
+  const [intended, setIntended] = useState(false);
+  const want = auto || intended;
   useEffect(() => {
     if (!want) return;
     let live = true;
@@ -47,7 +53,7 @@ export function AccountMenu() {
     });
     return () => { live = false; unsub(); };
   }, [want]);
-  const intent = () => setWant(true);
+  const intent = () => setIntended(true);
 
   return (
     <Popover.Root>
