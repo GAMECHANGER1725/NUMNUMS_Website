@@ -609,6 +609,9 @@ could not see from outside the repo. The research and the parked items are in
   loads GTM at once so `purchase` cannot be lost.
 - The shop account menu loads Supabase only when a session is stored, on the auth
   pages, or on intent (hover/focus/press on the icon).
+- **No `content-visibility:auto` on page sections.** Tried in the speed pass and removed
+  2026-12-14: its placeholder heights made `/order` anchors land wrong (`#gallery` 216px
+  past on a phone, `#flavour-size-guide` 5,553px short).
 - Lighthouse on a **deploy preview** includes Netlify's collaboration drawer
   (`/.netlify/scripts/cdp`, ~200ms long task); production does not. Block it with
   `--blocked-url-patterns="*/.netlify/scripts/cdp*"` when measuring a preview.
@@ -742,7 +745,7 @@ Repetition is the #1 recurring failure on this project. Before writing anything:
 - **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
 - **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
 - **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
-- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
+- **Gradients:** Layer multiple radial gradients. No full-viewport grain/noise overlay: it repaints on every scroll frame (removed 2026-12-14 in the speed pass). Texture, if any, goes on a bounded element.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
 - **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
 - **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.
