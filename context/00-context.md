@@ -163,6 +163,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | `/shop` is still `noindex` (`shop-app/app/layout.tsx`) and missing from the sitemap, though live since 2026-10-13. Flip it + add to sitemap/`llms.txt`? (found 2026-11-21) | Vaidik | SEO, the only page that takes money | after 8 Dec |
 | Re-run the AI test for the failed questions (Indian sweets, wedding, Jain, Diwali, "tell me about Num Num's") + Perplexity, Copilot, AI Overview | Vaidik | complete baseline | 2026-12-08 |
 | Switch off the two GBP scenarios in Make.com (webhooks now receive nothing) | Vaidik | tidy | anytime |
+| A sharper shopfront photo for `/about` (current one is 518×388, blurry at desktop size) | Vaidik | trust on /about | open |
 | Every `.md` in the repo root is publicly fetchable (`noindex` only, netlify.toml). Accept, or block internal paths? | Vaidik | privacy of strategy docs | open |
 | 146 posts cite "Num Num's internal order data 2025-26" with percentages (only 19 orders are sourced). Verify against Supabase or strip? (found 2026-12-01) | Vaidik | never-invent-evidence rule, trust | 2026-12-08 review |
 | Which Instagram/Facebook handles are real (`numnumsbakery` + `Numnumsbakeryharrispark`, or `numnums.bakery` + `numnumsbakery`)? (found 2026-12-01) | Vaidik | schema sameAs | open |
@@ -189,6 +190,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-14 | Unslop answers: watermarked Baby_Shower_1 ("@MiNi CupOCakes") swapped for Baby_Shower_4; homepage section retitled "How it works"; /shop gets a one-line shops/phone/pickup strip; hero button "Order Your Cake" on all sizes. Open: sharper /about shopfront photo needed | team question | Vaidik |
 | 2026-12-14 | Shop rating stays unnamed "4.6 on Google"; croissants, pastries, CakeShake™ confirmed as products | unslop finding | Vaidik |
 | 2026-12-14 | Cupcakes confirmed: we sell them (Vaidik). Cupcake mentions in copy are true; `ops/catalog.mjs` still has no cupcake entry | open item closed | Vaidik |
 | 2026-12-14 | Orchestration rules added to CLAUDE.md; `unslop` skill vendored; unslop + Lighthouse-100 team started on `unslop-speed` | first agent-team run | Vaidik |
