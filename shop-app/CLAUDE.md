@@ -673,6 +673,8 @@ Full audit, Needs-Vaidik list and rejected ideas:
   `EarliestPickup`, from the same `minDueDate()` the cart calendar uses. It
   renders after mount: the export is built on another day, and baking that day
   in would promise a date that has passed.
+  It sits in **its own `<p>`** under the board intro, not inside it (2026-12-14): the
+  text change at hydration made the big intro paragraph re-report as LCP ~1.5s late.
 - **Per-serve price is a range** ("$3.57–$4.17 a serve") because servings are
   a range. Rounding to one flattering figure is not allowed.
 - **The star rating is Riverstone's 4.6, always linked to that profile.**
