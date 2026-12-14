@@ -1191,6 +1191,7 @@
   text-underline-offset: 3px;
   border-radius: 2px;
 }
+.nn-shop-strip a[href^="tel:"] { white-space: nowrap; }
 .nn-shop-strip a:hover { text-decoration-color: #C85478; }
 .nn-shop-strip a:active { color: #A03D5E; }
 .nn-shop-strip a:focus-visible { outline: 2px solid #C85478; outline-offset: 2px; }

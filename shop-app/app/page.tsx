@@ -262,7 +262,7 @@ export default function ShopPage() {
               ["spiderman", "A Spider-Man birthday cake with a 3D topper"],
               ["tiered", "A three-tier wedding cake with sugar roses"],
               ["dinosaur", "A dinosaur scene cake with sculpted figures"],
-              ["baby-shower", "A baby shower cake with fondant bottles and bears"],
+              ["baby-shower", "A two-tier baby shower cake with a teddy topper"],
             ].map(([slug, alt]) => (
               <li key={slug}>
                 <img
