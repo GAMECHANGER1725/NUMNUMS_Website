@@ -544,14 +544,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Order cards -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:stretch;" id="order-cards-grid">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start;" id="order-cards-grid">
 
         <!-- WhatsApp card — custom cake order form -->
         <form id="cake-order-form" novalidate class="order-card cursor-card" style="position:relative; scroll-margin-top:80px;">
           <div class="order-card-icon" style="width:44px;height:44px;border-radius:12px;background:rgba(37,211,102,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
             <span class="material-symbols-outlined" style="font-size:1.5rem;color:#25D366;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span>
           </div>
-          <h3 class="order-card-title">Order a Custom Cake</h3>
+          <h3 class="order-card-title">Your cake details</h3>
           <p style="font-family:'Jost','Jost Fallback',sans-serif;font-weight:300;font-size:0.85rem;color:#5C3A22;margin:0 0 0.85rem;line-height:1.6;">Fill in the details below and we'll pre-fill a WhatsApp message with your cake, ready to send.</p>
 
           <!-- GOAL-GRADIENT PROGRESS -->
@@ -731,7 +731,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </form>
 
         <!-- Phone card -->
-        <div class="order-card cursor-card reveal reveal-d1" style="border-top:4px solid #C85478; display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="order-card cursor-card reveal reveal-d1" style="border-top:4px solid #C85478; display:flex; flex-direction:column;">
           <div>
             <div style="width:44px; height:44px; border-radius:12px; background:rgba(200,84,120,0.10); display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;"><span class="material-symbols-outlined" style="font-size:1.5rem;color:#C85478;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span></div>
             <h3 class="order-card-title">Prefer to Call?</h3>
@@ -2134,7 +2134,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .shop-fork-here:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; border-radius: 4px; }
 
     /* Card titles — Jost 300, never Cormorant at heading size. */
-    .order-card-title { font-family: 'Jost','Jost Fallback',sans-serif; font-size: 1.45rem; font-weight: 300; letter-spacing: -0.02em; color: #2C1A0E; margin: 0 0 0.6rem; line-height: 1.2; }
+    .order-card-title { font-family: 'Cormorant Garamond','Cormorant Fallback',serif; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.02em; color: #2C1A0E; margin: 0 0 0.6rem; line-height: 1.2; }
 
     /* Pickup date + time: ported from the shop's NnWhenField (globals.css). */
     .nn-when-card { position: relative; border: 1px solid rgba(200,84,120,0.18); border-radius: 0.75rem; background: #fff; padding: 0.75rem; font-family: 'Jost','Jost Fallback',sans-serif; }
