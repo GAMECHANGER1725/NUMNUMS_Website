@@ -74,6 +74,8 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
   1. The specific objective and acceptance criteria.
   2. Relevant file paths and architectural context.
   3. Exact output format expected back.
+- **The lead is the plan reviewer (Vaidik, 2026-12-14).** In an agent team, a teammate that edits files sends its plan to the lead first (baseline, exact changes and files, risks) and writes no code until the lead approves. Reviewers who only read files skip this.
+- **Default orchestrator: the `build-review` workflow** (`.claude/workflows/build-review.js`, Vaidik 2026-12-14). For any task that needs agents, run it in `mode: "plan"` first, the lead reviews and approves the plan, then run it in `mode: "build"` with the approved plan. One builder edits files; reviewers are read-only and run in parallel; a proof agent runs timing tests alone, so the CPU isn't shared (Lighthouse swung 39→303ms TBT when panes ran in parallel). Pass `goal`, `acceptance`, `scope`, `branch`, `checks`, `reviewers`, `proof` as args. Watch it with `/workflows`. Prefer it to split-pane agent teams, which failed to open and kept working after a pause request.
 - **Enforce strict file ownership.** When running parallel agents, assign exclusive file or directory boundaries to each agent so they never edit the same file simultaneously.
 
 ### 3. Context Hygiene & Self-Healing
@@ -638,7 +640,7 @@ could not see from outside the repo. The research and the parked items are in
   **Read off both profiles 2026-11-21: Harris Park 4.2★ / 666 reviews,
   Riverstone 4.6★ / 88.** `reviewCount` is now 88 (it was an unsourced 50), and
   the visible "50+ Google reviews" became **"Riverstone 4.6 (88) · 750+ Google
-  reviews"**. The rule: **a rating always sits next to its own shop and count**
+  reviews"**. The rule: **a rating always sits next to its own shop and count** (exception, Vaidik 2026-10-06 and reaffirmed 2026-12-14: `/shop` keeps an unnamed "4.6 on Google" in `shop-app/lib/badges.ts`; do not flag it)
   — "4.6" alone, beside a total that is mostly Harris Park's 4.2, overstates the
   business (ACL s18), and five gold stars never sit beside a bare count. Re-read
   both profiles before changing any figure; never round up past what they show.
