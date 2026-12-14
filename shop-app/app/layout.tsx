@@ -14,8 +14,10 @@ import "./globals.css";
  * never sit in front of the first paint of a page someone is trying to pay on.
  * Since 2026-12-14 (speed pass) gtm.js itself loads on the first interaction
  * or ~5s after load, like the static pages; events pushed before then wait in
- * dataLayer and GTM replays them. /thank-you loads it at once, so `purchase`
- * cannot be lost to a customer who closes the tab quickly.
+ * dataLayer and GTM replays them. /thank-you and /cart load it at once, so
+ * `purchase` cannot be lost to a customer who closes the tab quickly, and
+ * `begin_checkout` cannot lose the race with the Stripe redirect when the
+ * first tap on the cart page is Pay.
  * The site CSP already allows googletagmanager.com, and /shop/* inherits it.
  */
 const GTM_ID = "GTM-NM5H6SSZ";
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 var done=0,ev=['pointerdown','keydown','touchstart','scroll'];
 function go(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,true);});
 var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';d.head.appendChild(j);}
-if(location.pathname.indexOf('/thank-you')>-1){go();return;}
+var p=location.pathname;if(p.indexOf("/thank-you")>-1||p.indexOf("/cart")>-1){go();return;}
 ev.forEach(function(e){w.addEventListener(e,go,{capture:true,passive:true});});
 function later(){setTimeout(function(){(w.requestIdleCallback||setTimeout)(go,{timeout:2000});},5000);}
 if(d.readyState==='complete')later();else w.addEventListener('load',later);})(window,document);`}

@@ -222,6 +222,11 @@ hero buttons, "Don't need a custom design? Shop our 15 flavours →" (`.hero-sho
 in `index.html`). Both hero buttons go to the quote form and the homepage had no
 content link to the shop at all. It stays a text link, never a third button.
 
+- **GTM loads at once on `/shop/cart` and `/shop/thank-you`; everywhere else on first
+  interaction or ~5s idle (speed pass, 2026-12-14).** On the cart the first tap is often
+  Pay, and Stripe's redirect can unload the page before a deferred gtm.js arrives, so
+  `begin_checkout` was lost. The check lives in the inline GTM script in `app/layout.tsx`.
+
 - **`netlify/functions/` holds deployable functions and nothing else.** Netlify bundles
   **every** file in there as a function, so a test file fails the deploy twice over — a v1
   function bundles to CommonJS and cannot do top-level await, and a dot in the filename is
@@ -468,6 +473,9 @@ content link to the shop at all. It stays a text link, never a third button.
   `DELAY_MS` timer was removed: on a phone it covered the whole hero on `/` and
   `/indian-sweet` before anyone had read it (customer-persona finding, unslop
   pass; approved by the team lead). Do not add a time trigger back.
+- **The popup never opens on `/order`, `/indian-sweet`, `/terms`, `/privacy-policy` or `/shop`**
+  (`promo.js` guard). `/indian-sweet` joined 2026-12-14: its 50% mark is the ordering
+  steps, sweet cards and eggless FAQ, so the popup covered someone reading how to buy.
 - **The popup is a newsletter signup and nothing else.** It asks for a first name
   and an email and posts to `/api/subscribe` → `netlify/functions/subscribe.mjs`,
   which upserts `marketing_contacts` with the **service role** (RLS, no write
