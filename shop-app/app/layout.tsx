@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Jost, Dancing_Script } from "next/font/google";
 import "./globals.css";
+import { STORES, SHOP_PHONE } from "@/lib/cart";
 
 /**
  * The same GTM container the static site loads, so the shop's funnel lands in
@@ -99,6 +100,15 @@ if(d.readyState==='complete')later();else w.addEventListener('load',later);})(wi
           />
         </noscript>
         {children}
+        {/* The shop had no footer: after the last card a phone visitor had no
+            address, phone or pickup rule, only the hamburger (customer walk,
+            Vaidik 2026-12-14). One line, facts from lib/cart.ts only. */}
+        <footer className="nn-shop-strip">
+          Pickup only, from{" "}
+          <a href={STORES[0].maps} target="_blank" rel="noopener">{STORES[0].label}</a> or{" "}
+          <a href={STORES[1].maps} target="_blank" rel="noopener">{STORES[1].label}</a>.
+          {" "}Call <a href={`tel:${SHOP_PHONE.tel}`}>{SHOP_PHONE.display}</a>
+        </footer>
       </body>
     </html>
   );

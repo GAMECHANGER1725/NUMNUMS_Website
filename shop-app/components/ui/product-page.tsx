@@ -76,7 +76,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-[72rem] px-4 pb-32 pt-6 sm:px-6 lg:pb-20">
+    <main className="mx-auto w-full max-w-[72rem] px-4 pb-12 pt-6 sm:px-6 lg:pb-20">
       <Link
         href="/"
         className="-m-2 inline-flex min-h-[32px] items-center gap-1 p-2 text-[0.84rem] font-semibold text-[#C85478]"

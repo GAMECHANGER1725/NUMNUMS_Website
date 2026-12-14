@@ -176,7 +176,7 @@ export default function CartPage() {
     return (
       <>
         <ShopHeader />
-        <main className="mx-auto w-full max-w-[64rem] px-4 pb-32 pt-8 sm:px-6 lg:pb-20">
+        <main className="mx-auto w-full max-w-[64rem] px-4 pb-12 pt-8 sm:px-6 lg:pb-20">
           <h1 className="font-display text-center text-[2.4rem] font-light leading-tight tracking-tight">
             Your order
           </h1>
@@ -204,7 +204,7 @@ export default function CartPage() {
   return (
     <>
       <ShopHeader />
-      <main className="mx-auto w-full max-w-[64rem] px-4 pb-32 pt-8 sm:px-6 lg:pb-20">
+      <main className="mx-auto w-full max-w-[64rem] px-4 pb-12 pt-8 sm:px-6 lg:pb-20">
         {/* Open the connection to Stripe while they are still choosing, so the
             redirect after "Pay" starts warm. React hoists this into <head>. */}
         <link rel="preconnect" href="https://checkout.stripe.com" />
