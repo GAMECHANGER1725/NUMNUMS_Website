@@ -167,6 +167,8 @@
     /* Section label */
     .section-label { display: inline-flex; align-items: center; gap: 12px; font-family: 'Jost','Jost Fallback',sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing:0.01em; text-transform:none; color: #C85478; }
     .section-label::before { content: ''; display: block; width: 28px; height: 2px; background: #C85478; border-radius: 2px; }
+    /* The hero eyebrow draws its own lighter rule (as /order does). */
+    .page-hero .section-label::before { display: none; }
 
     /* No scrollbar */
     .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
@@ -831,6 +833,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 <div class="page-hero">
   <div style="position:relative; z-index:1; max-width:1280px; margin:0 auto;">
     <div class="section-label" style="color:rgba(232,164,181,0.8); margin-bottom:1rem;">
+      <span style="background:rgba(232,164,181,0.8); height:2px; width:28px; border-radius:2px; display:block;"></span>
       Mithai Menu
     </div>
     <h1 class="font-display" style="font-size:clamp(2rem,5vw,4.5rem); font-weight:600; letter-spacing:-0.03em; color:#fff; margin:0 0 0.5rem; line-height:1.05;">

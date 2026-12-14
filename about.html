@@ -106,6 +106,8 @@
 
     .section-label{display:inline-flex;align-items:center;gap:12px;font-family: 'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.01em;text-transform:none;color:#C85478;}
     .section-label::before{content:'';display:block;width:28px;height:2px;background:#C85478;border-radius:2px;}
+    /* The hero eyebrow draws its own lighter rule (as /order does). */
+    .page-hero .section-label::before { display: none; }
 
     .page-hero{background:linear-gradient(135deg,#2C1A0E 0%,#5C3A22 60%,#2C1A0E 100%);position:relative;overflow:hidden;padding:140px 1.5rem 80px;}
     .page-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(200,84,120,0.15) 0%,transparent 65%);pointer-events:none;}
