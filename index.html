@@ -192,7 +192,6 @@
     .btn-cta:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
     .btn-cta:active { transform: scale(0.97); }
     /* Split-by-intent hero CTA: desktop opens the structured builder, mobile opens WhatsApp directly */
-    .hero-cta-wa { display: none; }
 
     .btn-secondary {
       display: inline-flex;
@@ -245,9 +244,13 @@
         row-gap: 0.15rem;
       }
       .btn-cta, .btn-secondary { flex: 1 !important; min-width: 0 !important; padding-left: 10px !important; padding-right: 10px !important; justify-content: center !important; }
-      .hero-cta-web { display: none !important; }
-      .hero-cta-wa { display: inline-flex !important; white-space: nowrap !important; font-size: 0.8rem !important; gap: 5px !important; }
+      .hero-cta-web { white-space: nowrap !important; font-size: 0.8rem !important; gap: 5px !important; }
       #hero-badge { font-size: 0.75rem !important; letter-spacing: 0 !important; }
+    }
+    /* Under 360px "Order Your Cake" leaves "Explore Our Cakes" no room for one line: stack them. */
+    @media (max-width: 359px) {
+      .hero-cta-row { flex-wrap: wrap !important; }
+      .hero-cta-row > a { flex: 1 1 100% !important; }
     }
     .hero-video {
       position: absolute;
@@ -985,9 +988,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </p>
 
       <!-- CTAs -->
-      <div style="display:flex; flex-wrap:nowrap; gap:10px; align-items:center; margin-bottom:0.9rem;">
+      <div class="hero-cta-row" style="display:flex; flex-wrap:nowrap; gap:10px; align-items:center; margin-bottom:0.9rem;">
         <a href="/order" class="btn-cta hero-cta-web">Order Your Cake</a>
-        <a href="/order" class="btn-cta hero-cta-wa">Get a Quote</a>
         <a href="#our-cakes" class="btn-secondary" style="border-color:rgba(255,255,255,0.4); color:#fff;"
            onclick="event.preventDefault(); document.getElementById('our-cakes').scrollIntoView({behavior:'smooth'});">
           Explore Our Cakes
@@ -1084,7 +1086,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section style="padding:5rem 1.5rem 5.5rem; background:#FFF8F2;">
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.1fr 0.9fr; gap:3rem; align-items:center;" class="problem-grid">
       <div class="reveal">
-        <div class="section-label" style="margin-bottom:1rem;">The problem</div>
         <h2 class="font-display" style="font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 1rem; line-height:1.15;">Finding a cake that's actually eggless shouldn't take all week.</h2>
         <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:1rem; color:#5C3A22; line-height:1.7; margin:0 0 1rem;">
           Most "eggless" cakes are a supermarket cake with the egg quietly left out — dense, dry, and baked in the same kitchen as everything else. Genuinely egg-free usually means a long drive across Sydney, or a home baker who can't guarantee your date. And when the party's in five days, most places just say no.
@@ -1094,7 +1095,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </p>
       </div>
       <div class="cursor-card" style="background:#2C1A0E; border-radius:1.5rem; padding:2.25rem; position:relative; overflow:hidden;">
-        <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.01em; text-transform:none; color:#E8A4B5; margin-bottom:0.9rem;">The Send-a-Photo Eggless System</div>
+        <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.01em; text-transform:none; color:#E8A4B5; margin-bottom:0.9rem;">How it works</div>
         <div style="display:flex; flex-direction:column; gap:0.9rem;">
           <div style="display:flex; gap:12px; align-items:flex-start;">
             <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:700; color:#fff;">1</span>
@@ -1181,7 +1182,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- Baby Shower -->
         <div class="cake-card reveal reveal-d2" style="background:#fff; border-radius:1.5rem; overflow:hidden; box-shadow:0 2px 12px rgba(44,26,14,0.07), 0 1px 3px rgba(44,26,14,0.04); border:1px solid rgba(200,84,120,0.08);">
           <div style="position:relative; overflow:hidden; aspect-ratio:3/4; background:#FFF8F2;">
-            <img src="cake_photos/Baby%20Shower/Baby_Shower_1.jpg" alt="Baby Shower Cake" loading="lazy"
+            <img src="cake_photos/Baby%20Shower/Baby_Shower_4.jpg" alt="Baby Shower Cake" loading="lazy"
                  style="width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.5s ease;">
             <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,0.6) 0%, transparent 55%); pointer-events:none;"></div>
             <div style="position:absolute; inset:0; background:rgba(200,84,120,0.08); mix-blend-mode:multiply; pointer-events:none;"></div>
