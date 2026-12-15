@@ -623,6 +623,21 @@ const FACTS = {
     if (claims === 0) fail('the shop board carries no claim badge at all — see shop-app/lib/badges.ts');
     if (claims > 3) fail(`the shop board carries ${claims} claim badges; badge everything and you have labelled nothing`);
     notes.push(`shop: ${pages.length} pages carry no unprovable urgency claim, board has ${claims} badges`);
+    // NEXT_PUBLIC_ values are baked in at build time. Built without
+    // shop-app/.env.local, the shop looks normal and nobody can log in: that
+    // shipped 2026-12-15. Matched by format, as Netlify has no .env.local.
+    const js = readdirSync(join(shopDir, '_next'), { recursive: true })
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => readFileSync(join(shopDir, '_next', f), 'utf8')).join('\n');
+    const absent = Object.entries({
+      NEXT_PUBLIC_SUPABASE_URL: /https:\/\/[a-z0-9]{20}\.supabase\.co/,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: /sb_publishable_[\w-]{20,}/,
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: /\d+-[a-z0-9]{20,}\.apps\.googleusercontent\.com/,
+    }).filter(([, re]) => !re.test(js)).map(([name]) => name);
+    for (const name of absent) {
+      fail(`shop/ was built without ${name}, so customer login is broken — copy shop-app/.env.local in from the main checkout, then rebuild shop/ (see shop-app/CLAUDE.md)`);
+    }
+    if (!absent.length) notes.push('shop: login settings are in the build');
   }
 }
 
