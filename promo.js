@@ -19,14 +19,15 @@
  *
  * It deliberately does NOT open on arrival. Google penalises interstitials that
  * block content immediately after a click from search, and this business runs on
- * local SEO. It opens after real engagement instead: 5s or half a page.
+ * local SEO. It opens after real engagement instead: half a page scrolled.
+ * (The 5s timer was dropped 2026-12-14: on phones it covered the hero before
+ * anyone had read it — customer-persona finding, unslop pass.)
  */
 (function () {
   'use strict';
 
   var SEEN_KEY = 'nn_promo_seen_v1';
   var AUTH_KEY_RE = /^sb-.+-auth-token$/;
-  var DELAY_MS = 5000;
   var SCROLL_FRACTION = 0.5;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -107,12 +108,12 @@
     + 'max-width:calc(100vw - 24px);padding:8px;background:#FFF8F2;border:1px solid rgba(200,84,120,0.18);'
     + 'border-radius:0.7rem;box-shadow:0 2px 6px rgba(44,26,14,.06),0 18px 38px -14px rgba(44,26,14,.28);'
     + 'font-family:Jost,sans-serif;text-align:left;}'
-    + '.nn-acct-pop h4{margin:4px 8px 8px;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;'
-    + 'text-transform:uppercase;color:rgba(92,58,34,0.55);}'
+    + '.nn-acct-pop h4{margin:4px 8px 8px;font-size:0.75rem;font-weight:500;letter-spacing:0.01em;'
+    + 'text-transform:none;color:rgba(92,58,34,0.55);}'
     + '.nn-acct-who{margin:0 8px 10px;padding-bottom:10px;font-size:0.84rem;font-weight:500;color:#2C1A0E;'
     + 'border-bottom:1px solid rgba(200,84,120,0.15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
     + '.nn-acct-pop a,.nn-acct-pop button.nn-acct-item{display:block;width:100%;margin:6px 0 0;padding:10px 12px;'
-    + 'border-radius:9999px;font-size:0.85rem;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;}'
+    + 'border-radius:9999px;font-size:0.85rem;font-weight:500;text-align:center;text-decoration:none;cursor:pointer;}'
     + '.nn-acct-primary{background:#C85478;color:#FFF8F2;border:2px solid #C85478;}'
     + '.nn-acct-primary:hover{background:#A03D5E;border-color:#A03D5E;}'
     + '.nn-acct-ghost{background:transparent;color:#C85478;border:2px solid #C85478;}'
@@ -235,7 +236,7 @@
       '#nav-cart .bhi-bg,#nav-cart .bhi-hover{display:none!important;}'
       + '#nav-cart .bhi-text{transform:none!important;opacity:1!important;'
       + 'display:inline-flex;align-items:center;gap:6px;}'
-      + '#nav-cart{transition:background-color .3s ease,color .3s ease,border-color .3s ease;}'
+      + '#nav-cart{font-weight:500!important;transition:background-color .3s ease,color .3s ease,border-color .3s ease;}'
       + '#nav-cart:hover{background:#C85478!important;color:#FFF8F2!important;}'
       // Holding something: solid, at EVERY width — this is the bit that was
       // hidden behind a media query. Cream, not #fff, because that is what
@@ -385,7 +386,11 @@
   // that a half-filled form reaches easily, so it covers somebody mid-order to
   // sell them a newsletter. The shop is already excluded above;
   // the other page that takes an order deserves the same.
-  if (/^\/(terms|privacy-policy|order)\/?$/.test(location.pathname)) return;
+  //
+  // /indian-sweet: its middle half is the ordering steps, the sweet cards and
+  // the eggless FAQ, exactly where a 50% scroll fires (customer review,
+  // 2026-12-14). Someone reading how to order is already buying.
+  if (/^\/(terms|privacy-policy|order|indian-sweet)\/?$/.test(location.pathname)) return;
 
   var opened = false;
   var lastFocus = null;
@@ -459,9 +464,9 @@
 
   var CSS = [
     '.nnp-backdrop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,12,5,.62);opacity:0;transition:opacity .25s ease}',
-    '.nnp-backdrop.nnp-in{opacity:1}',
-    '.nnp-card{position:relative;width:100%;max-width:860px;max-height:92dvh;overflow-y:auto;border-radius:1.25rem;background:#fff;box-shadow:0 24px 60px -12px rgba(44,26,14,.45);transform:translateY(10px) scale(.985);transition:transform .28s cubic-bezier(.34,1.56,.64,1);font-family:Jost,system-ui,sans-serif;color:#2C1A0E;line-height:1.7}',
-    '.nnp-backdrop.nnp-in .nnp-card{transform:none}',
+    '.nnp-backdrop.nnp-in{opacity:1;transition:opacity .7s ease-out}',
+    '.nnp-card{position:relative;width:100%;max-width:860px;max-height:92dvh;overflow-y:auto;border-radius:1.25rem;background:#fff;box-shadow:0 24px 60px -12px rgba(44,26,14,.45);opacity:0;transform:translateY(18px);transition:opacity .2s ease,transform .2s ease;font-family:Jost,system-ui,sans-serif;color:#2C1A0E;line-height:1.7}',
+    '.nnp-backdrop.nnp-in .nnp-card{opacity:1;transform:none;transition:opacity .8s ease-out .15s,transform .9s cubic-bezier(.22,1,.36,1) .15s}',
     '.nnp-grid{display:grid}',
     '@media(min-width:768px){.nnp-grid{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);max-height:92dvh}.nnp-card{overflow:hidden}.nnp-left{overflow-y:auto;min-height:0}}',
     /* form side */
@@ -767,18 +772,16 @@
     });
 
     requestAnimationFrame(function () { root.classList.add('nnp-in'); });
-    setTimeout(function () { if (root) name.focus(); }, 300);
+    setTimeout(function () { if (root) name.focus(); }, 1000); // after the slow entrance, so the keyboard does not jump up mid-fade
   }
 
   /* ---------------------------------------------------------------- trigger */
 
   // Never on arrival — see the note at the top of this file.
-  var timer = setTimeout(open, DELAY_MS);
   function onScroll() {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (max > 0 && window.scrollY / max >= SCROLL_FRACTION) {
-      clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
       open();
     }

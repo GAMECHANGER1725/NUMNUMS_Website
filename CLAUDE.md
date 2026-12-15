@@ -91,6 +91,10 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
 
 ### Learned Rules
 - [Agent: Add concise, 1-line rules here whenever corrected or after resolving an unexpected failure.]
+- In a Node ESM "is this the entry script" check, compare `import.meta.url` to `pathToFileURL(process.argv[1]).href` — this repo's path has spaces, so a `file://` string compare is always false.
+- A temp dir outside the repo cannot `@import "tailwindcss"`; put Tailwind scratch files under `node_modules/.cache/`.
+- Never pipe a check through `tail` in an `&&` chain: the pipe returns tail's exit code, so a failing `verify-blog.mjs` let a stale-CSS commit through (2026-12-14). Tailwind scans inline `<script>` text too, so deleting script code can change the inlined CSS.
+- When regex-editing JSX class strings, keep the line's leading whitespace out of the substitution — collapsing double spaces flattened indentation (2026-12-14).
 
 ## Meta ads — the work lives outside this repo
 Before any Meta/Facebook/Instagram ad work, read
@@ -130,6 +134,11 @@ deployed as the `review/` directory; treat it as an independent subproject, not 
 - Tailwind rebuild — only needed for the handful of pages that link `/style.css` (compiled from
   `src/input.css`; most pages use the Tailwind CDN script instead): `npx tailwindcss -i src/input.css -o style.css`.
   No `package.json` script wraps this — run the CLI directly.
+- **Inlined CSS on the 7 main pages** (`index order about indian-sweet locations privacy-policy terms`):
+  `node scripts/build-inline-css.mjs` — writes a per-page Tailwind build between the
+  `inline-css:start/end` markers in `<head>`, so those pages make no render-blocking CSS request.
+  **Re-run it after changing classes on any of them**; `verify-blog.mjs` regenerates in memory and
+  fails the deploy on a stale block. The other pages still link `/style.css` — don't purge it.
 - `reviews-app/`: `cd reviews-app && npm run dev|build|lint` (own `package.json`, own Next.js toolchain).
 - Ops app checks: **`node ops/verify.mjs`** — the ops site's Netlify build command, so a failure
   blocks that deploy the way `verify-blog.mjs` blocks the public one. Runs `ops/stats.test.mjs`
@@ -588,6 +597,28 @@ could not see from outside the repo. The research and the parked items are in
   at 50% scroll depth, which a half-filled form reaches easily, so it was
   covering somebody mid-order to sell them a newsletter.
 
+### Speed pass — what keeps `/`, `/order`, `/shop` at mobile Lighthouse 100 (2026-12-14)
+- **No character the self-hosted fonts lack** on the 7 main pages or the shop. The
+  `/fonts/*.woff2` files are latin-only; a ★ ✓ ● → ✦ ↗ in text sends Chrome through
+  the system fonts during the first layout — measured 279ms → 21ms on `/` (4x CPU)
+  once they became CSS-mask shapes (`.nn-g .nn-star/.nn-stars/.nn-tick/.nn-arrow`,
+  `.nn-dot`) and lucide icons in the shop. General punctuation (— ’ ″ ·) is fine.
+- **The homepage hero video does not autoplay on phones** (<768px): the poster (frame 0)
+  shows until the first touch/scroll/key, then it plays. A 1.9MB file no bouncing
+  visitor downloads, and a first screen that settles (Speed Index 3.4s → 2.1s).
+  Desktop autoplays; reduced motion never does. The review rotator waits too.
+- **Analytics load on first interaction or ~5s after load at idle**, on the static
+  pages and the shop; queued `dataLayer`/`fbq` calls replay. `/shop/thank-you`
+  loads GTM at once so `purchase` cannot be lost.
+- The shop account menu loads Supabase only when a session is stored, on the auth
+  pages, or on intent (hover/focus/press on the icon).
+- **No `content-visibility:auto` on page sections.** Tried in the speed pass and removed
+  2026-12-14: its placeholder heights made `/order` anchors land wrong (`#gallery` 216px
+  past on a phone, `#flavour-size-guide` 5,553px short).
+- Lighthouse on a **deploy preview** includes Netlify's collaboration drawer
+  (`/.netlify/scripts/cdp`, ~200ms long task); production does not. Block it with
+  `--blocked-url-patterns="*/.netlify/scripts/cdp*"` when measuring a preview.
+
 ### Pickup-only, and the marketplace link
 
 - **Pickup-only is stated in the hero on `/` and `/order`**, as a qualifier and
@@ -717,7 +748,7 @@ Repetition is the #1 recurring failure on this project. Before writing anything:
 - **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
 - **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
 - **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
-- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
+- **Gradients:** Layer multiple radial gradients. No full-viewport grain/noise overlay: it repaints on every scroll frame (removed 2026-12-14 in the speed pass). Texture, if any, goes on a bounded element.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
 - **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
 - **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.

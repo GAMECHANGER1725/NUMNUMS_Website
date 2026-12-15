@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet } from "lucide-react";
+import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet, ArrowUpRight } from "lucide-react";
 import { cartStore, writeCart, money, addLine, cartCount, MAX_CAKES, depositCents } from "@/lib/cart";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
 import { SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, sizeLabel, sizeServes } from "@/lib/catalog";
@@ -76,7 +76,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-[72rem] px-4 pb-32 pt-6 sm:px-6 lg:pb-20">
+    <main className="mx-auto w-full max-w-[72rem] px-4 pb-12 pt-6 sm:px-6 lg:pb-20">
       <Link
         href="/"
         className="-m-2 inline-flex min-h-[32px] items-center gap-1 p-2 text-[0.84rem] font-semibold text-[#C85478]"
@@ -121,7 +121,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
               <p className="cake-plaque-note">Piped by hand on the day — check your spelling.</p>
             </figure>
           ) : (
-            <p className="mt-3 text-center text-[0.74rem] text-muted-foreground">
+            <p className="mt-3 text-center text-[0.75rem] text-muted-foreground">
               Add writing below and we&rsquo;ll pipe it on by hand.
             </p>
           )}
@@ -143,7 +143,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
                     {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3 w-3 fill-current" />)}
                   </span>
                   {GOOGLE_RATING.rating}
-                  {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} ↗
+                  {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
                 </a>
                 <span aria-hidden className="text-border">|</span>
               </>
@@ -179,14 +179,14 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
                   <span className="block text-[0.95rem] font-semibold">{s.label}</span>
                   {/* Larger only where the chips are three to a row; six to
                       a row has no room for it. */}
-                  <span className="block text-[0.72rem] leading-tight text-muted-foreground lg:text-[0.64rem]">
+                  <span className="block text-[0.75rem] leading-tight text-muted-foreground lg:text-[0.75rem]">
                     serves {s.serves}
                   </span>
-                  <span className="mt-0.5 block text-[0.7rem] font-medium tabular-nums">
+                  <span className="mt-0.5 block text-[0.75rem] font-medium tabular-nums">
                     {money(listPriceCents(s.code, flavour) ?? 0)}
                   </span>
                   {s.code === ORDER_BOOK.topSize && (
-                    <span className="mt-1 block text-[0.62rem] font-bold uppercase leading-[1.15] tracking-[0.04em] text-[#A03D5E] lg:text-[0.56rem]">
+                    <span className="mt-1 block text-[0.75rem] font-bold leading-[1.15] text-[#A03D5E] lg:text-[0.75rem]">
                       Most ordered
                     </span>
                   )}
@@ -219,7 +219,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
               value={wording}
               onChange={(e) => setWording(e.target.value)}
             />
-            <p className="mt-1 text-[0.72rem] text-muted-foreground">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground">
               {wording.trim()
                 ? `${60 - wording.length} characters left. Check your spelling — we pipe it exactly.`
                 : "We pipe it by hand, exactly as you type it."}
@@ -230,7 +230,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
                 $39.99, and the kitchen receives a plain cake with a sentence
                 piped on it. Saying what the field is NOT is worth more than
                 any banner, because this is the moment the mistake is made. */}
-            <p className="mt-1 text-[0.72rem] text-muted-foreground">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground">
               Words only — for a theme, a photo or tiers,{" "}
               <a href="/order" className="font-semibold text-[#C85478] underline-offset-2 hover:underline">
                 that&rsquo;s a custom cake
@@ -320,7 +320,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
                 </span>
                 <span className="block px-3 py-2.5">
                   <span className="block text-[0.86rem] font-medium leading-tight">{name}</span>
-                  <span className="block text-[0.74rem] text-muted-foreground">
+                  <span className="block text-[0.75rem] text-muted-foreground">
                     from {money(listPriceCents("6 inch", name) ?? 0)}
                   </span>
                 </span>
@@ -337,7 +337,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
           addVisible ? "pointer-events-none translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}>
         <div className="mx-auto flex max-w-[40rem] items-center gap-3">
           <div className="min-w-0 leading-tight">
-            <p className="text-[0.72rem] text-muted-foreground">
+            <p className="text-[0.75rem] text-muted-foreground">
               {sizeLabel(size)} · serves {sizeServes(size)}
             </p>
             <p className="font-display text-[1.35rem] tabular-nums text-[#C85478]">{money(cents)}</p>

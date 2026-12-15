@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, EggOff, RotateCcw, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, CalendarCheck, EggOff, RotateCcw, ShieldCheck, Star, ArrowUpRight } from "lucide-react";
 import { ShopHeader } from "@/components/ui/shop-header";
 import { CakeRow } from "@/components/ui/cake-row";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
@@ -130,13 +130,17 @@ export default function ShopPage() {
           </h1>
           <p className="mt-2 max-w-[50ch] text-[0.95rem] leading-relaxed text-muted-foreground">
             No asking, no checking. All fifteen flavours are 100% eggless, baked to
-            order and decorated by hand. Order today, collect{" "}
-            <b className="font-semibold text-foreground"><EarliestPickup /></b>.
-            Want your own design?{" "}
+            order and decorated by hand. Want your own design?{" "}
             <a href="/order" className="font-semibold text-[#C85478] underline-offset-2 hover:underline">
               That&rsquo;s a custom cake
             </a>
             .
+          </p>
+          {/* Its own line on purpose: the date changes at hydration, and inside
+              the paragraph above that re-paint became a new, ~1.5s-later LCP. */}
+          <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
+            Order today, collect{" "}
+            <b className="font-semibold text-foreground"><EarliestPickup /></b>.
           </p>
           {GOOGLE_RATING && (
             <a href={GOOGLE_RATING.url} target="_blank" rel="noopener"
@@ -145,7 +149,7 @@ export default function ShopPage() {
                 {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
               </span>
               <b className="font-semibold text-foreground">{GOOGLE_RATING.rating}</b>
-              {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} ↗
+              {GOOGLE_RATING.count ? ` · ${GOOGLE_RATING.count} Google reviews` : " on Google"} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
             </a>
           )}
 
@@ -203,7 +207,7 @@ export default function ShopPage() {
                         most on list-page quick-adds. The whole card is the
                         link; this is its visible verb. */}
                     <span className="mt-1.5 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-                      <span className="whitespace-nowrap text-[0.74rem] text-muted-foreground">
+                      <span className="whitespace-nowrap text-[0.75rem] text-muted-foreground">
                         from {money(listPriceCents("6 inch", f.name) ?? 0)}
                       </span>
                       <span className="cake-order">
@@ -258,7 +262,7 @@ export default function ShopPage() {
               ["spiderman", "A Spider-Man birthday cake with a 3D topper"],
               ["tiered", "A three-tier wedding cake with sugar roses"],
               ["dinosaur", "A dinosaur scene cake with sculpted figures"],
-              ["baby-shower", "A baby shower cake with fondant bottles and bears"],
+              ["baby-shower", "A two-tier baby shower cake with a teddy topper"],
             ].map(([slug, alt]) => (
               <li key={slug}>
                 <img

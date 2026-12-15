@@ -154,7 +154,7 @@ export function GoogleButton({ onSignedIn, onError, matchWidthTo }: GoogleButton
     <div hidden={!ready} className="mt-5">
       <div className="mb-4 flex items-center gap-3">
         <span className="h-px flex-1 bg-border" />
-        <span className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="text-[0.75rem] font-semibold text-muted-foreground">
           or
         </span>
         <span className="h-px flex-1 bg-border" />
@@ -163,7 +163,7 @@ export function GoogleButton({ onSignedIn, onError, matchWidthTo }: GoogleButton
           should already match — the descendant cap is only insurance for the
           rare case the measurement runs before layout settles. */}
       <div ref={host} className="flex justify-center [&_div]:!max-w-full" />
-      <p className="mt-2 text-center text-[0.7rem] leading-snug text-muted-foreground">
+      <p className="mt-2 text-center text-[0.75rem] leading-snug text-muted-foreground">
         By continuing with Google you agree to our{" "}
         <a href="/terms" target="_blank" rel="noopener" className="font-medium text-[#C85478] underline-offset-2 hover:underline">
           Terms &amp; Conditions

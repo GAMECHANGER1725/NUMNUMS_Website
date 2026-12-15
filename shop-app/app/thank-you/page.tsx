@@ -201,7 +201,7 @@ export default function ThankYouPage() {
               card={status.card ? { label: cardLabel(status.card) } : null}
             >
               <div>
-                <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#C85478]">Collect on</p>
+                <p className="text-[0.75rem] font-medium text-[#C85478]">Collect on</p>
                 {status.due_at && (
                   <p className="font-medium">
                     {sydney(status.due_at, { weekday: "long", day: "numeric", month: "long" })}
@@ -225,7 +225,7 @@ export default function ThankYouPage() {
               </div>
               {session && orders.length > 0 && (
                 <div>
-                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#C85478]">Your receipt</p>
+                  <p className="text-[0.75rem] font-medium text-[#C85478]">Your receipt</p>
                   {orders.map((no) => (
                     <div key={no} className="mt-2 flex items-center gap-2">
                       <a href={receiptHref(session, no)} target="_blank" rel="noopener"

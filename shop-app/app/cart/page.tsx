@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, Lock, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, Lock, Trash2, ArrowUpRight } from "lucide-react";
 import { ShopHeader } from "@/components/ui/shop-header";
 import { CheckoutSteps } from "@/components/ui/checkout-steps";
 import { QtyStepper } from "@/components/ui/qty-stepper";
@@ -176,7 +176,7 @@ export default function CartPage() {
     return (
       <>
         <ShopHeader />
-        <main className="mx-auto w-full max-w-[64rem] px-4 pb-32 pt-8 sm:px-6 lg:pb-20">
+        <main className="mx-auto w-full max-w-[64rem] px-4 pb-12 pt-8 sm:px-6 lg:pb-20">
           <h1 className="font-display text-center text-[2.4rem] font-light leading-tight tracking-tight">
             Your order
           </h1>
@@ -204,7 +204,7 @@ export default function CartPage() {
   return (
     <>
       <ShopHeader />
-      <main className="mx-auto w-full max-w-[64rem] px-4 pb-32 pt-8 sm:px-6 lg:pb-20">
+      <main className="mx-auto w-full max-w-[64rem] px-4 pb-12 pt-8 sm:px-6 lg:pb-20">
         {/* Open the connection to Stripe while they are still choosing, so the
             redirect after "Pay" starts warm. React hoists this into <head>. */}
         <link rel="preconnect" href="https://checkout.stripe.com" />
@@ -302,7 +302,7 @@ export default function CartPage() {
                       <p className="w-[5.5rem] shrink-0 text-right">
                         <span className="block tabular-nums text-[0.98rem] font-semibold">{money(lineTotal[i])}</span>
                         {l.qty > 1 && (
-                          <span className="block text-[0.7rem] text-muted-foreground">
+                          <span className="block text-[0.75rem] text-muted-foreground">
                             {money(lineUnit[i])} each
                           </span>
                         )}
@@ -319,7 +319,7 @@ export default function CartPage() {
                     </div>
 
                     {room <= l.qty && (
-                      <p className="mt-2 text-[0.72rem] text-muted-foreground">
+                      <p className="mt-2 text-[0.75rem] text-muted-foreground">
                         {MAX_CAKES} cakes is the most we take in one online order.{" "}
                         <a href="/order" className="font-semibold text-[#C85478]">Ask us about a bigger one</a>.
                       </p>
@@ -369,7 +369,7 @@ export default function CartPage() {
                   {STORES.filter((st) => st.code === cart.store).map((st) => (
                     <a key={st.code} href={st.maps} target="_blank" rel="noopener"
                       className="mt-1 inline-flex min-h-[36px] items-center text-[0.8rem] font-semibold text-[#C85478] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C85478]">
-                      Directions to {st.label} ↗
+                      Directions to {st.label} <ArrowUpRight className="inline h-[0.9em] w-[0.9em]" aria-hidden />
                     </a>
                   ))}
                 </fieldset>
@@ -473,7 +473,7 @@ export default function CartPage() {
                   ? <><Loader2 className="h-4 w-4 animate-spin" />Opening secure checkout</>
                   : <><Lock className="h-4 w-4" />Pay deposit {money(deposit)} <ArrowRight className="h-4 w-4" /></>}
               </button>
-              <p className="mt-2 text-center text-[0.72rem] leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-center text-[0.75rem] leading-relaxed text-muted-foreground">
                 Paying confirms you accept our{" "}
                 <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-[#C85478] underline-offset-2 hover:underline">
                   Terms &amp; Conditions
@@ -538,7 +538,7 @@ export default function CartPage() {
             payVisible ? "pointer-events-none translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}>
           <div className="mx-auto flex max-w-[40rem] items-center gap-3">
             <div className="min-w-0 leading-tight">
-              <p className="text-[0.72rem] text-muted-foreground">Pay today</p>
+              <p className="text-[0.75rem] text-muted-foreground">Pay today</p>
               <p className="font-display text-[1.35rem] tabular-nums text-[#C85478]">{money(deposit)}</p>
             </div>
             <button type="button" onClick={go} disabled={busy} tabIndex={payVisible ? -1 : 0}
@@ -550,7 +550,7 @@ export default function CartPage() {
           </div>
           {/* The rest of the deal, at the moment of tapping: the summary card
               that says it is a screen or more above this bar on a phone. */}
-          <p className="mx-auto mt-1.5 max-w-[40rem] text-center text-[0.7rem] text-muted-foreground">
+          <p className="mx-auto mt-1.5 max-w-[40rem] text-center text-[0.75rem] text-muted-foreground">
             {money(total - deposit)} on collection · full refund up to 24h before
           </p>
         </div>

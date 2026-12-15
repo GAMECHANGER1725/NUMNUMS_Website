@@ -135,7 +135,7 @@ export function NnWhenField({
         {DAY_NAMES.map((d, i) => (
           <span
             key={i}
-            className="py-1 text-center text-[0.64rem] font-semibold uppercase tracking-wider text-muted-foreground"
+            className="py-1 text-center text-[0.75rem] font-semibold text-muted-foreground"
             aria-hidden
           >
             {d}

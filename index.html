@@ -2,23 +2,36 @@
 <html lang="en-AU" class="scroll-smooth">
 <head>
   <meta name="facebook-domain-verification" content="62d8w1p0kyhfuys97zqzylm5wqe33a" />
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WFVK3VJ6F6');
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14). Everything pushed before then is queued
+    // in dataLayer / the fbq stub and replays when the libraries arrive.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    gtag('js', new Date());
+    gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -43,25 +56,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="100% Eggless Cake Shop Sydney | Num Num's Bakery">
   <meta name="twitter:description" content="Sydney's 100% eggless cake shop. Custom birthday &amp; celebration cakes from $39.99, 2 days' notice. Pickup only from Harris Park or Riverstone.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/brand_assets/og-home.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted, latin only, one variable file per family (+ Cormorant italic, not preloaded: quotes and below-fold emphasis only) (speed pass 2026-12-14).
+       Jost stops at 500 — the brand guide's ceiling — and font-synthesis is off,
+       so a stray 600/700 renders at 500 instead of a faux bold. */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    /* Metric-matched fallbacks (measured from the real fonts) so the swap does not move text. */
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+    html{font-synthesis:none;}
+    .material-symbols-outlined{display:inline-flex;width:1em;height:1em;flex-shrink:0;vertical-align:-0.125em;}
+    .material-symbols-outlined svg{width:100%;height:100%;}
+
+    /* Glyph shapes drawn as masks, not characters: the self-hosted latin fonts
+       have no ★ ✓ → ●, and each missing glyph sent Chrome hunting through the
+       system fonts during the first layout (~200ms of TBT on a throttled phone). */
+    .nn-g{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;}
+    .nn-star{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");}
+    .nn-stars{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E");width:5.4em;-webkit-mask:var(--m) left center/1.08em 1em repeat-x;mask:var(--m) left center/1.08em 1em repeat-x;}
+    .nn-tick{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");}
+    .nn-arrow{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");width:1.05em;margin-left:0.15em;}
+    .nn-dot{display:inline-block;width:0.4rem;height:0.4rem;border-radius:50%;background:currentColor;}
+  </style>
+  <!-- inline-css:start (generated by scripts/build-inline-css.mjs; edit src/input.css, not this) -->
+<style>/*! tailwindcss v4.3.0 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-ease:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--ease-out:cubic-bezier(0, 0, .2, 1);--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--font-display:"Cormorant Garamond", serif}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.visible{visibility:visible}.fixed{position:fixed}.static{position:static}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline{display:inline}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.table{display:table}.flex-shrink{flex-shrink:1}.grow{flex-grow:1}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.flex-wrap{flex-wrap:wrap}.scroll-smooth{scroll-behavior:smooth}.border{border-style:var(--tw-border-style);border-width:1px}.font-display{font-family:var(--font-display)}.ring{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}</style>
+<!-- inline-css:end -->
   <style>
     * { box-sizing: border-box; }
     body {
       background-color: #FFF8F2;
       color: #2C1A0E;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       line-height: 1.7;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
       overflow-x: hidden;
     }
-    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .font-display { font-family: 'Cormorant Garamond','Cormorant Fallback',serif; }
+    h2.font-display { line-height: 1.1; }
 
     /* Scroll reveal */
     .reveal {
@@ -87,7 +124,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       box-shadow: 0 2px 20px rgba(44,26,14,0.10);
     }
     .nav-link {
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 500;
       font-size: 0.875rem;
       letter-spacing: 0.02em;
@@ -110,7 +147,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #nav-pill:has(.nav-link:hover) #nav-indicator > div { opacity: 1; }
 
     /* Interactive hover button */
-    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
+    .btn-hover-interactive { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; padding: 10px 28px; border-radius: 9999px; border: 2px solid #C85478; background: transparent; color: #C85478; font-family: 'Jost','Jost Fallback',sans-serif; font-weight: 500; font-size: 0.875rem; letter-spacing: 0.02em; text-decoration: none; cursor: pointer; min-width: 148px; }
     .btn-hover-interactive .bhi-text { position: relative; z-index: 1; transform: translateX(4px); transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff; z-index: 1; transform: translateX(48px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; white-space: nowrap; }
     .btn-hover-interactive .bhi-bg { position: absolute; left: 12px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 9999px; background: #C85478; transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease, transform 0.3s ease; pointer-events: none; }
@@ -120,7 +157,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn-hover-interactive:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
 
     .nav-wordmark {
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 600;
       font-size: 1.5rem;
       color: #fff;
@@ -135,7 +172,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       gap: 6px;
       padding: 10px 22px;
       border-radius: 9999px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 600;
       font-size: 0.875rem;
       letter-spacing: 0.02em;
@@ -155,7 +192,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn-cta:focus-visible { outline: 2px solid #C85478; outline-offset: 3px; }
     .btn-cta:active { transform: scale(0.97); }
     /* Split-by-intent hero CTA: desktop opens the structured builder, mobile opens WhatsApp directly */
-    .hero-cta-wa { display: none; }
 
     .btn-secondary {
       display: inline-flex;
@@ -163,7 +199,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       gap: 6px;
       padding: 10px 22px;
       border-radius: 9999px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 600;
       font-size: 0.875rem;
       color: #C85478;
@@ -208,9 +244,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         row-gap: 0.15rem;
       }
       .btn-cta, .btn-secondary { flex: 1 !important; min-width: 0 !important; padding-left: 10px !important; padding-right: 10px !important; justify-content: center !important; }
-      .hero-cta-web { display: none !important; }
-      .hero-cta-wa { display: inline-flex !important; white-space: nowrap !important; font-size: 0.8rem !important; gap: 5px !important; }
-      #hero-badge { font-size: 0.62rem !important; letter-spacing: 0.06em !important; }
+      .hero-cta-web { white-space: nowrap !important; font-size: 0.8rem !important; gap: 5px !important; }
+      #hero-badge { font-size: 0.75rem !important; letter-spacing: 0 !important; }
+    }
+    /* Under 360px "Order Your Cake" leaves "Explore Our Cakes" no room for one line: stack them. */
+    @media (max-width: 359px) {
+      .hero-cta-row { flex-wrap: wrap !important; }
+      .hero-cta-row > a { flex: 1 1 100% !important; }
     }
     .hero-video {
       position: absolute;
@@ -257,21 +297,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: calc(68px + 1rem) 1.5rem 2rem;
     }
 
-    /* Material Symbols */
-    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; display: inline-block; line-height: 1; text-transform: none; letter-spacing: normal; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 300, 'OPSZ' 24, 'GRAD' 0; }
-
-    /* Grain texture */
-    .grain-bg::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      opacity: 0.025;
-      pointer-events: none;
-      z-index: 100;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-    }
-
     /* Card hover */
     .cake-card {
       transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
@@ -313,11 +338,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-family: 'Jost', sans-serif;
-      font-size: 0.7rem;
+      font-family: 'Jost','Jost Fallback',sans-serif;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing:0.01em;
+      text-transform:none;
       color: #C85478;
     }
     .section-label::before {
@@ -336,7 +361,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       #steps-grid  { grid-template-columns: 1fr !important; }
       #footer-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem !important; }
     }
-    @media (max-width: 400px) { #why-stats .stat-card { padding: 1.5rem 1rem !important; } #why-stats .font-display { font-size: 2rem !important; } }
+    .why-facts{margin:0;border-top:1px solid rgba(44,26,14,0.1);}
+    .why-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(44,26,14,0.1);}
+    .why-facts dt{font-family:'Jost','Jost Fallback',sans-serif;font-size:1rem;color:#5C3A22;}
+    .why-facts dd{margin:0;font-family:'Cormorant Garamond','Cormorant Fallback',serif;font-size:2.25rem;font-weight:600;line-height:1;color:#2C1A0E;font-variant-numeric:lining-nums tabular-nums;}
     @media (max-width: 480px) {
       #footer-grid { grid-template-columns: 1fr !important; }
     }
@@ -364,7 +392,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     #mobile-menu > a {
       display: block;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 1.35rem;
       font-weight: 500;
       color: #2C1A0E;
@@ -386,7 +414,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: 14px 34px;
       background: #C85478;
       color: #fff;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-weight: 600;
       font-size: 1rem;
       border-radius: 9999px;
@@ -412,7 +440,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     /* Step number */
     .step-num {
-      font-family: 'Jost', sans-serif;
+      font-family: 'Jost','Jost Fallback',sans-serif;
       font-size: 4rem;
       font-weight: 300;
       line-height: 1;
@@ -440,7 +468,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer-social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,248,242,0.07);border:1px solid rgba(255,248,242,0.10);display:flex;align-items:center;justify-content:center;color:rgba(255,248,242,0.55);text-decoration:none;transition:background 0.25s ease,color 0.25s ease,border-color 0.25s ease,transform 0.25s cubic-bezier(0.34,1.56,0.64,1);}
     .footer-social-btn:hover{background:#C85478;color:#fff;border-color:#C85478;transform:translateY(-2px);}
     .footer-social-btn:focus-visible{outline:2px solid #C85478;outline-offset:3px;}
-    .footer-nav-link{font-family:'Jost',sans-serif;font-size:0.875rem;color:rgba(255,248,242,0.55);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s ease;}
+    .footer-nav-link{font-family:'Jost','Jost Fallback',sans-serif;font-size:0.875rem;color:rgba(255,248,242,0.55);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s ease;}
     .footer-nav-link::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#C85478;opacity:0;transition:opacity 0.2s ease;}
     .footer-nav-link:hover{color:#E8A4B5;}
     .footer-nav-link:hover::before{opacity:1;}
@@ -450,9 +478,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ps-card{border-radius:1.25rem;padding:2rem;border:1px solid rgba(200,84,120,0.14);position:relative;overflow:visible;}
     .ps-card-left{background:#fff;box-shadow:0 2px 12px rgba(44,26,14,0.06);}
     .ps-card-right{background:#FFF8F2;box-shadow:0 2px 12px rgba(44,26,14,0.04);}
-    .ps-people-display{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:600;color:#2C1A0E;line-height:1;margin-bottom:1.5rem;}
-    .ps-size-display{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;color:#2C1A0E;line-height:1;}
-    .ps-price-display{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:#C85478;line-height:1.1;margin:0.5rem 0 1rem;}
+    .ps-people-display{font-family:'Cormorant Garamond','Cormorant Fallback',serif;font-size:3.2rem;font-weight:600;color:#2C1A0E;line-height:1;margin-bottom:1.5rem;}
+    .ps-size-display{font-family:'Cormorant Garamond','Cormorant Fallback',serif;font-size:4rem;font-weight:600;color:#2C1A0E;line-height:1;}
+    .ps-price-display{font-family:'Cormorant Garamond','Cormorant Fallback',serif;font-size:2.8rem;font-weight:600;color:#C85478;line-height:1.1;margin:0.5rem 0 1rem;}
     .ps-slider{width:100%;-webkit-appearance:none;appearance:none;height:10px;border-radius:9999px;outline:none;cursor:pointer;margin-bottom:1.5rem;touch-action:none;}
     .ps-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:#fff;border:2px solid rgba(200,84,120,0.3);border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(200,84,120,0.20);margin-top:-8px;transition:transform 0.15s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.15s ease,border-color 0.15s ease;}
     .ps-slider:hover::-webkit-slider-thumb{transform:scale(1.18);border-color:rgba(200,84,120,0.55);box-shadow:0 4px 16px rgba(200,84,120,0.30);}
@@ -479,20 +507,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width:680px){.wall-grid{column-count:1;}.wall-grid .ts-thumb-btn{height:250px;}}
 
     /* CTA trust badges + static hero social proof */
+    .hero-guarantee{margin:0.5rem 0 0.85rem;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.84rem;color:rgba(255,255,255,0.78);}
+    .hero-guarantee a{color:inherit;text-decoration:underline;text-decoration-color:rgba(232,164,181,0.6);text-underline-offset:3px;}
+    .hero-guarantee a:hover{color:#fff;}
+    .hero-guarantee a:focus-visible{outline:2px solid #E8A4B5;outline-offset:2px;border-radius:2px;}
     .cta-badges{display:flex;flex-wrap:wrap;gap:7px 16px;margin-bottom:0.85rem;max-width:540px;}
-    .cta-badges span{display:inline-flex;align-items:center;font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.01em;color:rgba(255,255,255,0.82);white-space:nowrap;}
-    .cta-badges span::before{content:'\2713';margin-right:5px;color:#E8A4B5;font-weight:700;}
+    .cta-badges span{display:inline-flex;align-items:center;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.01em;color:rgba(255,255,255,0.82);white-space:nowrap;}
+    .cta-badges span::before{content:'';display:inline-block;width:0.85em;height:0.85em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:5px;color:#E8A4B5;font-weight:700;}
     .cta-badges a{color:inherit;text-decoration:underline;text-decoration-color:rgba(232,164,181,0.6);text-underline-offset:2px;}
     .cta-badges a:hover{color:#fff;}
     .cta-badges a:focus-visible{outline:2px solid #E8A4B5;outline-offset:2px;border-radius:2px;}
-    .hero-shop-link{margin:0.15rem 0 0;font-family:'Jost',sans-serif;font-size:0.84rem;color:rgba(255,255,255,0.78);text-align:center;}
+    .hero-shop-link{margin:0.15rem 0 0;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.84rem;color:rgba(255,255,255,0.78);}
     .hero-shop-link a{color:#E8A4B5;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(232,164,181,0.55);}
     .hero-shop-link a:hover{color:#fff;}
     .hero-shop-link a:focus-visible{outline:2px solid #E8A4B5;outline-offset:2px;border-radius:2px;}
     .hero-proof{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 11px;padding:0.6rem 0.95rem;border-radius:12px;border:1px solid rgba(232,164,181,0.35);background:rgba(20,8,2,0.35);box-shadow:0 0 18px rgba(200,84,120,0.18),inset 0 1px 0 rgba(255,255,255,0.06);max-width:540px;}
     .hero-proof .hp-stars{color:#F4B400;font-size:0.82rem;letter-spacing:1px;}
-    .hero-proof .hp-rating{font-family:'Jost',sans-serif;font-size:0.74rem;font-weight:600;color:#fff;}
-    .hero-proof .hp-quote{font-family:'Jost',sans-serif;font-size:0.74rem;font-weight:300;font-style:italic;color:rgba(255,255,255,0.80);flex-basis:100%;transition:opacity 0.4s ease;}
+    .hero-proof .hp-rating{font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:500;color:#fff;}
+    .hero-proof .hp-quote{font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:300;font-style:italic;color:rgba(255,255,255,0.80);flex-basis:100%;transition:opacity 0.4s ease;}
     .hero-proof .hp-quote.hp-fade{opacity:0;}
 
     /* Photo thumbnail button */
@@ -508,7 +540,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ts-thumb-btn:focus-visible{outline:2px solid #C85478;outline-offset:3px;}
 
     /* Google review glass button */
-    .gr-review-btn{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0;padding:0.32rem 0.7rem;border-radius:999px;background:rgba(255,255,255,0.45);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);border:1px solid rgba(255,255,255,0.65);box-shadow:0 2px 8px rgba(44,26,14,0.10),inset 0 1px 0 rgba(255,255,255,0.5);font-family:'Jost',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.02em;color:#3C6DF0;text-decoration:none;white-space:nowrap;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease,background 0.2s ease;}
+    .gr-review-btn{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0;padding:0.32rem 0.7rem;border-radius:999px;background:rgba(255,255,255,0.45);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);border:1px solid rgba(255,255,255,0.65);box-shadow:0 2px 8px rgba(44,26,14,0.10),inset 0 1px 0 rgba(255,255,255,0.5);font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.02em;color:#3C6DF0;text-decoration:none;white-space:nowrap;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease,background 0.2s ease;}
     .gr-review-btn svg{width:11px;height:11px;flex-shrink:0;}
     .gr-review-btn:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 6px 16px rgba(66,133,244,0.22),inset 0 1px 0 rgba(255,255,255,0.6);background:rgba(255,255,255,0.65);}
     .gr-review-btn:active{transform:translateY(0) scale(0.98);}
@@ -865,168 +897,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
   </script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
+<!-- Meta Pixel Code: loader is at the top of <head> -->
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
-<body class="grain-bg">
-<div id="sk-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99998;background:#FFF8F2;overflow:hidden;pointer-events:all;will-change:opacity;">
-  <style>
-    .sk{background:linear-gradient(90deg,#EDE0D6 0%,#F8EEE6 35%,#FFF8F2 50%,#F8EEE6 65%,#EDE0D6 100%);background-size:300% 100%;animation:sk-shine 1.8s ease-in-out infinite;border-radius:6px;}
-    @keyframes sk-shine{0%{background-position:100% 0}100%{background-position:-100% 0}}
-    #sk-overlay *{box-sizing:border-box;margin:0;padding:0;}
-    @media(max-width:767px){.sk-d{display:none!important;}.sk-m{display:flex!important;}}
-    @media(min-width:768px){.sk-d{display:flex!important;}.sk-m{display:none!important;}}
-  </style>
-
-  <!-- NAV -->
-  <div style="position:absolute;top:0;left:0;right:0;height:72px;background:#fff;border-bottom:1px solid rgba(200,84,120,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;">
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="sk" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;"></div>
-      <div class="sk" style="width:110px;height:16px;border-radius:4px;"></div>
-    </div>
-    <!-- desktop links -->
-    <div class="sk-d" style="align-items:center;gap:28px;">
-      <div class="sk" style="width:72px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:96px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:48px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:90px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:68px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:36px;height:13px;border-radius:4px;"></div>
-      <div class="sk" style="width:108px;height:36px;border-radius:9999px;"></div>
-    </div>
-    <!-- mobile hamburger -->
-    <div class="sk-m" style="flex-direction:column;gap:5px;">
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-      <div class="sk" style="width:22px;height:2px;border-radius:2px;"></div>
-    </div>
-  </div>
-
-  <!-- HERO — dark espresso band -->
-  <div style="position:absolute;top:72px;left:0;right:0;background:#2C1A0E;padding:60px 2.5rem 56px;overflow:hidden;">
-    <!-- desktop 2-col -->
-    <div class="sk-d" style="max-width:1280px;margin:0 auto;align-items:center;gap:5rem;">
-      <div style="flex:1;min-width:0;">
-        <div class="sk" style="width:140px;height:22px;border-radius:9999px;margin-bottom:1.5rem;opacity:0.35;"></div>
-        <div class="sk" style="width:100%;height:56px;border-radius:8px;margin-bottom:12px;opacity:0.28;"></div>
-        <div class="sk" style="width:78%;height:56px;border-radius:8px;margin-bottom:28px;opacity:0.22;"></div>
-        <div class="sk" style="width:100%;height:14px;border-radius:4px;margin-bottom:8px;opacity:0.18;"></div>
-        <div class="sk" style="width:88%;height:14px;border-radius:4px;margin-bottom:8px;opacity:0.15;"></div>
-        <div class="sk" style="width:65%;height:14px;border-radius:4px;margin-bottom:32px;opacity:0.12;"></div>
-        <div style="display:flex;gap:14px;">
-          <div class="sk" style="width:164px;height:48px;border-radius:9999px;opacity:0.30;"></div>
-          <div class="sk" style="width:124px;height:48px;border-radius:9999px;opacity:0.18;"></div>
-        </div>
-      </div>
-      <div style="flex:0 0 420px;">
-        <div class="sk" style="width:100%;height:340px;border-radius:1.5rem;opacity:0.22;"></div>
-      </div>
-    </div>
-    <!-- mobile hero -->
-    <div class="sk-m" style="flex-direction:column;max-width:480px;margin:0 auto;">
-      <div class="sk" style="width:120px;height:20px;border-radius:9999px;margin-bottom:1.25rem;opacity:0.35;"></div>
-      <div class="sk" style="width:100%;height:44px;border-radius:6px;margin-bottom:10px;opacity:0.28;"></div>
-      <div class="sk" style="width:80%;height:44px;border-radius:6px;margin-bottom:24px;opacity:0.22;"></div>
-      <div class="sk" style="width:100%;height:13px;border-radius:4px;margin-bottom:7px;opacity:0.18;"></div>
-      <div class="sk" style="width:85%;height:13px;border-radius:4px;margin-bottom:24px;opacity:0.14;"></div>
-      <div class="sk" style="width:152px;height:44px;border-radius:9999px;opacity:0.30;"></div>
-    </div>
-  </div>
-
-  <!-- TRUST BAR -->
-  <div style="position:absolute;top:72px;left:0;right:0;" id="sk-trust-offset">
-    <script>
-      (function(){
-        var hero = document.querySelector('#sk-overlay [style*="background:#2C1A0E"]');
-        var trust = document.getElementById('sk-trust-offset');
-        if(hero && trust) trust.style.top = (72 + hero.offsetHeight) + 'px';
-      })();
-    </script>
-  </div>
-
-  <!-- CONTENT AREA (below hero) -->
-  <div id="sk-body" style="position:absolute;left:0;right:0;padding:3rem 2.5rem 0;">
-    <!-- 4 stat cards desktop -->
-    <div class="sk-d" style="max-width:1280px;margin:0 auto 3rem;gap:1.5rem;">
-      <div class="sk" style="flex:1;height:88px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:88px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:88px;border-radius:1.25rem;"></div>
-      <div class="sk" style="flex:1;height:88px;border-radius:1.25rem;"></div>
-    </div>
-    <!-- mobile stat cards -->
-    <div class="sk-m" style="flex-direction:column;gap:1rem;margin-bottom:2.5rem;">
-      <div class="sk" style="height:72px;border-radius:1.25rem;"></div>
-      <div class="sk" style="height:72px;border-radius:1.25rem;"></div>
-    </div>
-
-    <!-- section heading -->
-    <div style="max-width:1280px;margin:0 auto 2.5rem;text-align:center;">
-      <div class="sk" style="width:100px;height:10px;border-radius:4px;margin:0 auto 12px;"></div>
-      <div class="sk" style="width:340px;max-width:90%;height:36px;border-radius:6px;margin:0 auto 10px;"></div>
-      <div class="sk" style="width:220px;max-width:80%;height:14px;border-radius:4px;margin:0 auto;"></div>
-    </div>
-
-    <!-- cake card grid desktop -->
-    <div class="sk-d" style="max-width:1280px;margin:0 auto;gap:2rem;">
-      <div class="sk" style="flex:1;height:280px;border-radius:1.5rem;"></div>
-      <div class="sk" style="flex:1;height:280px;border-radius:1.5rem;"></div>
-      <div class="sk" style="flex:1;height:280px;border-radius:1.5rem;"></div>
-    </div>
-    <!-- cake card mobile -->
-    <div class="sk-m" style="flex-direction:column;gap:1.25rem;">
-      <div class="sk" style="height:220px;border-radius:1.25rem;"></div>
-      <div class="sk" style="height:220px;border-radius:1.25rem;"></div>
-    </div>
-  </div>
-
-  <script>
-    (function(){
-      // position content area below hero
-      function positionBody(){
-        var hero = document.querySelector('#sk-overlay [style*="background:#2C1A0E"]');
-        var body = document.getElementById('sk-body');
-        if(hero && body) body.style.top = (72 + hero.offsetHeight) + 'px';
-      }
-      positionBody();
-      window.addEventListener('resize', positionBody);
-
-      // fade out on load
-      function hideSkeleton(){
-        var el = document.getElementById('sk-overlay');
-        if(!el || el._hiding) return;
-        el._hiding = true;
-        el.style.transition = 'opacity 0.55s cubic-bezier(0.4,0,0.2,1)';
-        el.style.opacity = '0';
-        setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 580);
-      }
-      // Cleared at DOM readiness plus one frame — NEVER on window 'load'.
-      // 'load' waits for the hero video, GTM and the Meta pixel, which on
-      // this site settle at 22-31s, so the old 3000ms fallback was doing
-      // 100% of the work: every visitor waited 3s to see a page that had
-      // already painted at ~250-1200ms. The cap below is a safety net for
-      // a parse failure, not the normal path.
-      function revealPage(){ requestAnimationFrame(hideSkeleton); }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealPage);
-      else revealPage();
-      setTimeout(hideSkeleton, 1200);
-    })();
-  </script>
-</div>
+<body>
 
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NM5H6SSZ"
@@ -1081,8 +958,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- ═══════════════════════════════════════════ HERO ═══ -->
   <section class="hero-section" aria-label="Hero">
-    <video class="hero-video"
-           autoplay muted loop playsinline preload="none"
+    <video class="hero-video" id="hero-video"
+           muted loop playsinline preload="none"
            poster="brand_assets/hero-poster.webp">
       <source src="Hero_Section.webm" type="video/webm">
       <source src="Hero_Section_compressed.mp4" type="video/mp4">
@@ -1094,26 +971,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-content">
       <!-- Badge -->
       <div style="margin-bottom:0.75rem;">
-        <span id="hero-badge" style="display:inline-block; padding:6px 16px; border-radius:9999px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.10); font-family:'Jost',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.10em; text-transform:uppercase; color:rgba(255,255,255,0.92); white-space:nowrap;">
-          Sydney's 100% Eggless Bakery &nbsp;·&nbsp; Est. 2019
+        <span id="hero-badge" style="display:inline-block; padding:6px 16px; border-radius:9999px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.10); font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0;  color:rgba(255,255,255,0.92); white-space:nowrap;">
+          Sydney&rsquo;s 100% eggless bakery &nbsp;·&nbsp; since 2019
         </span>
       </div>
 
       <!-- H1 -->
-      <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.7rem,6vw,4.75rem); font-weight:600; line-height:1.06; letter-spacing:-0.03em; color:#fff; margin:0 0 0.75rem;">
+      <h1 style="font-family:'Cormorant Garamond','Cormorant Fallback',serif; font-size:clamp(2.7rem,6vw,4.75rem); font-weight:600; line-height:1.06; letter-spacing:-0.03em; color:#fff; margin:0 0 0.75rem;">
         A Custom Cake So Good,<br>
-        <em style="font-style:italic; font-weight:300;">No One Will Guess It's Eggless.</em>
+        <span style="font-weight:400;">No One Will Guess It&rsquo;s Eggless</span>
       </h1>
 
       <!-- Subheading -->
-      <p style="font-family:'Cormorant Garamond',serif; font-weight:300; font-style:italic; font-size:clamp(1.2rem,2.2vw,1.6rem); color:rgba(255,255,255,0.80); letter-spacing:0.01em; line-height:1.5; margin:0 0 1.1rem;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:400; font-size:clamp(1rem,1.6vw,1.15rem); color:rgba(255,255,255,0.86); line-height:1.6; margin:0 0 1.25rem; max-width:34rem;">
         Send us any design and we'll recreate it &mdash; 100% eggless, made fresh in 2 days. Pick up in Harris Park &amp; Riverstone.
       </p>
 
       <!-- CTAs -->
-      <div style="display:flex; flex-wrap:nowrap; gap:10px; align-items:center; margin-bottom:0.9rem;">
+      <div class="hero-cta-row" style="display:flex; flex-wrap:nowrap; gap:10px; align-items:center; margin-bottom:0.9rem;">
         <a href="/order" class="btn-cta hero-cta-web">Order Your Cake</a>
-        <a href="/order" class="btn-cta hero-cta-wa">Get a Quote</a>
         <a href="#our-cakes" class="btn-secondary" style="border-color:rgba(255,255,255,0.4); color:#fff;"
            onclick="event.preventDefault(); document.getElementById('our-cakes').scrollIntoView({behavior:'smooth'});">
           Explore Our Cakes
@@ -1125,7 +1001,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            who just wants one of our cakes had no way in except the
            hamburger. A text link, not a third button: custom stays the hero's
            main job, and this catches the shopper it would otherwise lose. -->
-      <p class="hero-shop-link">Don&rsquo;t need a custom design? <a href="/shop">Shop our 15 flavours &rarr;</a></p>
+      <p class="hero-shop-link">Don&rsquo;t need a custom design? <a href="/shop">Shop our 15 flavours<span class="nn-g nn-arrow" aria-hidden="true"></span></a></p>
 
       <!-- Pickup-only, in the homepage's own trust-row vocabulary.
            The hero subline already names the two shops; what it never said is
@@ -1134,21 +1010,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            intent — and the marketplace link catches the ones it filters out.
            Uber Eats is a TEXT LINK, never a button: a 25-35% commission
            channel does not get a filled CTA on our own homepage. -->
-      <p style="margin:0.8rem 0 0; font-family:'Jost',sans-serif; font-size:0.76rem; font-weight:400; color:rgba(255,255,255,0.55); text-align:center;">
+      <p style="margin:0.8rem 0 0; font-family:'Jost','Jost Fallback',sans-serif; font-size:0.76rem; font-weight:400; color:rgba(255,255,255,0.55);">
         <span style="font-weight:600; color:rgba(255,255,255,0.8);">Pickup only</span> &mdash; collect from Harris Park or Riverstone.
         Need delivery? <a href="https://www.ubereats.com/au/store/numnums-bakery/VptZyAwNTOKHCIDHgVGAlA" target="_blank" rel="noopener" data-marketplace="ubereats" style="color:rgba(232,164,181,0.92); text-decoration:underline; text-underline-offset:2px; font-weight:500;">Order on Uber&nbsp;Eats</a>
       </p>
       <!-- Trust badges + risk reversal (directly under CTA) -->
-      <div class="cta-badges">
-        <span>100% Eggless, every cake</span>
-        <span>Fresh, made in 2 days</span>
-        <span>We match your photo</span>
-        <span><a href="/terms#guarantee">Not right? Remade or refunded</a></span>
-      </div>
+      <p class="hero-guarantee"><a href="/terms#guarantee">Not right? We remake it or refund you</a></p>
 
       <!-- Rotating social proof — cycles through real reviews every 3 s -->
       <div class="hero-proof" id="hero-proof">
-        <span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="hp-stars"><span class="nn-g nn-stars" aria-hidden="true"></span></span>
         <span class="hp-rating">Riverstone 4.6 (88) &middot; 750+ Google reviews</span>
         <span class="hp-quote" id="hero-rotating-quote">&ldquo;It matched the picture we shared exactly.&rdquo; &mdash; Ankit A.</span>
       </div>
@@ -1161,50 +1032,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="trust-track" style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0; overflow:hidden;">
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#F4B400; font-size:1rem;">★★★★★</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">750+ Google Reviews</span>
+          <span class="nn-g nn-star" style="color:#F4B400; font-size:1rem;" aria-hidden="true"></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">750+ Google reviews, both shops</span>
         </div>
         <div class="trust-divider"></div>
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#C85478; font-size:1rem;">✓</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">100% Eggless, Every Cake</span>
+          <span class="nn-g nn-tick" style="color:#C85478; font-size:1rem;" aria-hidden="true"></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">100% Eggless, Every Cake</span>
         </div>
         <div class="trust-divider"></div>
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span class="material-symbols-outlined" style="color:#C85478; font-size:1.1rem;">location_on</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">Harris Park &amp; Riverstone</span>
+          <span class="material-symbols-outlined" style="color:#C85478; font-size:1.1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">Harris Park &amp; Riverstone</span>
         </div>
         <div class="trust-divider"></div>
 
         <div style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span class="material-symbols-outlined" style="color:#25D366; font-size:1.1rem;">chat</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">Custom Orders via WhatsApp</span>
+          <span class="material-symbols-outlined" style="color:#25D366; font-size:1.1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">Custom Orders via WhatsApp</span>
         </div>
 
         <!-- Duplicates for seamless mobile scroll — hidden on desktop -->
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#F4B400; font-size:1rem;">★★★★★</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">750+ Google Reviews</span>
+          <span class="nn-g nn-star" style="color:#F4B400; font-size:1rem;" aria-hidden="true"></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">750+ Google reviews, both shops</span>
         </div>
         <div class="trust-dupe trust-divider"></div>
 
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span style="color:#C85478; font-size:1rem;">✓</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">100% Eggless, Every Cake</span>
+          <span class="nn-g nn-tick" style="color:#C85478; font-size:1rem;" aria-hidden="true"></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">100% Eggless, Every Cake</span>
         </div>
         <div class="trust-dupe trust-divider"></div>
 
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span class="material-symbols-outlined" style="color:#C85478; font-size:1.1rem;">location_on</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">Harris Park &amp; Riverstone</span>
+          <span class="material-symbols-outlined" style="color:#C85478; font-size:1.1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">Harris Park &amp; Riverstone</span>
         </div>
         <div class="trust-dupe trust-divider"></div>
 
         <div class="trust-dupe" style="display:flex; align-items:center; gap:8px; padding:16px 24px;">
-          <span class="material-symbols-outlined" style="color:#25D366; font-size:1.1rem;">chat</span>
-          <span style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; color:#2C1A0E;">Custom Orders via WhatsApp</span>
+          <span class="material-symbols-outlined" style="color:#25D366; font-size:1.1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span>
+          <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:500; color:#2C1A0E;">Custom Orders via WhatsApp</span>
         </div>
 
       </div>
@@ -1215,29 +1086,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section style="padding:5rem 1.5rem 5.5rem; background:#FFF8F2;">
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.1fr 0.9fr; gap:3rem; align-items:center;" class="problem-grid">
       <div class="reveal">
-        <div class="section-label" style="margin-bottom:1rem;">The Problem</div>
         <h2 class="font-display" style="font-size:clamp(1.8rem,3.2vw,2.5rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 1rem; line-height:1.15;">Finding a cake that's actually eggless shouldn't take all week.</h2>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:1rem; color:#5C3A22; line-height:1.7; margin:0 0 1rem;">
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:1rem; color:#5C3A22; line-height:1.7; margin:0 0 1rem;">
           Most "eggless" cakes are a supermarket cake with the egg quietly left out — dense, dry, and baked in the same kitchen as everything else. Genuinely egg-free usually means a long drive across Sydney, or a home baker who can't guarantee your date. And when the party's in five days, most places just say no.
         </p>
-        <p style="font-family:'Jost',sans-serif; font-weight:400; font-size:1rem; color:#2C1A0E; line-height:1.7; margin:0;">
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:400; font-size:1rem; color:#2C1A0E; line-height:1.7; margin:0;">
           We built Num Num's around one fix: <strong>send us a photo, we recreate it 100% eggless, fresh in 2 days.</strong> Every flavour, every size, every day — not a special order.
         </p>
       </div>
       <div class="cursor-card" style="background:#2C1A0E; border-radius:1.5rem; padding:2.25rem; position:relative; overflow:hidden;">
-        <div style="font-family:'Jost',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#E8A4B5; margin-bottom:0.9rem;">The Send-a-Photo Eggless System</div>
+        <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.01em; text-transform:none; color:#E8A4B5; margin-bottom:0.9rem;">How it works</div>
         <div style="display:flex; flex-direction:column; gap:0.9rem;">
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:700; color:#fff;">1</span>
-            <p style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">Send any photo, size and date on WhatsApp</p>
+            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:700; color:#fff;">1</span>
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">Send any photo, size and date on WhatsApp</p>
           </div>
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:700; color:#fff;">2</span>
-            <p style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">We confirm your design, size and price in writing</p>
+            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:700; color:#fff;">2</span>
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">We confirm your design, size and price in writing</p>
           </div>
           <div style="display:flex; gap:12px; align-items:flex-start;">
-            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:700; color:#fff;">3</span>
-            <p style="font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">Collect fresh 2 days later from Harris Park or Riverstone</p>
+            <span style="flex-shrink:0; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; font-weight:700; color:#fff;">3</span>
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.85rem; font-weight:400; color:rgba(255,248,242,0.85); margin:0; line-height:1.5;">Collect fresh 2 days later from Harris Park or Riverstone</p>
           </div>
         </div>
         <a href="/order" class="btn-cta" style="margin-top:1.5rem; width:100%; justify-content:center;">Start Your Order — free, no obligation</a>
@@ -1253,11 +1123,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="max-width:1280px; margin:0 auto;">
 
       <div style="margin-bottom:3.5rem;" class="reveal">
-        <div class="section-label" style="margin-bottom:1rem;">Our Collections</div>
+        <div class="section-label" style="margin-bottom:1rem;">Our collections</div>
         <h2 class="font-display" style="font-size:clamp(2.2rem,4vw,3.2rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 0.75rem;">
           Custom Eggless Cakes for Every Occasion
         </h2>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:1.05rem; color:#5C3A22; max-width:480px;">
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:1.05rem; color:#5C3A22; max-width:480px;">
           Every cake is made to order. No eggs in anything we bake. Bring us a photo of any design and we will recreate it for your celebration.
         </p>
       </div>
@@ -1273,14 +1143,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,0.6) 0%, transparent 55%); pointer-events:none;"></div>
             <div style="position:absolute; inset:0; background:rgba(200,84,120,0.08); mix-blend-mode:multiply; pointer-events:none;"></div>
             <div style="position:absolute; bottom:1rem; left:1rem;">
-              <span style="font-family:'Jost',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Wedding Cakes</span>
+              <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Wedding Cakes</span>
             </div>
           </div>
           <div style="padding:1.25rem 1.5rem 1.5rem;">
-            <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
               Multi-tier eggless wedding cakes designed around your vision. Share a photo or describe what you want and we will build it from scratch.
             </p>
-            <a href="/order" class="view-link" style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
+            <a href="/order" class="view-link" style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
                onmouseenter="this.style.gap='8px'" onmouseleave="this.style.gap='4px'">
               View Collection
             </a>
@@ -1295,14 +1165,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,0.6) 0%, transparent 55%); pointer-events:none;"></div>
             <div style="position:absolute; inset:0; background:rgba(200,84,120,0.08); mix-blend-mode:multiply; pointer-events:none;"></div>
             <div style="position:absolute; bottom:1rem; left:1rem;">
-              <span style="font-family:'Jost',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Kids Cakes</span>
+              <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Kids Cakes</span>
             </div>
           </div>
           <div style="padding:1.25rem 1.5rem 1.5rem;">
-            <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
               Any character, any theme, any colour — including <a href="/blog/number-cakes-sydney" style="color:#C85478;text-decoration:underline;text-underline-offset:2px;">number cakes</a> for milestone birthdays. Eggless birthday cakes that look exactly like the one your child has been pointing at on Pinterest.
             </p>
-            <a href="/order" class="view-link" style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
+            <a href="/order" class="view-link" style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
                onmouseenter="this.style.gap='8px'" onmouseleave="this.style.gap='4px'">
               View Collection
             </a>
@@ -1312,19 +1182,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- Baby Shower -->
         <div class="cake-card reveal reveal-d2" style="background:#fff; border-radius:1.5rem; overflow:hidden; box-shadow:0 2px 12px rgba(44,26,14,0.07), 0 1px 3px rgba(44,26,14,0.04); border:1px solid rgba(200,84,120,0.08);">
           <div style="position:relative; overflow:hidden; aspect-ratio:3/4; background:#FFF8F2;">
-            <img src="cake_photos/Baby%20Shower/Baby_Shower_1.jpg" alt="Baby Shower Cake" loading="lazy"
+            <img src="cake_photos/Baby%20Shower/Baby_Shower_4.jpg" alt="Baby Shower Cake" loading="lazy"
                  style="width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.5s ease;">
             <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,0.6) 0%, transparent 55%); pointer-events:none;"></div>
             <div style="position:absolute; inset:0; background:rgba(200,84,120,0.08); mix-blend-mode:multiply; pointer-events:none;"></div>
             <div style="position:absolute; bottom:1rem; left:1rem;">
-              <span style="font-family:'Jost',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Baby Shower</span>
+              <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">Baby Shower</span>
             </div>
           </div>
           <div style="padding:1.25rem 1.5rem 1.5rem;">
-            <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
               Soft, detailed, and made without eggs. Custom baby shower cakes for families who want something beautiful and inclusive.
             </p>
-            <a href="/order" class="view-link" style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
+            <a href="/order" class="view-link" style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
                onmouseenter="this.style.gap='8px'" onmouseleave="this.style.gap='4px'">
               View Collection
             </a>
@@ -1339,21 +1209,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,0.6) 0%, transparent 55%); pointer-events:none;"></div>
             <div style="position:absolute; inset:0; background:rgba(200,84,120,0.08); mix-blend-mode:multiply; pointer-events:none;"></div>
             <div style="position:absolute; bottom:1rem; left:1rem;">
-              <span style="font-family:'Jost',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">More from Our Menu</span>
+              <span style="font-family:'Jost','Jost Fallback',sans-serif; font-size:1.4rem; font-weight:600; color:#fff; letter-spacing:-0.01em;">More from Our Menu</span>
             </div>
           </div>
           <div style="padding:1.25rem 1.5rem 1.5rem;">
-            <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
+            <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0 0 1rem; line-height:1.5;">
               Beyond cakes, our stores carry croissants, pastries, sweets, brownies and the Shake Cake, our signature cake-inside-a-milkshake creation.
             </p>
-            <ul style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:400; color:#5C3A22; margin:0 0 1.25rem; padding:0; list-style:none; display:flex; flex-direction:column; gap:0.35rem;">
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Cupcakes</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Croissants</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Pastries</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> Sweets</li>
-              <li style="display:flex; align-items:center; gap:6px;"><span style="color:#C85478; font-size:0.6rem;">●</span> CakeShake™</li>
+            <ul style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:400; color:#5C3A22; margin:0 0 1.25rem; padding:0; list-style:none; display:flex; flex-direction:column; gap:0.35rem;">
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Cupcakes</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Croissants</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Pastries</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> Sweets</li>
+              <li style="display:flex; align-items:center; gap:6px;"><span class="nn-dot" style="color:#C85478;" aria-hidden="true"></span> CakeShake™</li>
             </ul>
-            <a href="/order" class="view-link" style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
+            <a href="/order" class="view-link" style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:4px; transition:gap 0.2s ease;"
                onmouseenter="this.style.gap='8px'" onmouseleave="this.style.gap='4px'">
               Order Now
             </a>
@@ -1370,11 +1240,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Left: text + features -->
       <div class="reveal">
-        <div class="section-label" style="margin-bottom:1rem;">Why Choose Us</div>
+        <div class="section-label" style="margin-bottom:1rem;">Why choose us</div>
         <h2 class="font-display" style="font-size:clamp(2rem,3.5vw,2.8rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 1rem;">
           Why Families Choose Num Num's
         </h2>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; color:#5C3A22; margin:0 0 2.5rem; line-height:1.7;">
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; color:#5C3A22; margin:0 0 2.5rem; line-height:1.7;">
           We believe the best cakes should be inclusive. Every single cake we bake is 100% eggless. No exceptions.
         </p>
 
@@ -1382,11 +1252,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Feature 1 -->
           <div style="display:flex; gap:1rem; align-items:flex-start;">
             <div style="width:44px; height:44px; border-radius:12px; background:rgba(200,84,120,0.10); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;">eco</span>
+              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg></span>
             </div>
             <div>
-              <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">100% Eggless. No Exceptions.</h3>
-              <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
+              <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">100% Eggless. No Exceptions.</h3>
+              <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
                 Every cake we make is completely egg-free. Not just the ones labelled eggless. All of them. That means vegetarian, Jain-friendly and <a href="/blog/halal-friendly-cakes-eggless-sydney" style="color:#C85478;text-decoration:underline;text-underline-offset:2px;">halal-friendly</a> families can order anything on our menu without asking twice.
               </p>
             </div>
@@ -1394,11 +1264,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Feature 2 -->
           <div style="display:flex; gap:1rem; align-items:flex-start;">
             <div style="width:44px; height:44px; border-radius:12px; background:rgba(200,84,120,0.10); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;">palette</span>
+              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg></span>
             </div>
             <div>
-              <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">Any Design You Can Imagine</h3>
-              <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
+              <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">Any Design You Can Imagine</h3>
+              <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
                 Our gallery is a starting point, not a limit. Send us a photo from Instagram, Pinterest, or anywhere else. If you can show us a picture, we can make the cake.
               </p>
             </div>
@@ -1406,11 +1276,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- Feature 3 -->
           <div style="display:flex; gap:1rem; align-items:flex-start;">
             <div style="width:44px; height:44px; border-radius:12px; background:rgba(200,84,120,0.10); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;">schedule</span>
+              <span class="material-symbols-outlined" style="font-size:1.4rem; color:#C85478;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
             </div>
             <div>
-              <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">Fresh to Order, Ready in 48 Hours</h3>
-              <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
+              <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0 0 4px; letter-spacing:0.01em;">Fresh to Order, Ready in 2 Days</h3>
+              <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">
                 We do not keep pre-made cakes sitting in a display. Every custom order is made fresh after you place it. All we need is 2 days&rsquo; notice.
               </p>
             </div>
@@ -1419,24 +1289,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Right: stat cards -->
-      <div id="why-stats" class="reveal reveal-d1" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem;">
-        <div class="stat-card cursor-card" style="background:#FFF8F2; border-radius:1.25rem; padding:1.75rem 1.5rem; border:1px solid rgba(200,84,120,0.12);">
-          <div class="font-display" style="font-size:3rem; font-weight:700; color:#C85478; line-height:1; margin-bottom:0.5rem;">15</div>
-          <div style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#5C3A22;">Flavours</div>
-        </div>
-        <div class="stat-card cursor-card" style="background:#FFF8F2; border-radius:1.25rem; padding:1.75rem 1.5rem; border:1px solid rgba(200,84,120,0.12);">
-          <div class="font-display" style="font-size:3rem; font-weight:700; color:#C85478; line-height:1; margin-bottom:0.5rem;">$39.99</div>
-          <div style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#5C3A22;">Starting From</div>
-        </div>
-        <div class="stat-card cursor-card" style="background:#FFF8F2; border-radius:1.25rem; padding:1.75rem 1.5rem; border:1px solid rgba(200,84,120,0.12);">
-          <div class="font-display" style="font-size:3rem; font-weight:700; color:#C85478; line-height:1; margin-bottom:0.5rem;">2019</div>
-          <div style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#5C3A22;">Est.</div>
-        </div>
-        <div class="stat-card cursor-card" style="background:#FFF8F2; border-radius:1.25rem; padding:1.75rem 1.5rem; border:1px solid rgba(200,84,120,0.12);">
-          <div class="font-display" style="font-size:3rem; font-weight:700; color:#C85478; line-height:1; margin-bottom:0.5rem;">2</div>
-          <div style="font-family:'Jost',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#5C3A22;">Locations</div>
-        </div>
-      </div>
+      <dl id="why-stats" class="why-facts reveal reveal-d1">
+        <div><dt>Flavours in the shop</dt><dd>15</dd></div>
+        <div><dt>Cakes from</dt><dd>$39.99</dd></div>
+        <div><dt>Baking since</dt><dd>2019</dd></div>
+        <div><dt>Shops in Sydney</dt><dd>2</dd></div>
+      </dl>
 
     </div>
   </section>
@@ -1447,41 +1305,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div style="margin-bottom:3rem;" class="reveal">
         <div class="section-label" style="margin-bottom:1rem;">Pricing</div>
         <h2 class="font-display" style="font-size:clamp(2rem,3.5vw,2.8rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 0.5rem;">How Many Guests?</h2>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; color:#5C3A22;">Drag the slider and we'll recommend the right cake size and price.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; color:#5C3A22;">Drag the slider and we'll recommend the right cake size and price.</p>
       </div>
       <div id="pricing-slider-index" class="ps-wrap reveal">
         <!-- Left card -->
         <div class="ps-card ps-card-left cursor-card">
           <button class="ps-info-btn" aria-label="Show full pricing table">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8.01"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
-            <div class="ps-tooltip" role="tooltip"><p style="font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:rgba(255,248,242,0.45);margin:0 0 0.75rem;">Cake Prices</p><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="font-family:'Jost',sans-serif;font-size:0.6rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:left;">Size</th><th style="font-family:'Jost',sans-serif;font-size:0.6rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:left;">Guests</th><th style="font-family:'Jost',sans-serif;font-size:0.6rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:right;">Price</th></tr></thead><tbody><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">6"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">6–8</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$39.99</td></tr><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">8"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">12–14</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$49.99</td></tr><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">10"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">20–22</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$74.99</td></tr><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">12"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">25–30</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$89.99</td></tr><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">14"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">40–45</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$114.99</td></tr><tr><td style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">16"</td><td style="font-family:'Jost',sans-serif;font-size:0.68rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">50–55</td><td style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$134.99</td></tr></tbody></table><p style="font-family:'Jost',sans-serif;font-size:0.64rem;color:rgba(255,248,242,0.4);margin:0.7rem 0 0;line-height:1.5;border-top:1px solid rgba(255,248,242,0.08);padding-top:0.6rem;">Photo print +$20 · <b style="color:#E3B664;">Premium</b> flavours — Rasmalai +$10–$45 · Ferrero Rocher +$5–$35 by size. We confirm your exact price before you pay.</p></div>
+            <div class="ps-tooltip" role="tooltip"><p style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(255,248,242,0.45);margin:0 0 0.75rem;">Cake Prices</p><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:left;">Size</th><th style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:left;">Guests</th><th style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;color:rgba(255,248,242,0.5);padding:0 0 6px;border-bottom:1px solid rgba(255,248,242,0.1);letter-spacing:0.03em;text-align:right;">Price</th></tr></thead><tbody><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">6"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">6–8</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$39.99</td></tr><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">8"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">12–14</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$49.99</td></tr><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">10"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">20–22</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$74.99</td></tr><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">12"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">25–30</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$89.99</td></tr><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">14"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">40–45</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$114.99</td></tr><tr><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:600;color:#FFF8F2;padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">16"</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.55);padding:4px 6px 4px 0;border-top:1px solid rgba(255,248,242,0.07);">50–55</td><td style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:600;text-align:right;padding:4px 0;border-top:1px solid rgba(255,248,242,0.07);color:#FFF8F2;">$134.99</td></tr></tbody></table><p style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.4);margin:0.7rem 0 0;line-height:1.5;border-top:1px solid rgba(255,248,242,0.08);padding-top:0.6rem;">Photo print +$20 · <b style="color:#E3B664;">Premium</b> flavours — Rasmalai +$10–$45 · Ferrero Rocher +$5–$35 by size. We confirm your exact price before you pay.</p></div>
           </button>
-          <h3 style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:rgba(44,26,14,0.4);margin:0 0 1rem;">How many guests?</h3>
+          <h3 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(44,26,14,0.4);margin:0 0 1rem;">How many guests?</h3>
           <div class="ps-people-display">8 guests</div>
           <input type="range" min="1" max="60" value="8" class="ps-slider" aria-label="Number of guests">
-          <div style="font-family:'Jost',sans-serif;font-size:0.78rem;color:#5C3A22;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;color:#5C3A22;display:flex;align-items:center;justify-content:space-between;">
             <span>Need more than 55?</span>
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20large%20100%25%20eggless%20cake%20for%2055%2B%20guests.%20Date%3A%20%2F%20Design%3A" target="_blank" rel="noopener" style="color:#C85478;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">Contact us <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </div>
         <!-- Right card -->
         <div class="ps-card ps-card-right cursor-card">
-          <h3 style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:rgba(44,26,14,0.4);margin:0 0 1rem;">Your Cake</h3>
-          <span class="ps-popular" style="display:none;margin-bottom:0.75rem;padding:3px 12px;border-radius:9999px;background:#2C1A0E;font-family:'Jost',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#fff;"></span>
+          <h3 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(44,26,14,0.4);margin:0 0 1rem;">Your Cake</h3>
+          <span class="ps-popular" style="display:none;margin-bottom:0.75rem;padding:3px 12px;border-radius:9999px;background:#2C1A0E;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:#fff;"></span>
           <div class="ps-size-display">6"</div>
           <div class="ps-price-display">$39.99</div>
-          <p class="ps-serves" style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:400;color:#5C3A22;margin:0 0 1.5rem;line-height:1.5;">Serves 6–8 guests</p>
-          <p class="ps-custom-msg" style="display:none;font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;color:#5C3A22;margin:0 0 1.5rem;line-height:1.6;">For 55+ guests we recommend a tiered cake. Contact us for a custom quote.</p>
+          <p class="ps-serves" style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.875rem;font-weight:400;color:#5C3A22;margin:0 0 1.5rem;line-height:1.5;">Serves 6–8 guests</p>
+          <p class="ps-custom-msg" style="display:none;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.85rem;font-weight:300;color:#5C3A22;margin:0 0 1.5rem;line-height:1.6;">For 55+ guests we recommend a tiered cake. Contact us for a custom quote.</p>
           <a href="/order"
              class="ps-order-btn btn-cta" style="font-size:0.85rem;padding:10px 20px;">
-            <span class="material-symbols-outlined" style="font-size:0.9rem;vertical-align:-0.05em;">chat</span> Order Now
+            <span class="material-symbols-outlined" style="font-size:0.9rem;vertical-align:-0.05em;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span> Order Now
           </a>
-          <p style="font-family:'Jost',sans-serif;font-size:0.72rem;font-weight:500;color:rgba(44,26,14,0.5);margin:0.75rem 0 0;display:flex;align-items:center;gap:5px;">
-            <span style="color:#F4B400;">★</span> 750+ Google reviews across both shops
+          <p style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:500;color:rgba(44,26,14,0.5);margin:0.75rem 0 0;display:flex;align-items:center;gap:5px;">
+            <span class="nn-g nn-star" style="color:#F4B400;" aria-hidden="true"></span> 750+ Google reviews across both shops
           </p>
         </div>
       </div>
-      <p style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#5C3A22;text-align:center;margin:1.75rem 0 0;">
+      <p style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.82rem;font-weight:400;color:#5C3A22;text-align:center;margin:1.75rem 0 0;">
         Custom slots are limited each week — peak dates (Diwali, Eid, long weekends) book out first, so lock yours in early.
       </p>
     </div>
@@ -1494,15 +1352,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Header row: rating left, nav buttons right -->
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; margin-bottom:3rem;" class="reveal">
         <div>
-          <div class="section-label" style="margin-bottom:0.75rem;">750+ Google reviews across both shops</div>
-          <div style="display:flex; align-items:baseline; gap:12px;">
-            <span class="font-display" style="font-size:4.5rem; font-weight:700; color:#2C1A0E; line-height:1;">4.6</span>
-            <div>
-              <div style="color:#F4B400; font-size:1.3rem; line-height:1;">★★★★★</div>
-              <div style="font-family:'Jost',sans-serif; font-size:0.75rem; font-weight:500; color:#5C3A22; letter-spacing:0.06em; text-transform:uppercase; margin-top:3px;">Riverstone Google rating</div>
-              <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.65; margin-top:2px;">From 88 reviews</div>
+          <div class="section-label" style="margin-bottom:0.75rem;">Our Google ratings</div>
+          <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:0.5rem 2.25rem;">
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <span class="font-display" style="font-size:3rem; font-weight:600; color:#2C1A0E; line-height:1;">4.6</span>
+              <span class="font-display" style="font-size:1.6rem; font-weight:600; color:#2C1A0E; line-height:1.1;">Riverstone <span style="font-weight:400; color:#5C3A22;">(88&nbsp;reviews)</span></span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <span class="font-display" style="font-size:3rem; font-weight:600; color:#2C1A0E; line-height:1;">4.2</span>
+              <span class="font-display" style="font-size:1.6rem; font-weight:600; color:#2C1A0E; line-height:1.1;">Harris Park <span style="font-weight:400; color:#5C3A22;">(666&nbsp;reviews)</span></span>
             </div>
           </div>
+          <p style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.85rem; font-weight:400; color:#5C3A22; margin:1rem 0 0;">750+ Google reviews across both shops.</p>
         </div>
       </div>
 
@@ -1513,15 +1374,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">V</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">V</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Vijit Desai</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Vijit Desai</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"Absolutely love Num Num's Bakery! The cakes are soft, flavorful, and beautifully decorated. Fantastic variety. Every bite is pure joy. The quality is top-notch and the staff is warm and attentive. Perfect for any occasion!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Vijit_Marble.jpeg" style="background-image:url('brand_assets/review_photos/Vijit_Marble.jpeg');" aria-label="View marble birthday cake photo"></button>
             </div>
@@ -1531,15 +1391,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">N</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">N</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Naina Goyal</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Naina Goyal</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"I've purchased around 5 customised cakes for special occasions and always received the perfect eggless cake at a reasonable price. Consistently excellent quality every single time. Highly recommended!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Naina_Designer.png" style="background-image:url('brand_assets/review_photos/Naina_Designer.png');" aria-label="View designer cake photo"></button>
             </div>
@@ -1549,15 +1408,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">N</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">N</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Nilesh Patel</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Nilesh Patel</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"Excellent Mango flavour cake, great customer service, and value for money. Thank you for making our day."</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Nilesh_Mango.jpg" style="background-image:url('brand_assets/review_photos/Nilesh_Mango.jpg');" aria-label="View mango cake photo"></button>
             </div>
@@ -1567,15 +1425,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">V</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">V</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Varuni Bottu</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Varuni Bottu</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Riverstone</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=12106213505071216931" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Riverstone bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"I always order from Num Nums and the cakes are so yum and eggless, always fresh and juicy. My personal favourites are pineapple and mango flavours. Highly recommend!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Pineapple.webp" style="background-image:url(cake_photos/Product%20Images/Pineapple.webp);" aria-label="View pineapple cake photo"></button>
             </div>
@@ -1585,15 +1442,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">S</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">S</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Surbhi Sharma</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Surbhi Sharma</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"Would really recommend Num Num's Bakery for anyone who is after good custom eggless cakes. You made my son's 3rd birthday super cool with this beautiful jungle theme cake and special thanks for taking my order. All my guests loved it and praised the customization. Thanks a lot for making our son's special day more special with your cake."</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Surbhi_Jungle.png" style="background-image:url('brand_assets/review_photos/Surbhi_Jungle.png');" aria-label="View jungle birthday cake photo"></button>
             </div>
@@ -1603,15 +1459,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">K</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">K</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Karunesh Singh</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Karunesh Singh</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"Num Num's Bakery delivered a fantastic experience! I ordered a 14&quot; Butterscotch Cake and pickup was perfectly on time. The cake was so delicious that everyone at the party complimented it. Thank you!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Butter_Scotch.webp" style="background-image:url(cake_photos/Product%20Images/Butter_Scotch.webp);" aria-label="View butterscotch cake photo"></button>
             </div>
@@ -1621,15 +1476,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">S</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">S</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Sivasankar Kuttalingam</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Sivasankar Kuttalingam</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0 0 1rem;">"We ordered a custom racing-theme cake for our little one's 2nd birthday and it turned out far beyond our expectations. The design was incredibly detailed, from the checkered pattern to the miniature cars and vibrant colours. Stunning work!"</p>
               <button class="ts-thumb-btn" data-src="brand_assets/review_photos/Sivasankar_Racing.png" style="background-image:url('brand_assets/review_photos/Sivasankar_Racing.png');" aria-label="View racing birthday cake photo"></button>
             </div>
@@ -1639,15 +1493,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">A</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">A</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Ankit Aggarwal</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Ankit Aggarwal</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"The cake was absolutely delightful, beautifully made and delicious. The best part was how closely it matched the picture we shared. We're always impressed by Num Num's Bakery and have never been disappointed. Thanks again!"</p>
             </div>
           </div>
@@ -1656,15 +1509,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="ts-card">
             <div class="ts-card-inner cursor-card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(200,84,120,0.10);">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">P</div>
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(200,84,120,0.12); display:flex; align-items:center; justify-content:center; font-family:'Jost','Jost Fallback',sans-serif; font-size:1rem; font-weight:700; color:#C85478; flex-shrink:0;">P</div>
                 <div style="min-width:0;">
-                  <div style="font-family:'Jost',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Patel Hirendra</div>
-                  <div style="font-family:'Jost',sans-serif; font-size:0.72rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.82rem; font-weight:600; color:#2C1A0E;">Patel Hirendra</div>
+                  <div style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.75rem; color:#5C3A22; opacity:0.7;">Harris Park</div>
                 </div>
                 <a class="gr-review-btn" href="https://www.google.com/maps?cid=9682743011049857083" target="_blank" rel="noopener noreferrer" aria-label="Leave a Google review for our Harris Park bakery"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.63 4.1-5.4 4.1-3.25 0-5.9-2.7-5.9-6s2.65-6 5.9-6c1.85 0 3.09.79 3.8 1.47l2.59-2.5C16.98 3.4 14.87 2.5 12.18 2.5 6.9 2.5 2.6 6.8 2.6 12s4.3 9.5 9.58 9.5c5.53 0 9.2-3.89 9.2-9.36 0-.63-.07-1.11-.03-1.04z" fill="#4285F4"/></svg>Review</a>
-                <span style="font-size:0.6rem; color:#4285F4; font-weight:700; font-family:'Jost',sans-serif; letter-spacing:0.05em; flex-shrink:0;">GOOGLE</span>
               </div>
-              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;">★★★★★</div>
+              <div style="color:#F4B400; font-size:0.85rem; margin-bottom:0.75rem; letter-spacing:2px;"><span class="nn-g nn-stars" aria-hidden="true"></span></div>
               <p class="font-display" style="font-size:1.05rem; font-style:italic; font-weight:400; color:#2C1A0E; line-height:1.65; margin:0;">"We ordered a cookies and cream cake for my son's 5th birthday. It looked so beautiful, was nicely presented, and tasted amazing. Exactly what we wanted. Thank you!"</p>
               <button class="ts-thumb-btn" data-src="cake_photos/Product%20Images/Cookies_And_Cream.webp" style="background-image:url(cake_photos/Product%20Images/Cookies_And_Cream.webp);" aria-label="View cookies and cream cake photo"></button>
             </div>
@@ -1679,7 +1531,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section style="padding:6rem 1.5rem; background:#FFF8F2;" aria-label="Frequently asked questions">
     <style>
       .faq-item{background:#fff;border:1px solid rgba(200,84,120,0.12);border-radius:1rem;margin-bottom:1rem;box-shadow:0 2px 12px rgba(44,26,14,0.04);overflow:hidden;}
-      .faq-item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:'Jost',sans-serif;font-size:1rem;font-weight:600;color:#2C1A0E;transition:color 0.2s ease;}
+      .faq-item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:'Jost','Jost Fallback',sans-serif;font-size:1rem;font-weight:600;color:#2C1A0E;transition:color 0.2s ease;}
       .faq-item summary::-webkit-details-marker{display:none;}
       .faq-item summary:hover{color:#C85478;}
       .faq-item summary:focus-visible{outline:2px solid #C85478;outline-offset:-2px;border-radius:1rem;}
@@ -1688,12 +1540,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);}
       .faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) rotate(0deg);}
       .faq-item[open] summary{color:#C85478;}
-      .faq-answer{padding:0 1.5rem 1.4rem;font-family:'Jost',sans-serif;font-weight:300;font-size:0.9rem;color:#5C3A22;line-height:1.7;}
+      .faq-answer{padding:0 1.5rem 1.4rem;font-family:'Jost','Jost Fallback',sans-serif;font-weight:300;font-size:0.9rem;color:#5C3A22;line-height:1.7;}
       @media (prefers-reduced-motion: reduce){.faq-icon,.faq-icon::before,.faq-icon::after{transition:none;}}
     </style>
     <div style="max-width:720px; margin:0 auto;">
       <div style="text-align:center; margin-bottom:3rem;" class="reveal">
-        <div class="section-label" style="margin-bottom:1rem; justify-content:center;">Good to Know</div>
+        <div class="section-label" style="margin-bottom:1rem; justify-content:center;">Good to know</div>
         <h2 class="font-display" style="font-size:clamp(2.2rem,4vw,3rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0;">Eggless Cake Questions, Answered</h2>
       </div>
       <div class="reveal">
@@ -1768,27 +1620,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="max-width:960px; margin:0 auto; text-align:center;">
 
       <div class="reveal">
-        <div class="section-label" style="margin-bottom:1rem; justify-content:center;">Ready to Order</div>
+        <div class="section-label" style="margin-bottom:1rem; justify-content:center;">Ready to order</div>
         <h2 class="font-display" style="font-size:clamp(2.2rem,4vw,3rem); font-weight:600; letter-spacing:-0.03em; color:#2C1A0E; margin:0 0 1rem;">How to Order an Eggless Custom Cake</h2>
-        <p style="font-family:'Jost',sans-serif; font-weight:300; color:#5C3A22; max-width:480px; margin:0 auto 3.5rem;">Three simple steps. Custom cakes ready in just 2 days &mdash; order via WhatsApp or phone.</p>
+        <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; color:#5C3A22; max-width:480px; margin:0 auto 3.5rem;">Three simple steps. Custom cakes ready in just 2 days &mdash; order via WhatsApp or phone.</p>
       </div>
 
       <!-- 3 Steps -->
       <div id="steps-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-bottom:3.5rem;" class="reveal">
         <div>
           <div class="step-num">01</div>
-          <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Pick Your Cake</h3>
-          <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">Choose your flavour, size and occasion. Or skip the gallery entirely and send us a photo of the design you want.</p>
+          <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Pick Your Cake</h3>
+          <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">Choose your flavour, size and occasion. Or skip the gallery entirely and send us a photo of the design you want.</p>
         </div>
         <div>
           <div class="step-num">02</div>
-          <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Message or Call Us</h3>
-          <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">WhatsApp or call at least 2 days before your pickup date. We will confirm your order the same day.</p>
+          <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Message or Call Us</h3>
+          <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">WhatsApp or call at least 2 days before your pickup date. We will confirm your order the same day.</p>
         </div>
         <div>
           <div class="step-num">03</div>
-          <h3 style="font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Pick Up &amp; Celebrate</h3>
-          <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">Collect your cake from Harris Park or Riverstone. We will have it fresh and ready at your chosen time.</p>
+          <h3 style="font-family:'Jost','Jost Fallback',sans-serif; font-size:0.95rem; font-weight:600; color:#2C1A0E; margin:0.5rem 0 0.4rem;">Pick Up &amp; Celebrate</h3>
+          <p style="font-family:'Jost','Jost Fallback',sans-serif; font-weight:300; font-size:0.875rem; color:#5C3A22; margin:0; line-height:1.6;">Collect your cake from Harris Park or Riverstone. We will have it fresh and ready at your chosen time.</p>
         </div>
       </div>
 
@@ -1797,10 +1649,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/order"
            class="btn-cta" style="background:#25D366; box-shadow:0 4px 14px rgba(37,211,102,0.30);"
            onmouseenter="this.style.background='#1DAD56'" onmouseleave="this.style.background='#25D366'">
-          <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-0.1em;">chat</span> Start Your Order
+          <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-0.1em;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span> Start Your Order
         </a>
         <a href="tel:+61425697725" class="btn-secondary">
-          <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-0.1em;">phone</span> Call +61 425 697 725
+          <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-0.1em;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span> Call +61 425 697 725
         </a>
       </div>
 
@@ -1817,19 +1669,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
             <picture><source srcset="brand_assets/Logo_TParent_56.webp" type="image/webp"><img loading="lazy" decoding="async" src="brand_assets/Logo_TParent_56.webp" alt="Num Num's Bakery" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:50%;"></picture>
-            <span style="font-family:'Jost',sans-serif;font-size:1.2rem;font-weight:600;color:#FFF8F2;letter-spacing:-0.01em;">Num Num's Bakery</span>
+            <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:1.2rem;font-weight:600;color:#FFF8F2;letter-spacing:-0.01em;">Num Num's Bakery</span>
           </div>
-          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:0.875rem;color:rgba(255,248,242,0.55);line-height:1.75;margin:0 0 1.5rem;max-width:260px;">100% eggless cakes and sweets made fresh to order in Sydney. Pick up from Harris Park or Riverstone.</p>
+          <p style="font-family:'Jost','Jost Fallback',sans-serif;font-weight:300;font-size:0.875rem;color:rgba(255,248,242,0.55);line-height:1.75;margin:0 0 1.5rem;max-width:260px;">100% eggless cakes and sweets made fresh to order in Sydney. Pick up from Harris Park or Riverstone.</p>
           <div style="display:flex;gap:8px;">
             <a href="https://www.instagram.com/numnumsbakery/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
             <a href="https://www.facebook.com/Numnumsbakeryharrispark/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
             <a href="tel:+61425697725" class="footer-social-btn" aria-label="Phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
           </div>
-          <a href="mailto:info.numnumsbakery@gmail.com" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:400;color:rgba(255,248,242,0.5);text-decoration:none;transition:color 0.2s ease;" onmouseenter="this.style.color='#E8A4B5'" onmouseleave="this.style.color='rgba(255,248,242,0.5)'"><span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 0,'wght' 300,'OPSZ' 20,'GRAD' 0;">mail</span>info.numnumsbakery@gmail.com</a>
+          <a href="mailto:info.numnumsbakery@gmail.com" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.75rem;font-family:'Jost','Jost Fallback',sans-serif;font-size:0.8rem;font-weight:400;color:rgba(255,248,242,0.5);text-decoration:none;transition:color 0.2s ease;" onmouseenter="this.style.color='#E8A4B5'" onmouseleave="this.style.color='rgba(255,248,242,0.5)'"><span class="material-symbols-outlined" style="font-size:1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span>info.numnumsbakery@gmail.com</a>
         </div>
         <div>
-          <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Our Cakes</h4>
+          <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Our Cakes</h4>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <a href="/order" class="footer-nav-link">Wedding Cakes</a>
             <a href="/order" class="footer-nav-link">Kids Cakes</a>
@@ -1838,15 +1690,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
         <div>
-          <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Visit Us</h4>
+          <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Visit Us</h4>
           <div style="display:flex;flex-direction:column;gap:14px;">
-            <div><div style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Harris Park</div><div style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150<br>Daily 11 am – 10 pm</div></div>
-            <div><div style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Riverstone</div><div style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765<br>Daily 9 am – 6:30 pm</div></div>
-            <div><a href="tel:+61425697725" style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:400;color:rgba(255,248,242,0.45);text-decoration:none;">+61 425 697 725</a></div>
+            <div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Harris Park</div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 1, 96–98 Wigram Street, Harris Park NSW 2150<br>Daily 11 am – 10 pm</div></div>
+            <div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.82rem;font-weight:600;color:rgba(255,248,242,0.85);margin-bottom:3px;">Riverstone</div><div style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.45);line-height:1.55;">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765<br>Daily 9 am – 6:30 pm</div></div>
+            <div><a href="tel:+61425697725" style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;font-weight:400;color:rgba(255,248,242,0.45);text-decoration:none;">+61 425 697 725</a></div>
           </div>
         </div>
         <div>
-          <h4 style="font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Company</h4>
+          <h4 style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.01em;text-transform:none;color:rgba(255,248,242,0.35);margin:0 0 1.25rem;">Company</h4>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <a href="/shop" class="footer-nav-link">Shop Cakes</a>
             <a href="/about" class="footer-nav-link">About Us</a>
@@ -1859,14 +1711,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="border-top:1px solid rgba(255,248,242,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
-        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
+        <span style="font-family:'Jost','Jost Fallback',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
       </div>
     </div>
   </footer>
 
   <!-- ═══════════════════════════════════════════ JS ═══ -->
   <script>
+    // Runs fn once, on the visitor's first touch, scroll, click or key.
+    function whenEngaged(fn){
+      var evs = ['pointerdown','touchstart','scroll','keydown'], done = false;
+      function go(){ if (done) return; done = true; evs.forEach(function(e){ removeEventListener(e, go, true); }); fn(); }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+    }
+
     // Navbar scroll
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
@@ -2053,8 +1912,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }, 400);
       }
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(rotate, 3000);
+        whenEngaged(function(){ setInterval(rotate, 3000); });
       }
+    })();
+
+    // ── Hero video ───────────────────────────────────────────────
+    // Desktop plays it at once. A phone shows the poster (the video's own
+    // first frame, so nothing jumps) and starts the 1.9MB video on the first
+    // touch, scroll or key — a visitor who bounces never downloads it, and the
+    // first screen settles instead of repainting every frame (speed pass
+    // 2026-12-14). Reduced motion never autoplays.
+    (function(){
+      var v = document.getElementById('hero-video');
+      if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function play(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      if (window.matchMedia('(min-width: 768px)').matches) play(); else whenEngaged(play);
     })();
 
     // ── Photo Lightbox ───────────────────────────────────────────
@@ -2087,16 +1959,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     })();
   </script>
 
-  <script>
-    // Pin hero to exact visible viewport height — fixes Android Chrome address-bar bleed
-    (function() {
-      var hero = document.querySelector('.hero-section');
-      if (!hero) return;
-      function fit() { hero.style.minHeight = window.innerHeight + 'px'; }
-      fit();
-      window.addEventListener('resize', fit, { passive: true });
-    })();
-  </script>
 
   <!-- Lightbox overlay -->
   <div id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Cake photo">
