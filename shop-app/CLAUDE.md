@@ -473,6 +473,10 @@ content link to the shop at all. It stays a text link, never a third button.
   `DELAY_MS` timer was removed: on a phone it covered the whole hero on `/` and
   `/indian-sweet` before anyone had read it (customer-persona finding, unslop
   pass; approved by the team lead). Do not add a time trigger back.
+- **The popup arrives slowly and leaves fast (Vaidik, 2026-12-15: "slower rather than a shock").** The backdrop
+  fades in over 0.7s and the card drifts up 18px over ~0.9s with no bounce; the old 0.28s overshoot spring is
+  gone. Closing stays 0.2s. Focus moves to the name field after 1s, so a phone keyboard does not jump up mid-fade.
+  Do not speed the entrance back up or re-add the spring.
 - **The popup never opens on `/order`, `/indian-sweet`, `/terms`, `/privacy-policy` or `/shop`**
   (`promo.js` guard). `/indian-sweet` joined 2026-12-14: its 50% mark is the ordering
   steps, sweet cards and eggless FAQ, so the popup covered someone reading how to buy.

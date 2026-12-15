@@ -464,9 +464,9 @@
 
   var CSS = [
     '.nnp-backdrop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,12,5,.62);opacity:0;transition:opacity .25s ease}',
-    '.nnp-backdrop.nnp-in{opacity:1}',
-    '.nnp-card{position:relative;width:100%;max-width:860px;max-height:92dvh;overflow-y:auto;border-radius:1.25rem;background:#fff;box-shadow:0 24px 60px -12px rgba(44,26,14,.45);transform:translateY(10px) scale(.985);transition:transform .28s cubic-bezier(.34,1.56,.64,1);font-family:Jost,system-ui,sans-serif;color:#2C1A0E;line-height:1.7}',
-    '.nnp-backdrop.nnp-in .nnp-card{transform:none}',
+    '.nnp-backdrop.nnp-in{opacity:1;transition:opacity .7s ease-out}',
+    '.nnp-card{position:relative;width:100%;max-width:860px;max-height:92dvh;overflow-y:auto;border-radius:1.25rem;background:#fff;box-shadow:0 24px 60px -12px rgba(44,26,14,.45);opacity:0;transform:translateY(18px);transition:opacity .2s ease,transform .2s ease;font-family:Jost,system-ui,sans-serif;color:#2C1A0E;line-height:1.7}',
+    '.nnp-backdrop.nnp-in .nnp-card{opacity:1;transform:none;transition:opacity .8s ease-out .15s,transform .9s cubic-bezier(.22,1,.36,1) .15s}',
     '.nnp-grid{display:grid}',
     '@media(min-width:768px){.nnp-grid{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);max-height:92dvh}.nnp-card{overflow:hidden}.nnp-left{overflow-y:auto;min-height:0}}',
     /* form side */
@@ -772,7 +772,7 @@
     });
 
     requestAnimationFrame(function () { root.classList.add('nnp-in'); });
-    setTimeout(function () { if (root) name.focus(); }, 300);
+    setTimeout(function () { if (root) name.focus(); }, 1000); // after the slow entrance, so the keyboard does not jump up mid-fade
   }
 
   /* ---------------------------------------------------------------- trigger */
