@@ -1,4 +1,4 @@
-Version 6 · Updated 2026-12-15 · Master copy: local folder (this repo, `main`)
+Version 7 · Updated 2026-12-15 · Master copy: local folder (this repo, `main`)
 
 # Num Num's Bakery website — context (READ THIS FIRST)
 
@@ -191,6 +191,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-15 | Shop login fixed and published (PR #157, `81a035b1`): the build that went live 11:24 lacked `.env.local`, so log-in, sign-up and password reset were dead until 17:59. `verify-blog.mjs` now fails such a build. Also cleared `node_modules/` locally to save disk: run `npm ci` before a website update | login fault found during disk cleanup | Vaidik: "Yep" to rebuild and push live |
 | 2026-12-15 | Unslop + speed pass published; production PSI mobile `/` 100×3, `/order` 100×3, `/shop` 99/100/100 | Vaidik published | Vaidik |
 | 2026-12-15 | `unslop-speed` merged to `main` for Vaidik's review (not published); popup entrance slowed (0.7s fade, no bounce) | Vaidik: "merge to main for me to review" | Vaidik |
 | 2026-12-15 | Unslop + speed pass finished on `unslop-speed` (`8bc669ca`): PSI mobile 100 ×3 on `/`, `/order`, `/shop` (TBT 0, LCP ≤1.0s, CLS 0 except `/order` 0.01); not merged | proof run | pending Vaidik |
