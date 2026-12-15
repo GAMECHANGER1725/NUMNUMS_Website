@@ -253,7 +253,11 @@ content link to the shop at all. It stays a text link, never a third button.
   "tidy" the two styles into one.
 - **Files**: `shop-app/` is a Next.js app (`output: "export"`, `basePath: "/shop"`) whose
   export is committed as `shop/`. Rebuild it with `cd shop-app && npm run build`, then
-  `rm -rf shop && cp -R shop-app/out shop`. The Netlify Functions are
+  `rm -rf shop && cp -R shop-app/out shop`.
+  ⚠️ **A worktree or scratch copy has no `shop-app/.env.local`** (gitignored): copy it in
+  from the main checkout **before** building, or the shop ships with customer login dead and
+  no build error (live 2026-12-15). `verify-blog.mjs` now fails if the built `shop/` lacks the
+  Supabase URL, Supabase publishable key or Google client ID. The Netlify Functions are
   `netlify/functions/{create-checkout,stripe-webhook,order-status,subscribe}.mjs`,
   sharing `netlify/lib/shared.mjs`.
 - **The shop's tab icon is the TP chef, not Next's triangle (2026-10-09, Vaidik).** `shop-app/app/favicon.ico` was Next's placeholder, so every `/shop` page showed a black triangle. The icon is now `shop-app/app/icon.png`, a lossless PNG of `brand_assets/Logo_TParent_56.webp` (112px, the file Vaidik named). `apple-icon.png` is the 180px `icons/apple-touch-icon.png` the rest of the site uses, because the 112px file scaled up to an iPhone home screen goes soft. Next writes the `<link>` tags from these two files, so keep a `favicon.ico` out of `app/`: that file was the triangle. If the logo changes, re-cut `icon.png` from the new file and re-run the build-and-copy above, since `shop/` is what is deployed.

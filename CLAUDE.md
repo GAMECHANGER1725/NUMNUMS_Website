@@ -122,6 +122,9 @@ deployed as the `review/` directory; treat it as an independent subproject, not 
 `ops/` is also independent: the internal staff app on its own Netlify site and subdomain (see `ops/CLAUDE.md`).
 
 ## Commands
+- **Before your next website update, run `npm ci` in this folder** if `node_modules/` is missing (deleted
+  2026-12-15 to save disk space). Without it `verify-blog.mjs`, `build-inline-css.mjs`, `screenshot.mjs` and the
+  checkout tests fail. Shop builds also need `cd shop-app && npm ci`. Safe to delete both again afterwards.
 - Dev server: `node serve.mjs` → `http://localhost:4000`. Mirrors `netlify.toml`'s clean-URL
   redirects (`.html` → extensionless), so local testing hits the same paths Google/Netlify see.
 - Screenshot: `node screenshot.mjs http://localhost:4000[/path] [label]` → saves to `temporary screenshots/`.
