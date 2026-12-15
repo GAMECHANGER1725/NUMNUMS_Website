@@ -60,7 +60,7 @@ Never write a number into a plan or page that is not here or in `ops/catalog.mjs
 | Ops app | Done — in daily use since 2026-09-03 | `ops/CLAUDE.md` | — |
 | SEO fix plan | On hold until the 2026-12-08 read (core update) | `plans/SEO Fix Plan — 2026-10.md` | 8 Dec read |
 | Blog writer routine | Idle — "needs topic" 2026-11-05/12/19 (ledger exhausted, no unowned GSC demand) | `blog/topic-ledger.md` | SEO read |
-| Unslop + speed pass (agent team) | In progress on branch `unslop-speed` — main pages + `/shop`; Vaidik reviews before merge | this file → Decisions | Vaidik review |
+| Unslop + speed pass (agent team) | Built and reviewed on `unslop-speed` at `8bc669ca` (PR #156, draft). Both reviewers SHIP. Proof 2026-12-15: PageSpeed Insights mobile 100 on `/`, `/order`, `/shop`, 3 runs each; Lighthouse CLI on the Mac under load scored 4 of 9 at 100 (73–100). **Waiting on Vaidik's review and merge** | this file → Decisions | Vaidik review |
 | GBP auto-posting | Removed 2026-12-07 (routines paused) | root `CLAUDE.md` → Architecture | — |
 | Phone assistant | Built, not live — no Twilio number, no voice chosen | `phone-agent/CLAUDE.md` | Vaidik |
 | Web push on Tarun's iPhone (VAPID key, bell re-tap) | Parked 2026-11-20 | `ops/CLAUDE.md` | — |
@@ -190,6 +190,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 | 2026-11-21 | Bing Webmaster Tools set up (Vaidik) | ChatGPT search draws on Bing's index | Vaidik |
 | 2026-11-21 | `orders.heard_from` column added and written by the webhook; scarcity line kept | Vaidik: "yes. keep it" | Vaidik |
 | 2026-12-01 | SEO monthly routine: factual fixes only (YouTube CSP, Riverstone hours, delivery wording, llms.txt shop, schema); score 85/100; head terms fell in the core update, clicks flat | SEO freeze until 8 Dec | routine (unattended) |
+| 2026-12-15 | Unslop + speed pass finished on `unslop-speed` (`8bc669ca`): PSI mobile 100 ×3 on `/`, `/order`, `/shop` (TBT 0, LCP ≤1.0s, CLS 0 except `/order` 0.01); not merged | proof run | pending Vaidik |
 | 2026-12-14 | Unslop answers: watermarked Baby_Shower_1 ("@MiNi CupOCakes") swapped for Baby_Shower_4; homepage section retitled "How it works"; /shop gets a one-line shops/phone/pickup strip; hero button "Order Your Cake" on all sizes. Open: sharper /about shopfront photo needed | team question | Vaidik |
 | 2026-12-14 | Shop rating stays unnamed "4.6 on Google"; croissants, pastries, CakeShake™ confirmed as products | unslop finding | Vaidik |
 | 2026-12-14 | Cupcakes confirmed: we sell them (Vaidik). Cupcake mentions in copy are true; `ops/catalog.mjs` still has no cupcake entry | open item closed | Vaidik |
