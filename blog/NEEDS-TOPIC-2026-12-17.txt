@@ -1,0 +1,17 @@
+NEEDS-TOPIC 2026-12-17 - no work published this run.
+
+GSC credentials: OK (GOOGLE_SA_JSON_B64 set and valid; Search Console API [OK], Credential Tier 2).
+Diagnosis: EXHAUSTED LEDGER + NO UNOWNED GSC DEMAND. Not a credential problem.
+
+Path 1 (ledger gap): FAILED - no open gap. Tier 3 rasmalai row claimed; per-suburb row permanently rejected.
+Path 2 (live GSC, 28d, 300 queries + query/page pull): FAILED - every non-brand query with volume has an owner:
+  eggless cake(s) near me / sydney (824/386/297 impr -> location/site pillars),
+  gender reveal cake sydney (117 -> eggless-cakes-gender-reveal-sydney, pos 14.0),
+  smash cake(s) sydney (60/38 -> cake-smash-cakes-sydney),
+  how long does (a) fresh cream cake last (65/32/16 -> eggless-cake-storage-freshness-guide, pos ~5),
+  1st birthday cake(s) (41/30 -> first-birthday-cake-sydney, pos 16-22),
+  indian sweets (-> /indian-sweet), halal cake(s) (-> halal owner), cake shop near me (local-pack intent).
+  Rejected: "24 hour bakery sydney" (33 impr) - we are not a 24-hour bakery; same-day-cake-sydney already absorbs it.
+Path 3 (improve rows): FAILED - every Tier 1/Tier 2 row is DONE or CLOSED in the ledger.
+Observation for a human (no action): first-birthday-cake-sydney still pos 16-22 for 1st-birthday head terms - candidate for the next SEO read, not a new URL.
+Housekeeping: HOW-TO-ADD-BLOG-POSTS.md named in the routine prompt does not exist in the repo root; not needed this run.
