@@ -176,11 +176,12 @@ export const isCollectionSlot = (store, min) =>
   Number.isInteger(min) && collectionSlots(store).includes(min);
 
 /**
- * Sydney days with no cake collections at either shop, as YYYY-MM-DD. Ordering
- * on these days for a later one stays open. Past dates are harmless. How to
- * add one: shop-app/CLAUDE.md, beside the lead-time rule.
+ * Sydney days, as YYYY-MM-DD, with no collections of ONLINE SHOP (Stripe)
+ * orders, at either shop. Custom cakes (/order, the phone assistant) are not
+ * affected. Ordering on these days for a later one stays open. Past dates are
+ * harmless. How to add one: shop-app/CLAUDE.md, beside the lead-time rule.
  */
-export const CLOSED_DATES = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'];
+export const CLOSED_DATES = ['2026-12-25', '2026-12-26', '2026-12-27'];
 
 /** `day`, or the first day after it that is not closed. Calendar dates only, so DST cannot move it. */
 export function nextOpenDay(day) {

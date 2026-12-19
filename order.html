@@ -1622,19 +1622,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // shop's calendar. Enforced here and nowhere else — a second check at
       // submit is a rule that can disagree with itself.
       var LEAD_DAYS = 2;
-      // Days with no cake collections, at either shop. A copy of CLOSED_DATES in
-      // ops/catalog.mjs; verify-blog.mjs fails the deploy if the two differ.
-      var CLOSED_DATES = ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'];
-      function isClosed(d) {
-        var two = function(n) { return (n < 10 ? '0' : '') + n; };
-        return CLOSED_DATES.indexOf(d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate())) > -1;
-      }
       function minDate() {
         var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' })
           .format(now).split('-');
-        var d = new Date(+p[0], +p[1] - 1, +p[2] + LEAD_DAYS);
-        while (isClosed(d)) d.setDate(d.getDate() + 1);
-        return d;
+        return new Date(+p[0], +p[1] - 1, +p[2] + LEAD_DAYS);
       }
       function slotLabel(m) {
         var h = Math.floor(m / 60), mm = m % 60;
@@ -1657,7 +1648,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         // calendar opened on a fresh month with none greyed, and the person
         // in a hurry never learned the soonest date, or that
         // calling is the way to ask about sooner.
-        else el.innerHTML = 'Earliest custom pickup: <b>' + longDate(minDate()) + '</b> — custom cakes need 2 days. Greyed days have no collections. '
+        else el.innerHTML = 'Earliest custom pickup: <b>' + longDate(minDate()) + '</b> — custom cakes need 2 days. '
           + 'In a hurry? <a href="tel:+61425697725" style="color:#C85478;font-weight:600;text-decoration:none;">Call us</a>.';
         var hidden = document.getElementById('ord-time');
         if (hidden) hidden.value = selMin ? slotLabel(selMin) : '';
@@ -1678,7 +1669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
         for (var day = 1; day <= daysInMonth; day++) {
           var dt = new Date(viewYear, viewMonth, day);
-          var off = dt < min || isClosed(dt);
+          var off = dt < min;
           var on  = sameDay(dt, selDate);
           html += '<button type="button" class="nd-cal-day' + (on ? ' is-on' : '') + '"' + (off ? ' disabled' : '') +
             ' data-d="' + day + '" aria-pressed="' + on + '" aria-haspopup="dialog" aria-label="' + longDate(dt) + '">' +

@@ -192,7 +192,7 @@ export function NnWhenField({
         ) : date ? (
           <>Pick a time for <b>{longDate(date)}</b></>
         ) : (
-          <>Greyed days are too soon, too far ahead, or have no cake collections.</>
+          <>Greyed days are too soon, too far ahead, or closed for online orders.</>
         )}
       </p>
 

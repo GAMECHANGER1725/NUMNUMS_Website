@@ -8,7 +8,7 @@
  * docket, and a wrong name gets exactly the same answer as a wrong number.
  */
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { CLOSED_DATES, COLLECTION, slotLabel } from '../../ops/catalog.mjs';
+import { COLLECTION, slotLabel } from '../../ops/catalog.mjs';
 import { earliestDueDay } from './shared.mjs';
 import { shell, esc, para, fine, BODY, DISPLAY, textFooter } from './email-shell.mjs';
 
@@ -89,9 +89,6 @@ export function pickupProblem(store, date, time, now = new Date()) {
   const real = /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
   if (!real) return 'Pickup date was not understood. Confirm the day and date with the caller and send it as YYYY-MM-DD.';
   const earliest = earliestDueDay(now);
-  if (CLOSED_DATES.includes(d)) {
-    return `There are no cake collections on ${spokenDay(d)}. The earliest a custom cake can be collected is ${spokenDay(earliest)}. Ask for another day.`;
-  }
   if (d < earliest) {
     return `That is less than 2 days away. The earliest a custom cake can be collected is ${spokenDay(earliest)}. Ask for another day; if they need it sooner, log an urgent callback instead.`;
   }
