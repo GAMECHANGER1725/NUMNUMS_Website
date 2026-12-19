@@ -129,8 +129,8 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ### CLAUDE.md split by area; this context file added (2026-11-20)
 - **Why:** the single file was 146 KB and loaded in full every session. Root is now ~46 KB, and the area files load only where they apply. Moved word for word. **Source:** /restructure, Vaidik 2026-11-20.
 
-### No cake collections 24–27 Dec 2026 (2026-12-19)
-- **Why:** the chef is away Thu 24 to Sat 26 Dec; Sunday 27 is closed too. Both shops, collections only: ordering on those days for a later date stays open. Next open day is Mon 28 Dec. **Source:** Vaidik, 2026-12-19. **Rules:** `shop-app/CLAUDE.md` → *Closed days*.
+### No online shop collections 25–27 Dec 2026 (2026-12-19)
+- **Why:** the chef is away Fri 25 to Sun 27 Dec. **Stripe shop orders only**; custom cakes (`/order`, phone) are not blocked, on Vaidik's word. Thu 24 and Mon 28 Dec are open. **History:** first asked as 24–26, then 24–27 on every route, then narrowed the same day before anything was merged. **Source:** Vaidik, 2026-12-19. **Rules:** `shop-app/CLAUDE.md` → *Closed days*.
 
 ## Rulings from other people (dated)
 | Date | Who | Ruling | How it reached Vaidik | Replaces |
@@ -182,7 +182,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ## Change log
 | Date | What changed | Why | Approved by |
 | --- | --- | --- | --- |
-| 2026-12-19 | Closed dates 24–27 Dec 2026 on both calendars, checkout and phone tool; Christmas page corrected (last collection Wed 23 Dec). On branch `chef-away-dates`, not live until merged and published | chef away | Vaidik (dates) |
+| 2026-12-19 | Closed dates 25–27 Dec 2026 for online shop (Stripe) orders only: cart calendar + checkout. Custom cakes unchanged. Christmas page notes it. On branch `chef-away-dates`, not live until merged and published | chef away | Vaidik (dates, scope) |
 | 2026-09-03 | Ops app live; `/review` rebuilt | replace WhatsApp relays | from history |
 | 2026-09-11 | Shop-first build chosen | Vaidik's call | from history |
 | 2026-10-06 | Stripe account; no discount codes; Cormorant headings back | see Decisions | from history |
