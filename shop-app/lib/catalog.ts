@@ -11,7 +11,7 @@
  */
 import {
   SIZES, FLAVOURS, listPriceCents, flavourSlug,
-  COLLECTION, collectionSlots, slotLabel,
+  COLLECTION, collectionSlots, slotLabel, CLOSED_DATES, nextOpenDay,
 } from "./catalog.generated.mjs";
 
 export const SELLABLE_SIZES = SIZES.filter((s) => s.price != null);
@@ -19,6 +19,8 @@ export const SELLABLE_FLAVOURS = FLAVOURS;
 export { listPriceCents, flavourSlug };
 /** Per-store collection windows — the two shops keep different hours. */
 export { COLLECTION, collectionSlots, slotLabel };
+/** Days with no cake collections, and the step past them. */
+export { CLOSED_DATES, nextOpenDay };
 
 export const sizeLabel = (code: string) =>
   SIZES.find((s) => s.code === code)?.label ?? code;

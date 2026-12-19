@@ -535,6 +535,22 @@ const FACTS = {
     if (got !== want) fail(`${generated} has drifted from ops/catalog.mjs — run: cd shop-app && node scripts/sync-catalog.mjs`);
   }
 
+  // Days with no cake collections. /order carries its own copy, and the shop
+  // reads its copy from the committed build, so a date added to catalog.mjs
+  // alone would be refused by the server while a calendar still offered it.
+  {
+    const m = read('order.html').match(/var CLOSED_DATES = (\[[^\]]*\]);/);
+    const onOrder = m ? new Function(`return ${m[1]}`)() : [];
+    if (onOrder.join() !== cat.CLOSED_DATES.join()) fail(`order.html CLOSED_DATES is [${onOrder}], ops/catalog.mjs says [${cat.CLOSED_DATES}]`);
+    const js = readdirSync(join(ROOT, 'shop'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => read(`shop/${f}`)).join('\n');
+    for (const day of cat.CLOSED_DATES) {
+      const t = new Date(`${day}T00:00:00Z`);
+      if (Number.isNaN(+t) || t.toISOString().slice(0, 10) !== day) fail(`catalog.mjs CLOSED_DATES: "${day}" is not a real YYYY-MM-DD date`);
+      if (!js.includes(day)) fail(`shop/ was built without closed date ${day} — rebuild it (shop-app/CLAUDE.md)`);
+    }
+    notes.push(`closed dates: ${cat.CLOSED_DATES.join(', ')} checked on /order and in the built shop`);
+  }
+
   // The one number a customer is actually charged, end to end.
   if (cat.listPriceCents('16 inch', 'Rasmalai') !== 17999) fail('listPriceCents drifted: 16" Rasmalai should be 17999c');
   if (cat.listPriceCents('Slice', 'Vanilla') !== null) fail('listPriceCents must return null for a Slice, never NaN');

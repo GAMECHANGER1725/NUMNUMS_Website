@@ -12,7 +12,7 @@ import {
 } from "@/lib/cart";
 import { NnSelect } from "@/components/ui/select";
 import {
-  listPriceCents, flavourSlug, urlSlug, COLLECTION, collectionSlots, slotLabel,
+  listPriceCents, flavourSlug, urlSlug, CLOSED_DATES, COLLECTION, collectionSlots, slotLabel,
 } from "@/lib/catalog";
 import { NnWhenField } from "@/components/ui/when-field";
 
@@ -88,7 +88,8 @@ export default function CartPage() {
    * reachable in it is a day the whole window is valid for.
    */
   const slots = collectionSlots(cart.store);
-  const dateStale = cart.dueDate !== "" && cart.dueDate < minDueDate();
+  const dateStale = cart.dueDate !== ""
+    && (cart.dueDate < minDueDate() || CLOSED_DATES.includes(cart.dueDate));
   const ready = count > 0 && cart.store !== "" && cart.dueDate !== ""
     && slots.includes(cart.dueMin) && !dateStale;
   /**
@@ -389,7 +390,7 @@ export default function CartPage() {
                   {/* min/max are convenience; the server rebuilds and re-checks both. */}
                   <NnWhenField
                     id="c-when"
-                    // A saved date that has since passed reads as unset, not
+                    // A saved date that has since passed or closed reads as unset, not
                     // as "Collecting Sunday 20 September" on a greyed day.
                     date={dateStale ? "" : cart.dueDate}
                     min={minDueDate()}
@@ -487,7 +488,7 @@ export default function CartPage() {
               {!ready && (
                 <p role="status" className="mt-2 text-center text-[0.8rem] font-medium text-[#96355A]">
                   {dateStale
-                    ? "That collection date has passed — pick a new one."
+                    ? "That collection date is no longer available. Pick a new one."
                     : !cart.store ? "Pick a shop to collect from."
                       : !cart.dueDate ? "Pick a collection date."
                         : "Pick a collection time."}

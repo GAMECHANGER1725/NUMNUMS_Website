@@ -410,6 +410,15 @@ content link to the shop at all. It stays a text link, never a third button.
   after; **24 means no cut-off** — an order at 11pm Sunday still offers
   Tuesday. Lower it to 18 the day a late order
   arrives that the kitchen could not make.
+- **Closed days: `CLOSED_DATES` in `ops/catalog.mjs`.** Sydney `YYYY-MM-DD` days
+  with no cake COLLECTIONS, at both shops. Ordering on those days for a later one
+  stays open. 24, 25, 26 and 27 Dec 2026 are closed (Vaidik, 2026-12-19). The
+  server, the phone assistant and both calendars refuse them, and every
+  "earliest pickup" steps over them (`nextOpenDay`). **To add a date:** put it in
+  that array, put the same list in `order.html`'s `var CLOSED_DATES`, rebuild
+  `shop/`, push, publish. `verify-blog.mjs` fails if the three differ. Past dates
+  can stay. Env `BLOCKED_DATES` is the emergency switch only: the server refuses
+  the day, but the calendars still offer it.
 - **It is a calendar rule, so compare day strings, never instants.** Adding
   86_400_000ms to a `Date` lands on the wrong day on the two nights a year
   Sydney shifts DST, which books a cake for the wrong date; `earliestDueDay`

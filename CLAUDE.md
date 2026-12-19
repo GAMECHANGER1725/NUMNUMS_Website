@@ -676,8 +676,8 @@ Fix plan: `plans/SEO Fix Plan — 2026-10.md`. Evidence: `seo-baseline/2026-11-0
 - **The nav-count gate follows the post count** (`posts + 1`), not a fixed 230.
   The fixed floor failed the build the day posts were merged away.
 - **`eggless-cakes-christmas-sydney` is the Christmas owner page**, rewritten
-  2026-11-12: order-by dates for 2026 (two days' notice, so Tue 22 Dec for
-  Christmas Eve), the size/serves/price table from `ops/catalog.mjs`, shop and
+  2026-11-12: order-by dates for 2026 (two days' notice; no cake collections
+  24–27 Dec 2026, so order by Mon 21 Dec for Wed 23 Dec), the size/serves/price table from `ops/catalog.mjs`, shop and
   custom paths, our own product photos. It says Christmas-period hours may differ
   and to confirm them, because nobody has told us the 25th/26th hours. **Update the
   dates each November**, and never put invented "December order data" back.

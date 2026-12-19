@@ -120,6 +120,23 @@ test('the day after tomorrow is bookable and tomorrow is not', () => {
   throws(() => resolveDueAt('riverstone', '2026-09-15', 12 * 60, now), /2 days/);
 });
 
+// The chef is away 24-27 Dec 2026. Written as literals, not read from CLOSED_DATES.
+test('no collections on 24, 25, 26 or 27 December 2026, at either shop', () => {
+  const at = (d) => new Date(`2026-12-${d}T01:00:00Z`);          // noon Sydney
+  for (const store of ['harris-park', 'riverstone']) {
+    for (const d of [24, 25, 26, 27]) {
+      throws(() => resolveDueAt(store, `2026-12-${d}`, 12 * 60, at(19)), /not taking cake collections/);
+    }
+    assert.ok(resolveDueAt(store, '2026-12-23', 12 * 60, at(21)));
+    assert.ok(resolveDueAt(store, '2026-12-28', 12 * 60, at(22)));
+  }
+  // Exactly 2 days out: refused for the true reason, not the notice period.
+  throws(() => resolveDueAt('riverstone', '2026-12-24', 12 * 60, at(22)), /not taking cake collections/);
+  // Ordering stays open on every one of these days; the earliest day steps over the gap.
+  const first = { 19: 21, 20: 22, 21: 23, 22: 28, 23: 28, 24: 28, 25: 28, 26: 28, 27: 29 };
+  for (const [today, day] of Object.entries(first)) assert.equal(earliestDueDay(at(today)), `2026-12-${day}`);
+});
+
 test('the horizon and a malformed date still hold', () => {
   const now = new Date('2026-09-15T00:00:00Z');
   throws(() => resolveDueAt('riverstone', '2027-06-01', 12 * 60, now), /too far ahead/);
