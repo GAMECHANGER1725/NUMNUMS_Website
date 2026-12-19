@@ -174,6 +174,21 @@ export function slotLabel(min) {
 export const isCollectionSlot = (store, min) =>
   Number.isInteger(min) && collectionSlots(store).includes(min);
 
+/**
+ * Sydney days, as YYYY-MM-DD, with no collections of ONLINE SHOP (Stripe)
+ * orders, at either shop. Custom cakes (/order, the phone assistant) are not
+ * affected. Ordering on these days for a later one stays open. Past dates are
+ * harmless. How to add one: shop-app/CLAUDE.md, beside the lead-time rule.
+ */
+export const CLOSED_DATES = ['2026-12-25', '2026-12-26', '2026-12-27'];
+
+/** `day`, or the first day after it that is not closed. Calendar dates only, so DST cannot move it. */
+export function nextOpenDay(day) {
+  const d = new Date(`${day}T00:00:00Z`);
+  while (CLOSED_DATES.includes(d.toISOString().slice(0, 10))) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 export const PAV = { label: '6 Pack Pav', price: 3 };
 
 export const pavSize = (qty) => `${qty} × ${PAV.label}`;

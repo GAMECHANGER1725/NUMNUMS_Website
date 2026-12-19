@@ -9,7 +9,7 @@
  * somebody's browser is a crash on first load, and the cheapest fix is for the
  * old key to simply stop being read.
  */
-import { collectionSlots } from "./catalog";
+import { collectionSlots, nextOpenDay } from "./catalog";
 
 export const CART_KEY = "nn_cart_v1";
 
@@ -185,7 +185,8 @@ const sydneyParts = (d: Date) => {
 };
 
 /**
- * Earliest collection date, as an `input`-style `YYYY-MM-DD`.
+ * Earliest collection date, as an `input`-style `YYYY-MM-DD`, stepping over
+ * CLOSED_DATES.
  *
  * Built as a calendar date in Sydney parts and read back the same way. Never
  * add 86_400_000ms to an instant for this: the day that lands on is wrong on
@@ -195,7 +196,7 @@ export function minDueDate(now = new Date()): string {
   const p = sydneyParts(now);
   const roll = p.hour >= CUTOFF_HOUR ? 1 : 0;
   const d = new Date(Date.UTC(p.y, p.m - 1, p.d + LEAD_DAYS + roll));
-  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  return nextOpenDay(d.toISOString().slice(0, 10));
 }
 
 export function maxDueDate(now = new Date()): string {

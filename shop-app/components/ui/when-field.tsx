@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
-import { slotLabel } from "@/lib/catalog";
+import { CLOSED_DATES, slotLabel } from "@/lib/catalog";
 
 /**
  * Collection date and time: the calendar is open on the page, and tapping a
@@ -17,7 +17,7 @@ import { slotLabel } from "@/lib/catalog";
  * The month is a grid of buttons we draw ourselves. `<input type="date">`
  * hands the list to the operating system — a full-screen sheet in somebody
  * else's typeface — and will happily offer days the shop cannot take. Ours
- * greys what is inside the lead time or past the booking horizon, because a
+ * greys what is inside the lead time, past the booking horizon or closed, because a
  * date you can pick and the server then refuses reads as a broken form
  * rather than as a rule.
  *
@@ -147,7 +147,7 @@ export function NnWhenField({
         {Array.from({ length: days }, (_, i) => {
           const d = i + 1;
           const day = iso(cursor.y, cursor.m, d);
-          const off = day < min || day > max;
+          const off = day < min || day > max || CLOSED_DATES.includes(day);
           const on = day === date;
           return (
             <button
@@ -192,7 +192,7 @@ export function NnWhenField({
         ) : date ? (
           <>Pick a time for <b>{longDate(date)}</b></>
         ) : (
-          <>Greyed days are sooner than we can bake, or too far ahead to book online.</>
+          <>Greyed days are too soon, too far ahead, or closed for online orders.</>
         )}
       </p>
 

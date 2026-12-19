@@ -60,6 +60,8 @@ assert.match(pickupProblem('riverstone', '2026-02-30', '12:00', now), /not under
 assert.match(pickupProblem('riverstone', '2026-11-09', '3pm', now), /not understood/);
 // Late at night Sydney is still "today": 11:30pm Sat 7 Nov still offers Mon 9 Nov.
 assert.equal(pickupProblem('riverstone', '2026-11-09', '12:00', new Date('2026-11-07T12:30:00Z')), null);
+// CLOSED_DATES is for online shop orders: a custom cake on 25 Dec 2026 is accepted.
+assert.equal(pickupProblem('riverstone', '2026-12-25', '12:00', new Date('2026-12-22T01:00:00Z')), null);
 
 // Spoken pickup in Sydney time, not UTC.
 assert.deepEqual(spokenWhen('2026-11-14T04:30:00Z'), { pickup_date: 'Saturday 14 November', pickup_time: '3:30 pm' });
