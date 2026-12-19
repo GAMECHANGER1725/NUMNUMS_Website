@@ -182,7 +182,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ## Change log
 | Date | What changed | Why | Approved by |
 | --- | --- | --- | --- |
-| 2026-12-19 | Closed dates 25–27 Dec 2026 for online shop (Stripe) orders only: cart calendar + checkout. Custom cakes unchanged. Christmas page notes it. On branch `chef-away-dates`, not live until merged and published | chef away | Vaidik (dates, scope) |
+| 2026-12-19 | Closed dates 25–27 Dec 2026 for online shop (Stripe) orders only: cart calendar + checkout. Custom cakes unchanged. Christmas page notes it. Merged to `main` 2026-12-19, not live until published | chef away | Vaidik (dates, scope) |
 | 2026-09-03 | Ops app live; `/review` rebuilt | replace WhatsApp relays | from history |
 | 2026-09-11 | Shop-first build chosen | Vaidik's call | from history |
 | 2026-10-06 | Stripe account; no discount codes; Cormorant headings back | see Decisions | from history |
