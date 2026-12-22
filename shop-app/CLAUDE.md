@@ -735,8 +735,11 @@ Full audit, Needs-Vaidik list and rejected ideas:
   it. "Love it or we'll make it right" is gone: it promised a remedy written
   nowhere. Any shop surface that mentions the guarantee links to
   `/terms#guarantee`.
-- **Butterscotch has no nuts** (Vaidik, 2026-10-06). "Praline" is gone from its
-  copy because the word implies nuts. Do not bring it back.
+- **Butterscotch: nuts unconfirmed, keep the warning** (2026-12-22). Vaidik said
+  "no nuts" on 2026-10-06, but the product photo looks like flaked almonds and
+  the owner is checking with the chef. Until that is settled the `nuts` line in
+  `lib/flavour-copy.ts` and the line under the flavour field on `/order` stay.
+  "Praline" is gone from its copy too. Do not bring it back.
 - **"Weekends book out first" and the cart's "four in five… book out" banner
   were removed.** Their only source was a code comment.
 - **Size chips are three across until `lg`.** Six across overflowed at 820.
