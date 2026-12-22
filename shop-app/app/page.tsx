@@ -134,8 +134,8 @@ export default function ShopPage() {
             Pick any cake. It&rsquo;s eggless.
           </h1>
           <p className="mt-2 max-w-[50ch] text-[0.95rem] leading-relaxed text-muted-foreground">
-            No asking, no checking. All fifteen flavours are 100% eggless, baked to
-            order and decorated by hand. Want your own design?{" "}
+            No asking, no checking. These are 100% eggless cakes in Sydney: fifteen
+            flavours, baked to order and decorated by hand. Want your own design?{" "}
             <a href="/order" className="font-semibold text-[#C85478] underline-offset-2 hover:underline">
               That&rsquo;s a custom cake
             </a>
