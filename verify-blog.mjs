@@ -304,7 +304,7 @@ const FACTS = {
     'never touch(?:es)? eggs?',
     'kitchen-wide', '(?:entire|whole) Num Num.s menu is', 'worry off the table', 'exclusively without eggs?',
     'dedicated,? (?:100% )?(?:fully )?(?:eggless|egg-free) (?:custom )?(?:cake )?(?:bakery|shop|specialist)', 'part of any recipe',
-    'safe by design', '(?<!an )eggless bakery(?! cake)',
+    'safe by design', 'eggless bakery(?! cake)',
   ].join('|'), 'i');
   const eggBad = [];
   for (const f of [...pages, 'blog/index.html', 'llms.txt']) {
