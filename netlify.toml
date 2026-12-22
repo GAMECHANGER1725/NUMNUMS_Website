@@ -456,7 +456,13 @@
 
 [[redirects]]
   from = "/blog/eggless-cake-sydney.html"
-  to = "/blog/eggless-cake-sydney"
+  to = "/shop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/eggless-cake-sydney"
+  to = "/shop"
   status = 301
   force = true
 

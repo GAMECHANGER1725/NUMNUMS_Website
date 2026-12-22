@@ -27,7 +27,7 @@ cluster-analysis run changes the architecture.
 
 | Cluster | Pillar page(s) |
 |---|---|
-| Site-wide | `eggless-cake-sydney.html` → `celebration-cake-sydney.html` |
+| Site-wide | **`/shop`** owns "eggless cake(s) Sydney" (`eggless-cake-sydney.html` retired into it 2026-12-22; never write a post for that search) · `celebration-cake-sydney.html` |
 | Suburb / near-me | `eggless-cakes-near-me-sydney.html`, `cake-delivery-areas-sydney.html`, `eggless-cakes-northwest-sydney.html` |
 | Festival | `eggless-cakes-diwali-indian-festivals-sydney.html` (South Asian), `eggless-cakes-eid-milad-un-nabi-sydney.html` (other — was `multicultural-celebration-cake-sydney.html`, retired, 262 vs 173 impr/90d) |
 | Life-event | `celebration-cake-sydney.html` |

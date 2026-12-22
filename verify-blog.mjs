@@ -84,14 +84,17 @@ for (const [name, arr, set] of layers) {
 // but repointed at the survivor post instead of itself — that's legitimate, not an
 // orphan, as long as the target is a different real post. Track those targets so
 // the orphan check can tell the two apart.
+// Two main pages may also take over a retired post (2026-12-22): /shop owns
+// "eggless cakes Sydney", / owns "eggless cake near me".
+const PAGE_TARGETS = new Set(['/', '/shop']);
 const redirectTargets = new Map(); // from-slug -> to-slug, .html redirects only
 for (const block of netlify.split('[[redirects]]')) {
   const f = block.match(/^\s*from = "\/blog\/([a-z0-9-]+)\.html"/m);
-  const t = block.match(/^\s*to = "\/blog\/([a-z0-9-]+)"/m);
-  if (f && t) redirectTargets.set(f[1], t[1]);
+  const t = block.match(/^\s*to = "(?:\/blog\/([a-z0-9-]+)|(\/|\/shop))"/m);
+  if (f && t) redirectTargets.set(f[1], t[1] ?? t[2]);
 }
 const mergeRedirectSlugs = new Set(
-  [...redirectTargets].filter(([from, to]) => from !== to && postSet.has(to)).map(([from]) => from),
+  [...redirectTargets].filter(([from, to]) => from !== to && (postSet.has(to) || PAGE_TARGETS.has(to))).map(([from]) => from),
 );
 {
   const d = dupes(redirectSlugs);
@@ -138,7 +141,7 @@ for (const slug of posts) {
 const realCounts = new Map();
 for (const c of cards) for (const t of c.topics) realCounts.set(t, (realCounts.get(t) || 0) + 1);
 
-const tagRe = /<label class="tag-item" data-tag="([^"]+)"[\s\S]*?<span class="tag-count">(\d+)<\/span>/g;
+const tagRe = /<label class="tag-item[^"]*" data-tag="([^"]+)"[\s\S]*?<span class="tag-count">(\d+)<\/span>/g;
 const declared = new Map();
 for (const m of indexHtml.matchAll(tagRe)) declared.set(m[1], Number(m[2]));
 
