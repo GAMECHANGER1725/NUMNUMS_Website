@@ -287,6 +287,28 @@ const FACTS = {
     }
   }
 
+  // Eggless is a claim about our CAKES only (owner, 2026-12): Riverstone also sells
+  // croissants, tarts and muffins that contain egg, so a kitchen-wide, menu-wide or
+  // "no egg ever" line is false and an egg-allergy risk.
+  // ponytail: phrase list, not a parser; add a phrase when a new wording slips through.
+  // The bakery comparison post is skipped because it describes other shops' kitchens.
+  const eggClaim = new RegExp([
+    '(?:eggless|egg-free) (?:kitchen|pantry|premises|facility|production)',
+    '100% (?:eggless|egg-free) (?:bakery|shop|menu)',
+    'only (?:fully )?(?:dedicated )?(?:100% )?eggless (?:dedicated )?(?:cake )?bakery',
+    'no eggs?,? ever\\b', 'no eggs? (?:on|in) (?:the|our) (?:premises|kitchen|building)',
+    'eggs? (?:never|are never|are not) (?:enter|brought|used anywhere)',
+    '(?:everything|every product|every item) (?:we (?:make|bake|sell) )?(?:is|are) (?:100% )?(?:eggless|egg-free|made without egg)',
+    'no (?:egg )?cross-contamination',
+  ].join('|'), 'i');
+  const eggBad = [];
+  for (const f of [...pages, 'blog/index.html', 'llms.txt']) {
+    if (f === 'blog/best-eggless-cake-shops-sydney-2026.html') continue;
+    const hit = read(f).replace(/<\/?(?:strong|em|b|i|a|span)\b[^>]*>/gi, '').replace(/\s+/g, ' ').match(eggClaim);
+    if (hit) eggBad.push(`${f}: "${hit[0]}"`);
+  }
+  if (eggBad.length) fail(`egg claims: ${eggBad.length} page(s) claim more than "every cake is 100% eggless" → ${eggBad.slice(0, 8).join(' | ')}`);
+
   if (serveBad.length) fail(`serving sizes: ${serveBad.length} assertion(s) contradict the canonical chart on /order → ${serveBad.slice(0, 5).join(' | ')}`);
   if (priceBad.length) fail(`prices: ${priceBad.length} assertion(s) contradict FACTS → ${priceBad.slice(0, 5).join(' | ')}`);
 
