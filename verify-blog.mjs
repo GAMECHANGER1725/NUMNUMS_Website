@@ -296,12 +296,15 @@ const FACTS = {
     '(?:eggless|egg-free) (?:kitchen|pantry|premises|facility|production)',
     '100% (?:eggless|egg-free) (?:bakery|shop|menu)',
     'only (?:fully )?(?:dedicated )?(?:100% )?eggless (?:dedicated )?(?:cake )?bakery',
-    'no eggs?,? ever\\b', 'no eggs? (?:on|in) (?:the|our) (?:premises|kitchen|building)',
+    'no eggs?[.,]? ever\\b', 'no eggs? (?:on|in) (?:the|our) (?:premises|kitchen|building)',
     'eggs? (?:never|are never|are not) (?:enter|brought|used anywhere)',
     '(?:everything|every product|every item) (?:we (?:make|bake|sell) )?(?:is|are) (?:100% )?(?:eggless|egg-free|made without egg)',
     'no (?:egg )?cross-contamination',
     'no shared equipment', 'not (?:in|on) any (?:product|preparation area|equipment)', 'every piece of equipment',
     'never touch(?:es)? eggs?',
+    'kitchen-wide', '(?:entire|whole) Num Num.s menu is', 'worry off the table', 'exclusively without eggs?',
+    'dedicated,? (?:100% )?(?:fully )?(?:eggless|egg-free) (?:custom )?(?:cake )?(?:bakery|shop|specialist)', 'part of any recipe',
+    'safe by design', '(?<!an )eggless bakery(?! cake)',
   ].join('|'), 'i');
   const eggBad = [];
   for (const f of [...pages, 'blog/index.html', 'llms.txt']) {
