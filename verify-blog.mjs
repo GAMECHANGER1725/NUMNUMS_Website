@@ -300,6 +300,8 @@ const FACTS = {
     'eggs? (?:never|are never|are not) (?:enter|brought|used anywhere)',
     '(?:everything|every product|every item) (?:we (?:make|bake|sell) )?(?:is|are) (?:100% )?(?:eggless|egg-free|made without egg)',
     'no (?:egg )?cross-contamination',
+    'no shared equipment', 'not (?:in|on) any (?:product|preparation area|equipment)', 'every piece of equipment',
+    'never touch(?:es)? eggs?',
   ].join('|'), 'i');
   const eggBad = [];
   for (const f of [...pages, 'blog/index.html', 'llms.txt']) {
