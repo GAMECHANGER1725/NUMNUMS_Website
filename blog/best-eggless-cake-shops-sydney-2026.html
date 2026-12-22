@@ -110,6 +110,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer-nav-link:hover{color:#E8A4B5;}
     @media(max-width:768px){#nav-pill .nav-link:not(:last-of-type){display:none;}#mobile-menu-btn{display:flex!important;}}
     @media(max-width:640px){#footer-grid{grid-template-columns:1fr!important;gap:2rem!important;}.compare-table td,.compare-table th{padding:0.6rem 0.5rem;font-size:0.78rem;}}
+    /* A wide table scrolls inside itself, not the whole page. */
+    @media(max-width:900px){#article-grid{grid-template-columns:minmax(0,1fr)!important;}.article-body table{display:block;overflow-x:auto;}}
   </style>
   <!-- mobile menu style -->
   <style>

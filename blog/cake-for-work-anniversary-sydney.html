@@ -110,6 +110,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media(max-width:900px){#article-grid{grid-template-columns:1fr!important;}#article-sidebar{display:none!important;}}
     @media(max-width:640px){#footer-grid{grid-template-columns:1fr!important;gap:2rem!important;}}
     @media(max-width:640px){.compare-table{display:block;overflow-x:auto;white-space:nowrap;}}
+    /* A wide table scrolls inside itself, not the whole page. */
+    @media(max-width:900px){#article-grid{grid-template-columns:minmax(0,1fr)!important;}.article-body table{display:block;overflow-x:auto;}}
   </style>
   <script type="application/ld+json">
 {
