@@ -282,13 +282,13 @@
 
 [[redirects]]
   from = "/blog/best-eggless-cakes-near-me.html"
-  to = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/best-eggless-cakes-near-me"
-  to = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
   status = 301
   force = true
 
@@ -342,13 +342,13 @@
 
 [[redirects]]
   from = "/blog/cakes-near-me-sydney.html"
-  to = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/cakes-near-me-sydney"
-  to = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
   status = 301
   force = true
 
@@ -804,7 +804,13 @@
 
 [[redirects]]
   from = "/blog/eggless-cakes-near-me-sydney.html"
-  to = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/eggless-cakes-near-me-sydney"
+  to = "/"
   status = 301
   force = true
 
