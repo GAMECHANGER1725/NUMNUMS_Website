@@ -44,7 +44,7 @@ links to both and copies neither.
 | AOV | A$93.05 (custom A$102.86, normal A$58.75) | AI Brain *Num Nums Bakery*, 19 orders | known, small sample | 2026-09-11 |
 | Custom share / Fri–Sat share | 79% / 74% | same 19 orders | known, small sample | 2026-09-11 |
 | Phone share of sessions | 70% (3,264 of 4,671) | GA4, 90 days | known | 2026-10-08 |
-| Google rating / reviews | Harris Park 4.2 (666), Riverstone 4.6 (88) | read off both Maps profiles | known | 2026-11-21 |
+| Google rating / reviews | Harris Park 4.2 (682), Riverstone 4.5 (95) | read off both Maps profiles | known | 2026-12-22 |
 | AI share of voice | named in 20/20 answers, #1 in 19 (ChatGPT 11, Gemini 9; 7 buying questions) | logged-out test, AI Brain *SEO & GEO Status* | known, partial | 2026-11-21 |
 | PSI mobile performance (production) | `/` 100, `/order` 100, `/shop` 99–100 (3 runs each) | pagespeed.web.dev | known | 2026-12-15 |
 | SEO health | 86/100 | seo-audit routine | known | 2026-09-01 |
@@ -143,7 +143,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 - Nav labels: `Shop Cakes · Indian Sweets · Custom Cakes · Locations · Blog`, identical on static pages and the shop.
 - Lead time `LEAD_DAYS`, deposit `DEPOSIT_RATE`: `netlify/lib/shared.mjs`, mirrored for display in `shop-app/lib/cart.ts`.
 - Pickup only, everywhere. We do not deliver. We are not halal-certified.
-- Rating: 4.6, Riverstone's, always linked to that profile.
+- Rating: 4.5, Riverstone's, always linked to that profile.
 
 ## Rules for every piece
 - Never invent evidence: numbers, names, reviews, quotes, test results. Use `[FILL: ...]` and list it below.

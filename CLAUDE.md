@@ -644,13 +644,13 @@ could not see from outside the repo. The research and the parked items are in
   ingredients are used as standard" while another says the opposite; the claim
   is gone (2026-11-01). Say "halal-friendly, ask about ingredients" unless Vaidik
   confirms a certification.
-- **AggregateRating sits on the Riverstone Bakery node only.** 4.6 is
+- **AggregateRating sits on the Riverstone Bakery node only.** 4.5 is
   Riverstone's Google rating; it was also on the Harris Park node (2026-11-01).
-  **Read off both profiles 2026-11-21: Harris Park 4.2★ / 666 reviews,
-  Riverstone 4.6★ / 88.** `reviewCount` is now 88 (it was an unsourced 50), and
-  the visible "50+ Google reviews" became **"Riverstone 4.6 (88) · 750+ Google
-  reviews"**. The rule: **a rating always sits next to its own shop and count** (exception, Vaidik 2026-10-06 and reaffirmed 2026-12-14: `/shop` keeps an unnamed "4.6 on Google" in `shop-app/lib/badges.ts`; do not flag it)
-  — "4.6" alone, beside a total that is mostly Harris Park's 4.2, overstates the
+  **Read off both profiles 2026-12-22: Harris Park 4.2★ / 682 reviews,
+  Riverstone 4.5★ / 95** (were 666 and 4.6 / 88 on 2026-11-21). `reviewCount` is now 95, and
+  the visible "50+ Google reviews" became **"Riverstone 4.5 (95) · 750+ Google
+  reviews"**. The rule: **a rating always sits next to its own shop and count** (exception, Vaidik 2026-10-06 and reaffirmed 2026-12-14: `/shop` keeps an unnamed "4.5 on Google" in `shop-app/lib/badges.ts`; do not flag it)
+  — "4.5" alone, beside a total that is mostly Harris Park's 4.2, overstates the
   business (ACL s18), and five gold stars never sit beside a bare count. Re-read
   both profiles before changing any figure; never round up past what they show.
 - **Logos shown at 56px or less use `Logo_TParent_56.webp` (4KB), not
@@ -702,7 +702,7 @@ Fix plan: `plans/SEO Fix Plan — 2026-10.md`. Evidence: `seo-baseline/2026-11-0
 - **The Harris Park schema node carries no `review` array.** Three Review items with no
   `aggregateRating` were a Search Console rich-result ERROR, and the reviewer names were
   not on the page. Do not add 4.2 AggregateRating there instead: the rating stays
-  Riverstone-only (rule above). Ratings in copy say which shop: "4.6 at Riverstone".
+  Riverstone-only (rule above). Ratings in copy say which shop: "4.5 at Riverstone".
 - **llms.txt must mention the online shop** (50% deposit, balance at collection). It said
   there was no self-serve store, six weeks after `/shop` went live. Do not add the `/shop`
   URL to it while `/shop` is still noindex.

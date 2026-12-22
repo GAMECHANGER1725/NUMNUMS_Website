@@ -591,7 +591,7 @@
       '<ul class="nnp-perks">' +
         '<li>100% eggless &mdash; every cake, every time</li>' +
         '<li>Collect from Harris Park or Riverstone</li>' +
-        '<li>Rated 4.6 on Google</li>' +
+        '<li>Rated 4.5 on Google at Riverstone</li>' +
       '</ul>' +
     '</div>';
   }

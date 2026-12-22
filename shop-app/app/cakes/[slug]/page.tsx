@@ -44,7 +44,7 @@ const describe = (name: string) =>
 /**
  * Google's shape for one cake sold in several sizes: a ProductGroup whose
  * variants each have a price and a link that opens with that size chosen. Its
- * docs rule out AggregateOffer for sizes. No rating: the 4.6 is a shop's, not
+ * docs rule out AggregateOffer for sizes. No rating: the Google rating is a shop's, not
  * a cake's. No delivery details, because we do not deliver.
  */
 function jsonLd(name: string, slug: string) {

@@ -31,7 +31,7 @@ export const ORDER_BOOK = {
 /**
  * The Google rating, shown on the board and every product page — or nowhere.
  *
- * Riverstone's profile, 4.6, as read by Vaidik on 2026-10-06. He chose not to
+ * Riverstone's profile, 4.5 (95 reviews), read 2026-12-22. Vaidik chose not to
  * name the shop on the page ("the customer doesn't need to know it is for
  * Riverstone"). It always LINKS to that profile, so anyone can check the
  * figure in one tap — that is the condition for showing it at all, after the
@@ -43,8 +43,8 @@ export const ORDER_BOOK = {
 export const GOOGLE_RATING: {
   rating: number; count?: number; countedOn: string; url: string;
 } | null = {
-  rating: 4.6,
-  countedOn: "2026-10-06",
+  rating: 4.5,
+  countedOn: "2026-12-22",
   url: "https://www.google.com/maps/place/Num+Nums+Bakery+Riverstone/@-33.6785397,150.8610698",
 };
 
