@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet, ArrowUpRight } from "lucide-react";
-import { cartStore, writeCart, money, addLine, cartCount, MAX_CAKES, depositCents } from "@/lib/cart";
+import { cartStore, writeCart, money, addLine, cartCount, MAX_CAKES, SHOP_PHONE, depositCents } from "@/lib/cart";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
 import { SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, sizeLabel, sizeServes, sizeFromParam } from "@/lib/catalog";
 import { copyFor } from "@/lib/flavour-copy";
@@ -39,6 +39,15 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
   }, []);
 
   const copy = copyFor(flavour);
+  const nutWarning = copy.nuts && (
+    <>
+      <strong className="font-medium">{copy.nuts}</strong> If you have a nut allergy,{" "}
+      <a href={`tel:${SHOP_PHONE.tel}`} className="font-medium text-[#A03D5E] underline underline-offset-2">
+        call us
+      </a>{" "}
+      before you order.
+    </>
+  );
   const badge = badgeFor(flavour);
   const photo = `/shop/cakes/${flavourSlug(flavour)}.webp`;
   const cents = listPriceCents(size, flavour) ?? 0;
@@ -160,6 +169,11 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
           <p className="mt-4 text-[0.98rem] leading-relaxed">{copy.blurb}</p>
           {copy.note && (
             <p className="mt-2 text-[0.88rem] leading-relaxed text-muted-foreground">{copy.note}</p>
+          )}
+          {nutWarning && (
+            <p className="mt-3 rounded-lg border border-[#C85478]/40 bg-[#FDF3F6] px-3 py-2 text-[0.88rem] leading-relaxed text-[#2C1A0E]">
+              {nutWarning}
+            </p>
           )}
           {/* A real customer on this exact flavour, word for word from their
               Google review (the text in index.html's Review schema). Proof
@@ -298,6 +312,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
               </a>
               . If someone has a severe allergy, please speak to us before ordering.
             </dd>
+            {nutWarning && <dd className="mt-1 text-[#2C1A0E]">{nutWarning}</dd>}
             <dt className="mt-3 font-semibold">Keeping it</dt>
             <dd className="mt-1 text-muted-foreground">
               Keep refrigerated, and best eaten within two days of collection.
@@ -346,6 +361,7 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
             <p className="text-[0.75rem] text-muted-foreground">
               {sizeLabel(size)} · serves {sizeServes(size)}
             </p>
+            {copy.nuts && <p className="text-[0.75rem] font-medium text-[#A03D5E]">{copy.nuts}</p>}
             <p className="font-display text-[1.35rem] tabular-nums text-[#C85478]">{money(cents)}</p>
           </div>
           <button type="button" onClick={add} disabled={full} tabIndex={addVisible ? -1 : 0}
