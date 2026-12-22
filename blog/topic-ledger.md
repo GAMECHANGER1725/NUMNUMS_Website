@@ -95,7 +95,7 @@ sweets range against ~150 cake pages. The GSC data confirms real demand
 
 | Proposed slug | Cluster | 90d impr | Clicks | Evidence |
 |---|---|---:|---:|---|
-| ~~`rasmalai-cake-sydney`~~ | Flavour | 291 | **14** | **CLAIMED 2026-09-03** — published, see Published history below. No owner page existed. "rasmalai cake near me" 123 impr/6 clicks pos 7.8; "rasmalai cake" 92 impr/5 clicks pos 4.1; "rasmalai cake sydney" 24 impr/1 click. Best click-through of any unowned theme, and Rasmalai is a real premium flavour the business sells. Was scattered across `/`, `/cakes`, and a suburb page. |
+| ~~`rasmalai-cake-sydney`~~ | Flavour | 291 | **14** | **RETIRED 2026-12-22 into `/shop/cakes/rasmalai`, which now owns every "rasmalai cake" search. Never write a post for it.** Earlier: **CLAIMED 2026-09-03** — published, see Published history below. No owner page existed. "rasmalai cake near me" 123 impr/6 clicks pos 7.8; "rasmalai cake" 92 impr/5 clicks pos 4.1; "rasmalai cake sydney" 24 impr/1 click. Best click-through of any unowned theme, and Rasmalai is a real premium flavour the business sells. Was scattered across `/`, `/cakes`, and a suburb page. |
 
 Before writing it: confirm against the doorway/cannibalisation rules in
 `SEO-ACTION-PLAN-2026-09-02.md` §5, and name `eggless-cake-flavours` as its

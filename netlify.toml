@@ -3334,7 +3334,13 @@
 
 [[redirects]]
   from = "/blog/rasmalai-cake-sydney.html"
-  to = "/blog/rasmalai-cake-sydney"
+  to = "/shop/cakes/rasmalai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/rasmalai-cake-sydney"
+  to = "/shop/cakes/rasmalai"
   status = 301
   force = true
 

@@ -84,13 +84,14 @@ for (const [name, arr, set] of layers) {
 // but repointed at the survivor post instead of itself — that's legitimate, not an
 // orphan, as long as the target is a different real post. Track those targets so
 // the orphan check can tell the two apart.
-// Two main pages may also take over a retired post (2026-12-22): /shop owns
-// "eggless cakes Sydney", / owns "eggless cake near me".
-const PAGE_TARGETS = new Set(['/', '/shop']);
+// Three main pages may also take over a retired post (2026-12-22): /shop owns
+// "eggless cakes Sydney", / owns "eggless cake near me", and the shop's
+// rasmalai page owns "rasmalai cake".
+const PAGE_TARGETS = new Set(['/', '/shop', '/shop/cakes/rasmalai']);
 const redirectTargets = new Map(); // from-slug -> to-slug, .html redirects only
 for (const block of netlify.split('[[redirects]]')) {
   const f = block.match(/^\s*from = "\/blog\/([a-z0-9-]+)\.html"/m);
-  const t = block.match(/^\s*to = "(?:\/blog\/([a-z0-9-]+)|(\/|\/shop))"/m);
+  const t = block.match(/^\s*to = "(?:\/blog\/([a-z0-9-]+)|(\/[a-z0-9/-]*))"/m);
   if (f && t) redirectTargets.set(f[1], t[1] ?? t[2]);
 }
 const mergeRedirectSlugs = new Set(
