@@ -34,3 +34,11 @@ export const sizeServes = (code: string) =>
  * the contents of `ops/cakes/`, so it cannot be changed to suit a URL.
  */
 export const urlSlug = (name: string) => flavourSlug(name).toLowerCase();
+
+/** The public address of a shop page, for canonicals and Product data. */
+export const shopUrl = (path = "") => `https://numnumsbakery.com.au/shop${path}`;
+
+/** "8 inch" <-> `?size=8-inch`, the link that opens a cake with a size chosen. */
+export const sizeParam = (code: string) => code.replace(" ", "-");
+export const sizeFromParam = (param: string | null) =>
+  SELLABLE_SIZES.find((s) => sizeParam(s.code) === param)?.code ?? null;

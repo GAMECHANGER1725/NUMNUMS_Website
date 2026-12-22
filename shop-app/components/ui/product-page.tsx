@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CalendarCheck, Check, ChevronLeft, RotateCcw, ShieldCheck, Star, Wallet, ArrowUpRight } from "lucide-react";
 import { cartStore, writeCart, money, addLine, cartCount, MAX_CAKES, depositCents } from "@/lib/cart";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
-import { SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, sizeLabel, sizeServes } from "@/lib/catalog";
+import { SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, sizeLabel, sizeServes, sizeFromParam } from "@/lib/catalog";
 import { copyFor } from "@/lib/flavour-copy";
 import { cakeFraming } from "@/lib/cake-framing";
 import { badgeFor, ORDER_BOOK, GOOGLE_RATING } from "@/lib/badges";
@@ -58,7 +58,13 @@ export function ProductPage({ flavour, premium, related }: ProductPageProps) {
   useEffect(() => {
     if (seen.current === flavour) return;
     seen.current = flavour;
-    viewItem({ size, flavour, cents: listPriceCents(size, flavour) ?? 0 });
+    // `?size=12-inch` opens on that size. Google's Product data links to each
+    // one. Read after mount because the page is a static export.
+    const asked = sizeFromParam(new URLSearchParams(window.location.search).get("size"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (asked) setSize(asked);
+    const viewed = asked ?? size;
+    viewItem({ size: viewed, flavour, cents: listPriceCents(viewed, flavour) ?? 0 });
     // `size` is deliberately absent from the deps for the reason above.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flavour]);

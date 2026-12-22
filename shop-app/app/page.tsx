@@ -3,16 +3,10 @@ import { ArrowRight, CalendarCheck, EggOff, RotateCcw, ShieldCheck, Star, ArrowU
 import { ShopHeader } from "@/components/ui/shop-header";
 import { CakeRow } from "@/components/ui/cake-row";
 import { EarliestPickup } from "@/components/ui/earliest-pickup";
-import { SELLABLE_FLAVOURS, SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug } from "@/lib/catalog";
+import { SELLABLE_FLAVOURS, SELLABLE_SIZES, listPriceCents, flavourSlug, urlSlug, shopUrl } from "@/lib/catalog";
 import { money, DEPOSIT_RATE } from "@/lib/cart";
 import { cakeFraming } from "@/lib/cake-framing";
 import { badgeFor, assertPickIsNotPremium, GOOGLE_RATING } from "@/lib/badges";
-
-export const metadata = {
-  title: "Signature Cakes — order eggless cakes online | Num Num's Bakery",
-  description:
-    "Pick from 15 eggless cake flavours, choose your size, and collect from Harris Park or Riverstone in 2 days.",
-};
 
 /**
  * Popularity from the order book on 2026-09-13 (32 orders). Chocolate was 41%
@@ -58,6 +52,16 @@ assertPickIsNotPremium(SELLABLE_FLAVOURS.filter((f) => f.premium).map((f) => f.n
 const FROM_CENTS = Math.min(
   ...SELLABLE_FLAVOURS.map((f) => listPriceCents(SELLABLE_SIZES[0].code, f.name) ?? Infinity),
 );
+
+/** "Signature Cakes" left the search title 2026-12-22 (sprint lead):
+    people search "eggless cakes Sydney". The name stays on the page. */
+export const metadata = {
+  title: "Eggless Cakes Sydney: Order Online | Num Nums Bakery",
+  description:
+    `Order eggless cakes online in Sydney. ${SELLABLE_FLAVOURS.length} flavours from ${money(FROM_CENTS)}, ` +
+    `2 days' notice, ${Math.round(DEPOSIT_RATE * 100)}% deposit. Pick up from Harris Park or Riverstone.`,
+  alternates: { canonical: shopUrl() },
+};
 
 /*
  * A flavour that matches no row would simply not render, and a board quietly
