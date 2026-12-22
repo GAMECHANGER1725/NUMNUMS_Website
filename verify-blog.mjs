@@ -249,6 +249,8 @@ const FACTS = {
   // and the number, or we match across "an 8-inch works; for 30-40 guests, size up".
   const servesRe = new RegExp(`(6|8|10|12|14|16)\\s*${SIZE}([^.;:,<>\\d]{0,45}?)(\\d{1,2})\\s*(?:${DASH}|\\s+to\\s+)\\s*(\\d{1,2})\\s*(?:guests|people|servings|serves)`, 'gi');
   const priceRe = new RegExp(`(6|8|10|12|14|16)\\s*${SIZE}([^.;:,<>]{0,60}?)\\$(\\d{2,3}\\.\\d{2})`, 'gi');
+  // the same claim as a table row: size in the first cell, price in a later one
+  const priceRowRe = new RegExp(`<tr[^>]*>\\s*<td[^>]*>\\s*(6|8|10|12|14|16)\\s*${SIZE}((?:(?!</tr>)[\\s\\S])*?)\\$(\\d{2,3}\\.\\d{2})`, 'gi');
   // a square / tiered / sheet cake legitimately serves a different number
   const qualified = /square|tier|sheet|slab|rectangl|plus|\+|build/i;
 
@@ -264,8 +266,11 @@ const FACTS = {
         serveBad.push(`${f}: ${m[1]}" serves "${m[3]}-${m[4]}" but /order says ${want}`);
       }
     }
-    for (const m of h.matchAll(priceRe)) {
-      const want = FACTS.sizes[m[1]]?.[1];
+    // a post named after a premium flavour quotes that flavour's prices, not the base ones
+    const extra = Object.entries(FACTS.surcharge).find(([n]) => f.startsWith(`blog/${n.toLowerCase().replace(/ /g, '-')}-`))?.[1];
+    for (const m of [...h.matchAll(priceRe), ...h.matchAll(priceRowRe)]) {
+      const base = FACTS.sizes[m[1]]?.[1];
+      const want = base && ((Math.round(base * 100) + (extra?.[m[1]] ?? 0)) / 100).toFixed(2);
       if (want && m[3] !== want) priceBad.push(`${f}: ${m[1]}" priced $${m[3]} but FACTS says $${want}`);
     }
     for (const fl of FACTS.offMenu) {
