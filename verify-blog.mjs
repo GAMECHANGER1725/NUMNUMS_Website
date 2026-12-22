@@ -654,6 +654,42 @@ const FACTS = {
   }
 }
 
+// ---------- The shop is open to Google (2026-12-22) ----------
+// It was live for ten weeks behind two noindex blocks, the page setting and a
+// netlify.toml header, and nothing said so. Exactly /shop and the 15 cakes are
+// indexable; every other shop page (cart, accounts, thank-you, 404) is not.
+{
+  const cakes = FACTS.flavours.map((name) => [name, name.replace(/&/g, 'and').replace(/ /g, '-').toLowerCase()]);
+  const open = new Map([['index.html', '/shop'], ...cakes.map(([, s]) => [`cakes/${s}.html`, `/shop/cakes/${s}`])]);
+  const built = readdirSync(join(ROOT, 'shop'), { recursive: true }).filter((f) => f.endsWith('.html'));
+  for (const f of open.keys()) if (!built.includes(f)) fail(`shop/${f} is missing from the build`);
+  for (const f of built) {
+    const h = read(`shop/${f}`);
+    const hidden = /<meta name="robots" content="[^"]*noindex/.test(h);
+    const path = open.get(f);
+    if (!path) { if (!hidden) fail(`shop/${f} is open to Google; only /shop and the cake pages should be`); continue; }
+    if (hidden) fail(`shop/${f} is noindex, so Google cannot show it`);
+    if (!h.includes(`<link rel="canonical" href="${SITE}${path}"/>`)) fail(`shop/${f} has no canonical to ${path}`);
+    if (!sitemap.includes(`<loc>${SITE}${path}</loc>`)) fail(`sitemap.xml is missing ${path}`);
+    if (!new RegExp(`${SITE}${path}$`, 'm').test(llms)) fail(`llms.txt is missing ${path}`);
+  }
+  for (const [name, s] of cakes) {
+    if (!built.includes(`cakes/${s}.html`)) continue;
+    const ld = read(`shop/cakes/${s}.html`).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let got = 'no Product data';
+    try { got = JSON.parse(ld[1])['@graph'][0].hasVariant.map((v) => `${v.size} ${v.offers.price}`).join(', '); } catch { /* reported below */ }
+    const want = Object.entries(FACTS.sizes).map(([n, [, price]]) =>
+      `${n} inch ${((Math.round(price * 100) + (FACTS.surcharge[name]?.[n] ?? 0)) / 100).toFixed(2)}`).join(', ');
+    if (got !== want) fail(`shop/cakes/${s}.html Product data says "${got}", FACTS says "${want}"`);
+  }
+  for (const block of netlify.split('[[headers]]').slice(1)) {
+    if (/^\s*for = "\/shop(?:\/\*|\/cakes[^"]*)?"/.test(block) && /^\s*X-Robots-Tag\s*=.*noindex/m.test(block)) {
+      fail('netlify.toml sends noindex for the shop pages, which overrides the pages themselves');
+    }
+  }
+  notes.push(`shop: ${open.size} pages open to Google with canonicals and catalogue prices, ${built.length - open.size} kept out`);
+}
+
 // ---------- The loading overlay ----------
 // Every page carries a full-screen skeleton. It used to clear on window
 // 'load', which waits for the hero video, GTM and the Meta pixel — and those

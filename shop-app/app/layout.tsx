@@ -71,6 +71,8 @@ export const metadata: Metadata = {
   title: "Order eggless cakes online | Num Num's Bakery",
   description:
     "Order a 100% eggless cake from Num Num's Bakery — pick your size and flavour, pay online, collect from Harris Park or Riverstone.",
+  // The default for every shop page: cart, accounts, thank-you, not-found and
+  // anything added later. Only /shop and the cake pages opt in to Google.
   robots: { index: false, follow: true },
 };
 

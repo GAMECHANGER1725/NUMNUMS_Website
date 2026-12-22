@@ -3434,6 +3434,13 @@
   for = "/shop/*"
   [headers.values]
     Cache-Control = "no-store"
+
+# No X-Robots-Tag on /shop/* above: it also covers /shop itself, the cake pages
+# and their photos, and would hide them from Google whatever the pages say.
+# Private shop pages carry their own noindex. These are Next's data files.
+[[headers]]
+  for = "/shop/*.txt"
+  [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]

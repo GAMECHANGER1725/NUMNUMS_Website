@@ -670,8 +670,14 @@ Full audit, Needs-Vaidik list and rejected ideas:
 - **The board leads with the outcome, not the chore.** H1 is **"Pick any cake.
   It's eggless."**, under "No asking, no checking." The people buying want
   eggless because of faith or how their family eats; the dream outcome is not
-  having to ask every bakery "does it have egg?". `/shop` is `noindex`, so no
-  SEO cost.
+  having to ask every bakery "does it have egg?".
+- **`/shop` and the 15 cake pages are open to Google since 2026-12-22.** The
+  layout's default stays `noindex`; only those two page files opt in, so cart,
+  accounts, thank-you and any new page stay out. There were **two** blocks: the
+  page setting and an `X-Robots-Tag` on `/shop/*` in `netlify.toml`, which also
+  hid the cake photos. `verify-blog.mjs` fails if either comes back, if a price
+  in the Product data drifts, or if a cake is missing from `sitemap.xml` or
+  `llms.txt`.
   ⚠️ **"No one will guess it's eggless" was tried and rejected the same day
   (Vaidik, 2026-10-06):** nobody here is hiding that the cake is eggless,
   they came for it. Do not use that framing on the shop. (The homepage hero

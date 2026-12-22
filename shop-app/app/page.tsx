@@ -61,6 +61,7 @@ export const metadata = {
     `Order eggless cakes online in Sydney. ${SELLABLE_FLAVOURS.length} flavours from ${money(FROM_CENTS)}, ` +
     `2 days' notice, ${Math.round(DEPOSIT_RATE * 100)}% deposit. Pick up from Harris Park or Riverstone.`,
   alternates: { canonical: shopUrl() },
+  robots: { index: true, follow: true },
 };
 
 /*
