@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/cakes/[slug]">) {
   const f = bySlug(slug);
   if (!f) return {};
   return {
-    title: `Order ${f.name} Eggless Cake Online | Num Nums Bakery`,
+    title: `${f.name} Cake Sydney, 100% Eggless | Num Nums Bakery`,
     description: describe(f.name),
     alternates: { canonical: shopUrl(`/cakes/${slug}`) },
     robots: { index: true, follow: true },
