@@ -654,6 +654,16 @@ const FACTS = {
   }
 }
 
+// ---------- Print-only stylesheets ----------
+// `media="print"` keeps a font link from blocking the first paint, but only an
+// onload that sets media makes it apply. 218 pages set rel instead, so
+// Cormorant and Jost never showed on them until 2026-12-22.
+for (const f of [...readdirSync(ROOT), ...readdirSync(join(ROOT, 'blog')).map((n) => `blog/${n}`)].filter((n) => n.endsWith('.html'))) {
+  for (const [tag] of read(f).matchAll(/<link\b[^>]*media="print"[^>]*>/g)) {
+    if (/stylesheet/.test(tag) && !/this\.media\s*=/.test(tag)) fail(`${f} has a stylesheet stuck on media="print", so it never applies`);
+  }
+}
+
 // ---------- The shop is open to Google (2026-12-22) ----------
 // It was live for ten weeks behind two noindex blocks, the page setting and a
 // netlify.toml header, and nothing said so. Exactly /shop and the 15 cakes are
