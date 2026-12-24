@@ -1,0 +1,11 @@
+NEEDS TOPIC - 2026-12-25 (run fired 2026-12-24 18:04 UTC). Nothing published.
+
+Path 1 (ledger gap): FAILED - exhausted. Tier 3 rasmalai row is retired; no open gap rows remain.
+Path 2 (live GSC gap): FAILED - GSC worked (Search Console API [OK], Tier 2, 28d pull). Every query with real
+  volume is owned by a page: eggless cake/near me/shop -> / and /shop; barfi/indian sweets -> /indian-sweet;
+  "gender reveal cake sydney" (87 impr, pos 15.9) -> eggless-cakes-gender-reveal-sydney;
+  "how long does a fresh cream cake last" (40 impr, pos 4.9) -> eggless-cake-storage-freshness-guide;
+  "smash cake sydney" (50 impr, pos 10.5) -> cake-smash-cakes-sydney. The rest is brand-name queries.
+Path 3 (improve row): FAILED - every Tier 1 and Tier 2 row is marked DONE or CLOSED in blog/topic-ledger.md.
+Not a credential problem and not an empty-GSC problem: the ledger is exhausted and no unowned demand exists.
+Possible future improve work (not in ledger, owner's call): gender-reveal owner sits at pos 15.9 on 87 impr.
