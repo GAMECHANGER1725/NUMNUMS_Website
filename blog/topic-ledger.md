@@ -28,7 +28,7 @@ cluster-analysis run changes the architecture.
 | Cluster | Pillar page(s) |
 |---|---|
 | Site-wide | **`/shop`** owns "eggless cake(s) Sydney" (`eggless-cake-sydney.html` retired into it 2026-12-22; never write a post for that search) · `celebration-cake-sydney.html` |
-| Suburb / near-me | **`/`** owns "eggless cake near me" and "eggless cake shop" (`eggless-cakes-near-me-sydney.html` retired into it 2026-12-22; never write a post for those searches) · `cake-delivery-areas-sydney.html`, `eggless-cakes-northwest-sydney.html` |
+| Suburb / near-me | **`/`** owns "eggless cake near me" and "eggless cake shop" (`eggless-cakes-near-me-sydney.html` retired into it 2026-12-22; never write a post for those searches) · `eggless-cakes-harris-park.html` and `eggless-cakes-riverstone.html` own their own suburb and everything nearby · `cake-delivery-areas-sydney.html` (which shop is closer). 46 suburb posts, including `eggless-cakes-northwest-sydney.html`, were retired into the two shop pages 2026-12-24 |
 | Festival | `eggless-cakes-diwali-indian-festivals-sydney.html` (South Asian), `eggless-cakes-eid-milad-un-nabi-sydney.html` (other — was `multicultural-celebration-cake-sydney.html`, retired, 262 vs 173 impr/90d) |
 | Life-event | `celebration-cake-sydney.html` |
 | Dietary | `eggless-cake-calories-guide-sydney.html` (was `eggless-cake-nutrition-sydney.html`, retired, 589 vs 128 impr/90d), `eggless-cake-for-egg-allergy.html` |
@@ -112,6 +112,7 @@ Logged so the same false leads are not re-validated later:
 | `num noms cake` | 68 | Toy-brand confusion, not the business. |
 | `cakes mosman` | 64 | Outside both shop catchments; the report warns against suburb pages for areas the business does not genuinely serve. |
 | Per-suburb "eggless cakes <suburb>" expansion | — | **Permanently rejected.** 59 URLs already compete for "eggless cake near me". Adding more is the exact doorway-page pattern the report and Google's spam policy describe. |
+| Any of the 46 suburbs retired 2026-12-24 (list: `seo-baseline/2026-12-24/merge_round3.py`) | — | **Never write these again.** 0 clicks each in 90 days, 29 between them in a year, no enquiries. Their addresses now 301 to the Harris Park or Riverstone shop page. They no longer show up in `ls blog/`, but that does not make them a gap. |
 
 ---
 
