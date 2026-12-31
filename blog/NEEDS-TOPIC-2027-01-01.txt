@@ -1,0 +1,12 @@
+NEEDS TOPIC - 2027-01-01 (run fired 2026-12-31 18:07 UTC). Nothing published.
+
+Path 1 (ledger gap): FAILED - exhausted. Tier 3 rasmalai row is retired; no open gap rows remain.
+Path 2 (live GSC gap): FAILED - GSC worked (Search Console API [OK], Credential Tier 2, 28d pull of 300 queries).
+  Top volume is brand queries ("num num bakery" 411 impr) and head/local terms owned by / and /shop
+  ("eggless cake near me" 746, "cake shop near me" 315, "eggless cakes sydney" 219, "eggless cake" 100).
+  Mid-volume themes are all owned: gender reveal (50 impr) -> eggless-cakes-gender-reveal-sydney,
+  smash cake (39) -> cake-smash-cakes-sydney, cream cake expiry (28) -> eggless-cake-storage-freshness-guide.
+  Nothing unowned with real impression volume.
+Path 3 (improve row): FAILED - every Tier 1 and Tier 2 row in blog/topic-ledger.md is marked DONE or CLOSED.
+Not a credential problem and not an empty-GSC problem: the ledger is exhausted and no unowned demand exists.
+Possible future improve work (owner's call, not in ledger): "eggless cakes sydney" 219 impr at pos 38.6 (owned by /shop).
