@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +35,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Natural Ingredients Make Better Eggless Cakes | Num Num's</title>
   <meta name="description" content="Discover how fresh, natural ingredients make every Num Num's Bakery eggless cake taste better — no artificial additives, just honest baking in Sydney.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/natural-ingredients-eggless-cakes">
@@ -38,12 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Why Natural Ingredients Make Better Eggless Cakes | Num Num's Bakery">
   <meta name="twitter:description" content="Fresh, natural ingredients are what separate a great eggless cake from a forgettable one. Here's what to look for in Sydney.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Rasmalai.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -134,7 +152,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "headline": "Why Natural Ingredients Make Better Eggless Cakes (And How to Spot the Difference)",
       "description": "What separates a great eggless cake from a disappointing one? Fresh, natural ingredients — no artificial additives, no shortcuts. Here's what to look for and why it matters.",
       "datePublished": "2026-04-06",
-      "dateModified": "2026-04-06",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -167,7 +185,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How do I know if a bakery is using artificial flavouring in its cakes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The most reliable way is to ask directly: 'Do you use natural or artificial flavouring?' Artificial flavour is often sharper, more intense, and leaves a chemical aftertaste on the palate. Natural flavour from real fruit purees, cocoa, or spices has depth and fades cleanly. If a bakery can't or won't tell you, that's a signal in itself."
+            "text": "The most reliable way is to ask directly: \"Do you use natural or artificial flavouring?\" Artificial flavour is often sharper, more intense, and leaves a chemical aftertaste. Natural flavour from real fruit purees, cocoa, or spices has depth and fades cleanly. If a bakery can't or won't tell you, that's a signal in itself."
           }
         },
         {
@@ -175,7 +193,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Are all eggless cakes in Sydney made the same way?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The eggless label only tells you about eggs. It says nothing about whether artificial flavourings, hydrogenated fats, or chemical preservatives are used. Two eggless cakes from different bakeries can taste completely different based entirely on ingredient quality. The recipe, the sourcing, and the freshness model are what determine the final result."
+            "text": "No. The eggless label only tells you about eggs. It says nothing about whether artificial flavourings, hydrogenated fats, or chemical preservatives are used. Two eggless cakes from different bakeries can taste completely different based entirely on ingredient quality."
           }
         },
         {
@@ -183,7 +201,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "What makes Rasmalai flavour different from standard vanilla or rose cakes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rasmalai flavour in an eggless cake should draw on real flavour sources — cardamom, rose water, and a milk-reduction profile — rather than a single artificial essence. When made correctly, it has layers: the floral note from rose, warmth from cardamom, and a dairy richness that mirrors the traditional dessert. It's one of the most complex flavours in the Num Num's range and a signature for their Harris Park community."
+            "text": "Rasmalai should draw on real flavour sources — cardamom, rose water, and a milk-reduction profile. When made correctly, it has layers: the floral note from rose, warmth from cardamom, and a dairy richness that mirrors the traditional dessert. It's one of the most complex flavours in the Num Num's range."
           }
         },
         {
@@ -191,7 +209,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Is fresh-to-order baking available at both Num Num's locations?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Both the Harris Park location (Shop 1, 96–98 Wigram Street, daily 11 am to 10 pm) and Riverstone location (Shop 8, Riverstone Shopping Centre, Daily 9 am–6:30 pm) fulfill custom fresh-to-order cake and cupcake orders. Orders are placed via WhatsApp at +61 425 697 725 with at least 48 hours notice."
+            "text": "Yes. Both Harris Park (Shop 1, 96–98 Wigram Street, daily 11 am to 10 pm) and Riverstone (Shop 8, Riverstone Shopping Centre, Daily 9 am–6:30 pm) fulfill custom fresh-to-order orders via WhatsApp at +61 425 697 725 with at least 2 days' notice."
           }
         }
       ]
@@ -210,6 +228,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
   ]
 }
+
   </script>
 <!-- menu-style-fix -->
   <style>
@@ -247,19 +266,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -490,7 +496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Natural ingredients create depth, texture, and flavour that no additive can replicate</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Num Num's Bakery bakes every order fresh — no pre-made stock, no preservatives, no shortcuts</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>15 flavours — from Chocolate and Butterscotch to Rasmalai and Lychee — each built on natural flavour sources</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park or Riverstone — order via WhatsApp with 48 hours notice</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park or Riverstone — order via WhatsApp with 2 days' notice</li>
           </ul>
         </div>
 
@@ -526,7 +532,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <h3>How Num Num's Makes It Work</h3>
         <p>Num Num's Bakery operates on a made-to-order model. Each order placed via WhatsApp is prepared fresh for that specific pick-up. There is no display case of pre-made cakes sitting under lights for days at a time. When a customer picks up a cake from <a href="/locations">Harris Park or Riverstone</a>, that cake was baked for them — not pulled from stock.</p>
-        <p>This approach requires lead time — which is why the standard request is at least 48 hours notice. It also means limited production capacity, which is a feature rather than a limitation: a bakery that controls its output is a bakery that controls its quality. The freshness customers experience when they pick up an order is a direct consequence of this model.</p>
+        <p>This approach requires lead time — which is why the standard request is at least 2 days' notice. It also means limited production capacity, which is a feature rather than a limitation: a bakery that controls its output is a bakery that controls its quality. The freshness customers experience when they pick up an order is a direct consequence of this model.</p>
 
         <h2>The 15 Flavours at Num Num's — Natural Flavour Sources</h2>
 
@@ -594,7 +600,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">Is fresh-to-order baking available at both Num Num's locations?</p>
-            <p class="faq-a">Yes. Both Harris Park (Shop 1, 96–98 Wigram Street, daily 11 am to 10 pm) and Riverstone (Shop 8, Riverstone Shopping Centre, Daily 9 am–6:30 pm) fulfill custom fresh-to-order orders via WhatsApp at +61 425 697 725 with at least 48 hours notice.</p>
+            <p class="faq-a">Yes. Both Harris Park (Shop 1, 96–98 Wigram Street, daily 11 am to 10 pm) and Riverstone (Shop 8, Riverstone Shopping Centre, Daily 9 am–6:30 pm) fulfill custom fresh-to-order orders via WhatsApp at +61 425 697 725 with at least 2 days' notice.</p>
           </div>
         </div>
 
@@ -744,7 +750,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="border-top:1px solid rgba(255,248,242,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
+        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2027 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
         <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
       </div>
     </div>

@@ -3732,6 +3732,17 @@
 # No X-Robots-Tag on /shop/* above: it also covers /shop itself, the cake pages
 # and their photos, and would hide them from Google whatever the pages say.
 # Private shop pages carry their own noindex. These are Next's data files.
+# /review is the customer review form: useful to customers, no value in search.
+[[headers]]
+  for = "/review/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
+[[headers]]
+  for = "/review"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+
 [[headers]]
   for = "/shop/*.txt"
   [headers.values]
@@ -3741,6 +3752,17 @@
   for = "/brand_assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Images in brand_assets are used on ~400 pages and as og:images, so they stay
+# indexable (image search). Only the internal documents are kept out.
+[[headers]]
+  for = "/brand_assets/*.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/brand_assets/*.md"
+  [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
@@ -3774,14 +3796,23 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/style.css"
-  [headers.values]
-    Cache-Control = "public, max-age=86400, must-revalidate"
-
-[[headers]]
   for = "/*.css"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# promo.js and style.css keep the same URL between deploys, so they must NOT be
+# immutable. On Netlify the LATER matching rule wins for the same header, which
+# is why these two sit after /*.js and /*.css (before 2027-01-02 the /style.css
+# rule sat above /*.css and lost: both files were served immutable for a year).
+[[headers]]
+  for = "/promo.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
 
 [[headers]]
   for = "/*"
@@ -3791,4 +3822,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://js.stripe.com https://cdn.tailwindcss.com https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://interfaces.zapier.com https://storage.googleapis.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com https://stnmoxsojqbbtgjwkzrc.supabase.co https://api.stripe.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://hook.eu1.make.com https://www.facebook.com https://connect.facebook.net; frame-src https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://interfaces.zapier.com https://www.google.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'none'; form-action 'self' https://checkout.stripe.com; base-uri 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://js.stripe.com https://cdn.tailwindcss.com https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://interfaces.zapier.com https://storage.googleapis.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com https://stnmoxsojqbbtgjwkzrc.supabase.co https://api.stripe.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://hook.eu1.make.com https://www.facebook.com https://connect.facebook.net; frame-src https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://interfaces.zapier.com https://www.google.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'none'; form-action 'self' https://checkout.stripe.com; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"

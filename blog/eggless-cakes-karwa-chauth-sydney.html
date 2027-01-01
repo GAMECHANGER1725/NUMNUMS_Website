@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,14 +35,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Eggless Cakes for Karwa Chauth in Sydney | Num Num's Bakery</title>
-  <meta name="description" content="100% eggless cakes for Karwa Chauth in Sydney — 15 Indian-friendly flavours from Num Num's Bakery. 2 locations: Harris Park & Riverstone. Order 48 hr ahead.">
+  <meta name="description" content="100% eggless cakes for Karwa Chauth in Sydney — 15 Indian-friendly flavours from Num Num's Bakery. 2 locations: Harris Park & Riverstone. Order 2 days ahead.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/eggless-cakes-karwa-chauth-sydney">
   <link rel="alternate" hreflang="en-AU" href="https://numnumsbakery.com.au/blog/eggless-cakes-karwa-chauth-sydney">
   <link rel="alternate" hreflang="x-default" href="https://numnumsbakery.com.au/blog/eggless-cakes-karwa-chauth-sydney">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Eggless Cakes for Karwa Chauth in Sydney — Num Num's Bakery">
-  <meta property="og:description" content="Planning a Karwa Chauth celebration in Sydney? Num Num's Bakery offers 100% eggless cakes at Harris Park and Riverstone — made without eggs to suit Hindu lacto-vegetarian traditions. 15 flavours, custom orders, 48 hr notice.">
+  <meta property="og:description" content="Planning a Karwa Chauth celebration in Sydney? Num Num's Bakery offers 100% eggless cakes at Harris Park and Riverstone — made without eggs to suit Hindu lacto-vegetarian traditions. 15 flavours, custom orders, 2 days' notice.">
   <meta property="og:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
   <meta property="og:url" content="https://numnumsbakery.com.au/blog/eggless-cakes-karwa-chauth-sydney">
   <meta property="og:site_name" content="Num Nums Bakery">
@@ -38,12 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Eggless Cakes for Karwa Chauth in Sydney — Num Num's Bakery">
   <meta name="twitter:description" content="Planning a Karwa Chauth celebration in Sydney? 100% eggless cakes from Num Num's Bakery — Harris Park & Riverstone. 15 flavours, custom orders.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -135,9 +153,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
       "@type": "Article",
       "headline": "Eggless Cakes for Karwa Chauth in Sydney — Where to Order in 2026",
-      "description": "100% eggless cakes for Karwa Chauth in Sydney — 15 Indian-friendly flavours from Num Num's Bakery. 2 locations: Harris Park & Riverstone. Order 48 hr ahead.",
+      "description": "100% eggless cakes for Karwa Chauth in Sydney — 15 Indian-friendly flavours from Num Num's Bakery. 2 locations: Harris Park & Riverstone. Order 2 days ahead.",
       "datePublished": "2026-07-06",
-      "dateModified": "2026-07-06",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -339,19 +357,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     #mobile-menu > div {margin-top:1.6rem;}
     #mobile-menu > div > a {display:inline-flex;align-items:center;gap:8px;padding:14px 34px;background:#C85478;color:#fff;font-family:'Jost','Jost Fallback',sans-serif;font-weight:600;font-size:1rem;border-radius:9999px;text-decoration:none;box-shadow:0 4px 18px rgba(200,84,120,0.35);letter-spacing:0.02em;border:none;}
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -593,7 +598,7 @@ document.addEventListener('DOMContentLoaded', function() {
           style="width:100%;border-radius:1rem;margin-bottom:1.5rem;object-fit:cover;max-height:380px;"
         >
 
-        <p>Karwa Chauth orders at Num Num's Bakery follow a distinct flavour pattern that reflects the cultural context of the occasion. The post-fast meal emphasises warmth, richness, and the kind of sweetness that feels like a reward after a day of restraint — and our top-ordered flavours for October festival orders align closely with those qualities.</p>
+        <p>Karwa Chauth orders at Num Num's Bakery follow a distinct flavour pattern that reflects the cultural context of the occasion. The post-fast meal emphasises warmth, richness, and the kind of sweetness that feels like a reward after a day of restraint — and our top-ordered flavours for October festival orders align closely with those qualities. For the sweets plate after the fast, see our <a href="/indian-sweet">Indian sweets</a>.</p>
 
         <!-- [ORIGINAL DATA] -->
         <p>From our internal records, Karwa Chauth-adjacent orders (October, North Indian diaspora customers, phrases like "fast-breaking," "moon sighting evening," "ladies' gathering") are heavily weighted toward Rasmalai — typically around 42% of culturally contextualised Hindu festival orders that month. Mango comes second in October despite the season shift, because the Alphonso-style fragrance connects directly with Indian culinary memory. Butterscotch and Kesar (saffron-cream) round out the top four. Chocolate, while our most consistent year-round performer, drops to fifth in this specific occasion context — customers explicitly want something that feels distinctly Indian for this event.</p>
@@ -662,7 +667,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <h2>When Should I Place My Karwa Chauth Cake Order?</h2>
 
-        <p>October is one of the two busiest months of the year for Num Num's Bakery across both locations — Karwa Chauth, Diwali, and Navratri fall within a roughly six-week window, and all three generate concentrated demand for eggless celebration cakes. The consequence is straightforward: <strong>standard 48-hour notice is insufficient during this period</strong>. A 4–5 day minimum is strongly recommended for Karwa Chauth, and for tiered or elaborately decorated cakes, one week ahead is safer.</p>
+        <p>October is one of the two busiest months of the year for Num Num's Bakery across both locations — Karwa Chauth, Diwali, and Navratri fall within a roughly six-week window, and all three generate concentrated demand for eggless celebration cakes. The consequence is straightforward: <strong>standard 2-day notice is insufficient during this period</strong>. A 4–5 day minimum is strongly recommended for Karwa Chauth, and for tiered or elaborately decorated cakes, one week ahead is safer.</p>
 
         <!-- [PERSONAL EXPERIENCE] -->
         <p>In practice, we see the most pressure in the 48-hour window immediately before Karwa Chauth. Each year, we receive last-minute WhatsApp messages on the day before the festival from customers who assumed the 48-hour rule would hold during peak season. We try to accommodate as many as we can — but our kitchen capacity has hard limits, and we can never guarantee same-day or short-notice availability in October. Our advice: the moment you know the date in your diary, send the WhatsApp. Early orders are always confirmed; late orders are sometimes declined.</p>
@@ -863,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

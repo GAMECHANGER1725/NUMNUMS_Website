@@ -1,25 +1,49 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>How to Order a Custom Eggless Cake in Sydney | Num Num's</title>
-  <meta name="description" content="How to order a custom eggless cake in Sydney from Num Num's Bakery. 5 simple steps, 15 flavours, 48 hr notice. Harris Park &amp; Riverstone.">
+  <meta name="description" content="How to order a custom eggless cake in Sydney from Num Num's Bakery. 5 simple steps, 15 flavours, 2 days' notice. Harris Park &amp; Riverstone.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/how-to-order-cake-sydney">
   <link rel="alternate" hreflang="en-AU" href="https://numnumsbakery.com.au/blog/how-to-order-cake-sydney">
   <link rel="alternate" hreflang="x-default" href="https://numnumsbakery.com.au/blog/how-to-order-cake-sydney">
@@ -41,10 +65,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../brand_assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
 {
@@ -92,7 +112,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "description": "Step-by-step guide to ordering a custom eggless cake in Sydney from Num Num's Bakery. 15 flavours, 2 locations, WhatsApp ordering in 5 minutes.",
       "image": "https://numnumsbakery.com.au/brand_assets/num_nums_HPphoto.jpeg",
       "datePublished": "2026-07-10",
-      "dateModified": "2026-07-10",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -159,7 +179,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url": "https://numnumsbakery.com.au/locations",
       "telephone": "+61425697725",
       "priceRange": "$$",
-      "servesCuisine": "Eggless Cakes",
+      "servesCuisine": "Bakery",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Shop 8, Riverstone Shopping Centre",
@@ -207,7 +227,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How do I order a custom eggless cake from Num Num's Bakery in Sydney?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Order via WhatsApp at +61 425 697 725. Send your event date, flavour choice (choose from 15 options), preferred size, any custom decoration notes, and your pick-up location — Harris Park or Riverstone. You'll receive confirmation within a few hours during business hours. Minimum 48 hours notice for standard cakes; 4–5 days for custom-decorated or multi-tier cakes."
+            "text": "Order via WhatsApp at +61 425 697 725. Send your event date, flavour choice (choose from 15 options), preferred size, any custom decoration notes, and your pick-up location — Harris Park or Riverstone. You'll receive confirmation within a few hours during business hours. Minimum 2 days' notice for standard cakes; 4–5 days for custom-decorated or multi-tier cakes."
           }
         },
         {
@@ -239,7 +259,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Do I need to pay a deposit when ordering a custom cake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standard cakes are paid in full on collection. Custom-decorated cakes, multi-tier cakes, and orders for large events may require a 30% deposit when the order is confirmed. The team will advise when you place your order. Deposits are non-refundable but the order can be rescheduled with 72 hours notice."
+            "text": "Online shop orders take a 50% deposit when you order, and the balance is paid when you collect. Cancel or change more than 24 hours before collection and the deposit is refunded in full. For custom cakes ordered by message, the team confirms any deposit with your quote."
           }
         }
       ]
@@ -407,19 +427,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
   </style>
   
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -526,7 +533,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 
         <p>Sydney has no shortage of cake bakeries, but finding one that is genuinely 100% eggless and accepts custom orders without a 3-week lead time is harder than it should be. At Num Num's Bakery, the process has been deliberately built around a single constraint: <strong>it should take less than 5 minutes to place a complete custom cake order</strong>. No account creation, no online form that requires a 14-step checkout, no phone hold music. Just a WhatsApp message with five pieces of information.</p>
 
-        <p>This guide explains exactly what to include in that message, how the confirmation process works, what questions to expect, and how to make your order go smoothly from first contact to pick-up. It also covers the less obvious details: what "48 hours notice" actually means in practice, when you should give more notice, how deposits work for complex orders, and what to do if you need to make a last-minute change.</p>
+        <p>This guide explains exactly what to include in that message, how the confirmation process works, what questions to expect, and how to make your order go smoothly from first contact to pick-up. It also covers the less obvious details: what "2 days' notice" actually means in practice, when you should give more notice, how deposits work for complex orders, and what to do if you need to make a last-minute change.</p>
 
         <div class="takeaways" role="note" aria-label="Key takeaways">
           <div class="takeaways-title">
@@ -536,9 +543,9 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
           <ul>
             <li>All orders via WhatsApp (+61 425 697 725) or the online form at numnumsbakery.com.au/order — responses within a few hours during business hours.</li>
             <li>5 pieces of information needed: event date, number of servings, flavour, decoration notes, and preferred pick-up location (Harris Park or Riverstone).</li>
-            <li>Minimum 48 hours notice for standard cakes; 4–7 days for custom-decorated, multi-tier, or slab cakes.</li>
+            <li>Minimum 2 days' notice for every cake; give us more time for multi-tier designs so we can plan the build.</li>
             <li>According to <a href="https://www.nace.org.au/knowledge-hub/news-media/2025/allergy-rates-climb-costing-australians-18-9-billion-in-financial-losses/" target="_blank" rel="noopener noreferrer nofollow">NACE 2025</a>, 8.2 million Australians are affected by allergy or intolerance, so ask about allergies before you order.</li>
-            <li>Pricing from $39.99 for a 6-inch (serves 6–8); 2-tier from ~$130; slab for 20–30 from ~$130.</li>
+            <li>Pricing from $39.99 for a 6-inch (serves 6–8). Larger sizes and multi-tier cakes cost more; see the price guide or ask for a quote.</li>
           </ul>
         </div>
 
@@ -565,7 +572,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
             <div class="step-num">2</div>
             <div class="step-body">
               <div class="step-title">Decide on size and format</div>
-              <div class="step-desc">Single-tier round (serves 8–10 or 14–16), 2-tier round (serves 20–30), slab cake (serves 20–30), or cupcake box (12 or 24 pack). For large events — school parties, <a href="/blog/corporate-cake-sydney">corporate events</a>, <a href="/blog/eggless-wedding-cakes-sydney">large weddings</a> — mention the total number of guests and we'll recommend the best format.</div>
+              <div class="step-desc">Single-tier round from 6 inches (serves 6–8) to 16 inches (serves 50–55), or a quoted multi-tier cake. For large events — school parties, <a href="/blog/corporate-cake-sydney">corporate events</a>, <a href="/blog/eggless-wedding-cakes-sydney">large weddings</a> — mention the total number of guests and we'll recommend the best format.</div>
             </div>
           </li>
           <li class="step-item">
@@ -752,53 +759,53 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 
         <h2>Frequently Asked Questions</h2>
 
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-item">
           <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">
-            <span itemprop="name">How do I order a custom eggless cake from Num Num's Bakery in Sydney?</span>
+            <span>How do I order a custom eggless cake from Num Num's Bakery in Sydney?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Order via WhatsApp at <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener noreferrer">+61 425 697 725</a> or the online form at <a href="/order">numnumsbakery.com.au/order</a>. Include: event date, servings needed, flavour, decoration notes, and pick-up location. Minimum 48 hours notice for standard cakes; 4–5 days for custom or multi-tier.</p>
+          <div class="faq-a">
+            <p>Order via WhatsApp at <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener noreferrer">+61 425 697 725</a> or the online form at <a href="/order">numnumsbakery.com.au/order</a>. Include: event date, servings needed, flavour, decoration notes, and pick-up location. Minimum 2 days' notice for standard cakes; 4–5 days for custom or multi-tier.</p>
           </div>
         </div>
 
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-item">
           <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">
-            <span itemprop="name">What information do I need to include when ordering?</span>
+            <span>What information do I need to include when ordering?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">5 things: (1) event date and pick-up time; (2) servings needed; (3) flavour choice; (4) decoration notes (colour, message, motif, reference photo if you have one); and (5) pick-up location — Harris Park or Riverstone. A complete first message typically gets a confirmed slot within 2–4 hours.</p>
+          <div class="faq-a">
+            <p>5 things: (1) event date and pick-up time; (2) servings needed; (3) flavour choice; (4) decoration notes (colour, message, motif, reference photo if you have one); and (5) pick-up location — Harris Park or Riverstone. A complete first message typically gets a confirmed slot within 2–4 hours.</p>
           </div>
         </div>
 
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-item">
           <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">
-            <span itemprop="name">How much does a custom eggless cake cost at Num Num's?</span>
+            <span>How much does a custom eggless cake cost at Num Num's?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">From $39.99 for a 6-inch (serves 6–8). Two-tier from ~$130–$180. Slab for 20–30 from ~$130. Heavy custom work (fondant sculpting, edible printing) is quoted individually. WhatsApp for a personalised quote based on your specific requirements.</p>
+          <div class="faq-a">
+            <p>From $39.99 for a 6-inch (serves 6–8). Two-tier from ~$130–$180. Slab for 20–30 from ~$130. Heavy custom work (fondant sculpting, edible printing) is quoted individually. WhatsApp for a personalised quote based on your specific requirements.</p>
           </div>
         </div>
 
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-item">
           <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">
-            <span itemprop="name">Do I need to pay a deposit?</span>
+            <span>Do I need to pay a deposit?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Standard cakes are paid in full on collection. Multi-tier, heavily decorated, or large-event cakes may require a 30% deposit to confirm the slot. The team will advise when you place your order. Deposits are non-refundable but the order can be rescheduled with 72 hours notice.</p>
+          <div class="faq-a">
+            <p>Online shop orders take a 50% deposit when you order, and the balance is paid when you collect. Cancel or change more than 24 hours before collection and the deposit is refunded in full. For custom cakes ordered by message, the team confirms any deposit with your quote.</p>
           </div>
         </div>
 
-        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <div class="faq-item">
           <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)">
-            <span itemprop="name">Where can I pick up my cake in Sydney?</span>
+            <span>Where can I pick up my cake in Sydney?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </div>
-          <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Two locations: <strong>Harris Park</strong> — Shop 1, 96–98 Wigram Street, Harris Park NSW 2150 (daily 11 am–10 pm); and <strong>Riverstone</strong> — Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765 (Daily 9 am–6:30 pm). <a href="/locations">See both on a map</a>. If you're unsure which is closer to your event, share your suburb on WhatsApp and we'll point you to the nearer pick-up.</p>
+          <div class="faq-a">
+            <p>Two locations: <strong>Harris Park</strong> — Shop 1, 96–98 Wigram Street, Harris Park NSW 2150 (daily 11 am–10 pm); and <strong>Riverstone</strong> — Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765 (Daily 9 am–6:30 pm). <a href="/locations">See both on a map</a>. If you're unsure which is closer to your event, share your suburb on WhatsApp and we'll point you to the nearer pick-up.</p>
           </div>
         </div>
 
@@ -844,6 +851,18 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
             <span class="rl-dot"></span>
             <span class="rl-text">Eggless Cake Bulk Orders Sydney</span>
           </a>
+          <a href="/blog/eggless-cake-cancellation-policy-sydney" class="related-link">
+            <span class="rl-dot"></span>
+            <span class="rl-text">Eggless Cake Cancellation Policy Sydney</span>
+          </a>
+          <a href="/blog/eggless-cake-ordering-mistakes" class="related-link">
+            <span class="rl-dot"></span>
+            <span class="rl-text">Eggless Cake Ordering Mistakes to Avoid</span>
+          </a>
+          <a href="/blog/how-to-choose-cake-sydney" class="related-link">
+            <span class="rl-dot"></span>
+            <span class="rl-text">How to Choose the Perfect Cake in Sydney</span>
+          </a>
           <a href="/blog/custom-cake-sydney" class="related-link">
             <span class="rl-dot"></span>
             <span class="rl-text">Eggless Cake Customisation Sydney</span>
@@ -879,7 +898,7 @@ src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="max-width:1180px;margin:2rem auto 0;padding:1.5rem 0 0;border-top:1px solid rgba(255,248,242,0.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-    <p style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:300;color:rgba(255,248,242,0.30);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+    <p style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:300;color:rgba(255,248,242,0.30);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
     <a href="https://maps.google.com/maps?q=96+Wigram+Street+Harris+Park+NSW+2150" target="_blank" rel="noopener noreferrer" style="font-family:'Jost',sans-serif;font-size:0.75rem;color:rgba(255,248,242,0.30);text-decoration:none;">Find us on Google Maps</a>
   </div>
 </footer>

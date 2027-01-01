@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,28 +35,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Eggless Cakes for Holi in Sydney | Num Num's Bakery</title>
-  <meta name="description" content="Eggless Holi cakes in Sydney — all 15 flavours 100% eggless for your Festival of Colours. 2 shops, 48 hr notice, custom designs. Order: +61 425 697 725.">
+  <meta name="description" content="Eggless Holi cakes in Sydney — all 15 flavours 100% eggless for your Festival of Colours. 2 shops, 2 days' notice, custom designs. Order: +61 425 697 725.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/eggless-cakes-holi-sydney">
   <link rel="alternate" hreflang="en-AU" href="https://numnumsbakery.com.au/blog/eggless-cakes-holi-sydney">
   <link rel="alternate" hreflang="x-default" href="https://numnumsbakery.com.au/blog/eggless-cakes-holi-sydney">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Eggless Cakes for Holi in Sydney — Festival of Colours | Num Num's Bakery">
-  <meta property="og:description" content="Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 48 hr notice.">
+  <meta property="og:description" content="Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 2 days' notice.">
   <meta property="og:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
   <meta property="og:url" content="https://numnumsbakery.com.au/blog/eggless-cakes-holi-sydney">
   <meta property="og:site_name" content="Num Nums Bakery">
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eggless Cakes for Holi in Sydney — Festival of Colours | Num Num's Bakery">
-  <meta name="twitter:description" content="Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 48 hr notice.">
+  <meta name="twitter:description" content="Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 2 days' notice.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -135,9 +153,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
       "@type": "Article",
       "headline": "Eggless Cakes for Holi in Sydney — Colourful Cakes for the Festival of Colours",
-      "description": "Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 48 hr notice.",
+      "description": "Celebrating Holi in Sydney? Num Num's Bakery makes 100% eggless cakes in 15 flavours — colourful custom designs for your Festival of Colours. Two shops, 2 days' notice.",
       "datePublished": "2026-06-10",
-      "dateModified": "2026-06-10",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -272,10 +290,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "When is Holi celebrated in 2026?",
+          "name": "When is Holi celebrated in 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Holi falls on 4 March 2026, with Holika Dahan the evening before on 3 March. Many Sydney community celebrations run on the nearest weekend — in 2026, the big public Festival of Colours events are held in early March. Order your eggless Holi cake at least 48 hours ahead."
+            "text": "Holi falls on Monday 22 March 2027 (some calendars list 23 March), with Holika Dahan the evening before on 21 March. Many Sydney community celebrations usually run on a nearby weekend in March. Order your eggless Holi cake at least 2 days ahead via +61 425 697 725."
           }
         },
         {
@@ -283,7 +301,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Are Num Num's Holi cakes 100% eggless?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — every Num Num's cake, all 15 flavours, is 100% eggless as standard. That suits the many Hindu vegetarian and Jain guests at a typical Holi gathering."
+            "text": "Yes — every cake, all 15 flavours, is 100% eggless as standard. That suits the many Hindu vegetarian and Jain guests at a typical Holi gathering. Egg allergy affects roughly 9% of Australian infants (Allergy & Anaphylaxis Australia)."
           }
         },
         {
@@ -291,7 +309,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Can you make a colourful cake for Holi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Holi is the Festival of Colours, so bright, multi-coloured designs are popular — think rainbow buttercream, ombre layers, or gulaal-inspired splashes. We design to your brief and confirm everything in writing. Send a photo or idea on WhatsApp at +61 425 697 725 with 48 hours notice."
+            "text": "Yes. Holi is the Festival of Colours, so bright, multi-coloured designs are popular — rainbow buttercream, ombre layers, or gulaal-style splashes. We design to your brief and confirm in writing. Send a photo or idea on WhatsApp with 2 days' notice; allow 4–5 days for elaborate designs."
           }
         },
         {
@@ -299,7 +317,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Where can I order an eggless Holi cake in Sydney?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Num Num's Bakery has two Sydney shops — Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150) and Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765). Both make 100% eggless cakes for pick-up. Order via WhatsApp at +61 425 697 725 with at least 48 hours notice."
+            "text": "Num Num's Bakery has two Sydney shops — Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150) and Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765). Both make 100% eggless cakes for pick-up. Order via WhatsApp at +61 425 697 725. See our Locations page for maps."
           }
         },
         {
@@ -307,13 +325,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How much notice do I need for a Holi cake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A minimum of 48 hours for standard orders. Holi is a busy period, so for elaborate colourful or tiered designs we recommend 4–5 days. Message +61 425 697 725 on WhatsApp early to lock in your pick-up date before the festival weekend fills up."
+            "text": "A minimum of 2 days for standard orders. Holi is a busy period, so for elaborate colourful or tiered designs we recommend 4–5 days. Message +61 425 697 725 early to lock in your pick-up date before the festival weekend fills up."
           }
         }
       ]
     }
   ]
 }
+
   </script>
   <!-- menu-style-fix -->
   <style>
@@ -351,19 +370,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -525,15 +531,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="takeaway-box">
           <div style="font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#C85478;margin-bottom:0.75rem;">Quick Summary</div>
           <ul style="margin:0;padding:0;list-style:none;">
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Holi 2026 falls on 4 March, with Holika Dahan the evening before — Sydney's public colour festivals run in early March</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Holi 2027 falls on Monday 22 March (some calendars list 23 March), with Holika Dahan the evening before — Sydney's public colour festivals usually run on a nearby weekend</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Every Num Num's cake is 100% eggless — ideal for the vegetarian and Jain guests at a Holi party</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Hinduism grew 55.3% between 2016 and 2021 to 684,002 people — the fastest-growing religion in Australia (ABS, 2021)</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Colourful custom designs available — message +61 425 697 725 on WhatsApp with 48 hours notice</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Colourful custom designs available — message +61 425 697 725 on WhatsApp with 2 days' notice</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park (daily 11 am–10 pm) or Riverstone (Daily 9 am–6:30 pm)</li>
           </ul>
         </div>
 
-        <h2>What Is Holi and When Is It Celebrated in 2026?</h2>
+        <h2>What Is Holi and When Is It Celebrated in 2027?</h2>
 
         <img
           src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?fm=webp&q=80&w=1200&auto=format&fit=crop"
@@ -543,7 +549,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           style="width:100%;border-radius:1rem;margin-bottom:1.5rem;object-fit:cover;max-height:420px;"
         >
 
-        <p>Holi falls on 4 March in 2026, with the bonfire ritual of Holika Dahan on the evening of 3 March. It marks the arrival of spring and the victory of good over evil, and it's best known for the joyful throwing of coloured powder, or gulaal. In Sydney, the big public Festival of Colours events are timed for the nearest weekend in early March so families can gather, dance, and eat together.</p>
+        <p>Holi falls on Monday 22 March in 2027 (some calendars list 23 March), with the bonfire ritual of Holika Dahan on the evening of 21 March. It marks the arrival of spring and the victory of good over evil, and it's best known for the joyful throwing of coloured powder, or gulaal. In Sydney, the big public Festival of Colours events are usually timed for a nearby weekend in March so families can gather, dance, and eat together.</p>
 
         <p>The food is a huge part of it. Traditional Holi tables carry gujiya, thandai, malpua, and gulab jamun — and increasingly a celebration cake to round it out. A cake gives the kids a centrepiece and the host an easy crowd-pleaser, which is why so many Sydney families now message us in February to lock in a Holi order before the rush.</p>
 
@@ -671,7 +677,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ol>
           <li><strong>Pick a flavour:</strong> Browse the <a href="/shop">Shop Cakes page</a> and shortlist two or three. Rasmalai and Mango are our festival favourites.</li>
           <li><strong>Share your colour brief:</strong> Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> with your flavour, size, a colour idea or reference photo, and your pick-up date.</li>
-          <li><strong>Give 48 hours minimum:</strong> For bright multi-colour or tiered Holi designs during the festival rush, 4–5 days is safer.</li>
+          <li><strong>Give 2 days minimum:</strong> For bright multi-colour or tiered Holi designs during the festival rush, 4–5 days is safer.</li>
           <li><strong>Choose your shop and collect:</strong> Pick up from Harris Park (daily 11 am–10 pm) or Riverstone (Daily 9 am–6:30 pm).</li>
         </ol>
 
@@ -691,7 +697,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- CTA BLOCK (mid-article) -->
         <div style="background:#F5EBE0;border-radius:1.25rem;padding:2rem 1.75rem;margin:2.5rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;">
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#2C1A0E;line-height:1.2;">Planning your Holi cake?</div>
-          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Message us on WhatsApp with your flavour, size, and colour idea. 48 hours is all we need for most orders — but for festival weekends, the earlier the better. Pick up from Harris Park or Riverstone.</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Message us on WhatsApp with your flavour, size, and colour idea. 2 days is all we need for most orders — but for festival weekends, the earlier the better. Pick up from Harris Park or Riverstone.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;background:#25D366;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.30);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -717,8 +723,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div style="margin-top:1.5rem;">
           <div class="faq-item">
-            <p class="faq-q">When is Holi celebrated in 2026?</p>
-            <p class="faq-a">Holi falls on 4 March 2026, with Holika Dahan the evening before on 3 March. Many Sydney community celebrations run on the nearest weekend in early March. Order your eggless Holi cake at least 48 hours ahead via <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a>.</p>
+            <p class="faq-q">When is Holi celebrated in 2027?</p>
+            <p class="faq-a">Holi falls on Monday 22 March 2027 (some calendars list 23 March), with Holika Dahan the evening before on 21 March. Many Sydney community celebrations usually run on a nearby weekend in March. Order your eggless Holi cake at least 2 days ahead via <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a>.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Are Num Num's Holi cakes 100% eggless?</p>
@@ -726,7 +732,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">Can you make a colourful cake for Holi?</p>
-            <p class="faq-a">Yes. Holi is the Festival of Colours, so bright, multi-coloured designs are popular — rainbow buttercream, ombre layers, or gulaal-style splashes. We design to your brief and confirm in writing. Send a photo or idea on WhatsApp with 48 hours notice; allow 4–5 days for elaborate designs.</p>
+            <p class="faq-a">Yes. Holi is the Festival of Colours, so bright, multi-coloured designs are popular — rainbow buttercream, ombre layers, or gulaal-style splashes. We design to your brief and confirm in writing. Send a photo or idea on WhatsApp with 2 days' notice; allow 4–5 days for elaborate designs.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Where can I order an eggless Holi cake in Sydney?</p>
@@ -734,7 +740,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">How much notice do I need for a Holi cake?</p>
-            <p class="faq-a">A minimum of 48 hours for standard orders. Holi is a busy period, so for elaborate colourful or tiered designs we recommend 4–5 days. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> early to lock in your pick-up date before the festival weekend fills up.</p>
+            <p class="faq-a">A minimum of 2 days for standard orders. Holi is a busy period, so for elaborate colourful or tiered designs we recommend 4–5 days. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> early to lock in your pick-up date before the festival weekend fills up.</p>
           </div>
         </div>
 
@@ -863,7 +869,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

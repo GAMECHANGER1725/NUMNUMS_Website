@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +35,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Eggless Cake Blog | Tips, Guides & Stories | Num Num's</title>
   <meta name="description" content="Guides, tips and stories about eggless cakes in Sydney, from birthday planning to ingredient deep-dives, by Num Num's Bakery in Harris Park &amp; Riverstone.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/">
@@ -41,12 +65,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Eggless Cake Blog | Num Num's Bakery Sydney">
   <meta name="twitter:description" content="Guides, tips and stories about eggless cakes in Sydney from Num Num's Bakery.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/brand_assets/og-home.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -215,19 +233,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -535,7 +540,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Order a push present cake to welcome a new mum home in Sydney. 15 eggless flavours, individual-size options, 48-hour notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Order a push present cake to welcome a new mum home in Sydney. 15 eggless flavours, individual-size options, 2-day notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -581,7 +586,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Order a custom 100% eggless cake for Yalda Night in Sydney — 15 flavours, 2 locations, 48 hr notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Order a custom 100% eggless cake for Yalda Night in Sydney — 15 flavours, 2 locations, 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -1102,7 +1107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Sydney's fastest-growing peninsula suburb, 10 minutes from Harris Park — 100% eggless, 15 flavours, order via WhatsApp with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Sydney's fastest-growing peninsula suburb, 10 minutes from Harris Park — 100% eggless, 15 flavours, order via WhatsApp with 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -1125,7 +1130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Custom eggless cakes for a colleague's new job or promotion — 15 flavours, order via WhatsApp with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Custom eggless cakes for a colleague's new job or promotion — 15 flavours, order via WhatsApp with 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -1959,7 +1964,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">100% eggless cakes near Kenthurst — Num Num's Bakery Riverstone is 20–25 minutes away, 15 flavours, custom orders with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">100% eggless cakes near Kenthurst — Num Num's Bakery Riverstone is 20–25 minutes away, 15 flavours, custom orders with 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -1983,7 +1988,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">100% eggless drip cakes in Sydney — 15 flavours, custom drip colours, made fresh with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">100% eggless drip cakes in Sydney — 15 flavours, custom drip colours, made fresh with 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -2467,7 +2472,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1rem 1.25rem 1.25rem;flex:1;display:flex;flex-direction:column;gap:0.75rem;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0;line-height:1.6;flex:1;">100% eggless cakes near Plumpton NSW — 15 flavours, 15–20 minutes from our Riverstone bakery. Custom orders with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0;line-height:1.6;flex:1;">100% eggless cakes near Plumpton NSW — 15 flavours, 15–20 minutes from our Riverstone bakery. Custom orders with 2 days' notice.</p>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
                 <span style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:300;color:rgba(44,26,14,0.45);">14 July 2026 · 12 min read</span>
                 <span style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;color:#C85478;display:flex;align-items:center;gap:3px;">Read more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#C85478" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2516,7 +2521,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1rem 1.25rem 1.25rem;flex:1;display:flex;flex-direction:column;gap:0.75rem;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0;line-height:1.6;flex:1;">Num Num's Bakery at Harris Park is ~15 min from Strathfield. 15 cake flavours, all 100% eggless, custom cakes for birthdays and cultural celebrations. 48 hr notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0;line-height:1.6;flex:1;">Num Num's Bakery at Harris Park is ~15 min from Strathfield. 15 cake flavours, all 100% eggless, custom cakes for birthdays and cultural celebrations. 2 days' notice.</p>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
                 <span style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:300;color:rgba(44,26,14,0.45);">12 July 2026 · 8 min read</span>
                 <span style="font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;color:#C85478;display:flex;align-items:center;gap:3px;">Read more <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="#C85478" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2671,7 +2676,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Plan a perfect eggless afternoon tea in Sydney with slices, mini cakes, or a custom layer cake from Num Num's in Harris Park. 15 flavours, 48 hr notice, open daily.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Plan a perfect eggless afternoon tea in Sydney with slices, mini cakes, or a custom layer cake from Num Num's in Harris Park. 15 flavours, 2 days' notice, open daily.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -2800,7 +2805,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Lidcombe residents can order 100% eggless custom cakes from Num Num's Bakery at Harris Park in 10–15 minutes. 15 flavours, fresh to order, 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Lidcombe residents can order 100% eggless custom cakes from Num Num's Bakery at Harris Park in 10–15 minutes. 15 flavours, fresh to order, 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3001,7 +3006,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Telopea residents can reach Num Num's Harris Park bakery in just 5–8 min via James Ruse Drive. 15 eggless flavours, custom orders with 48 hr notice, WhatsApp ordering.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Telopea residents can reach Num Num's Harris Park bakery in just 5–8 min via James Ruse Drive. 15 eggless flavours, custom orders with 2 days' notice, WhatsApp ordering.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3049,7 +3054,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Need a cake today in Sydney? Here's the honest guide to same-day options — and why ordering 48 hours ahead from Num Num's Bakery beats last-minute alternatives every time.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Need a cake today in Sydney? Here's the honest guide to same-day options — and why ordering 2 days ahead from Num Num's Bakery beats last-minute alternatives every time.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3166,7 +3171,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Bulk eggless cake orders for events, weddings, and cultural functions across Sydney — two bakery locations, 15 flavours, 48 hours notice. WhatsApp to get a quote.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Bulk eggless cake orders for events, weddings, and cultural functions across Sydney — two bakery locations, 15 flavours, 2 days' notice. WhatsApp to get a quote.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3193,7 +3198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Farewell cakes in Sydney from Num Num's Bakery — 15 eggless flavours, custom messages. Harris Park &amp; Riverstone. 48 hr notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Farewell cakes in Sydney from Num Num's Bakery — 15 eggless flavours, custom messages. Harris Park &amp; Riverstone. 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3217,7 +3222,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Eggless cake for toddlers in Sydney — Num Num's Bakery makes all 15 flavours 100% eggless. Harris Park &amp; Riverstone. 48 hr notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Eggless cake for toddlers in Sydney — Num Num's Bakery makes all 15 flavours 100% eggless. Harris Park &amp; Riverstone. 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3298,7 +3303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Looking for eggless cakes near Wentworthville? Num Num's Harris Park shop is just 5 km away — 100% eggless, 15 flavours, ready with 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Looking for eggless cakes near Wentworthville? Num Num's Harris Park shop is just 5 km away — 100% eggless, 15 flavours, ready with 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3586,7 +3591,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Custom theme cakes for kids and adults — character, hobby and milestone designs, all 100% eggless. 15 flavours from two Sydney shops, on 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Custom theme cakes for kids and adults — character, hobby and milestone designs, all 100% eggless. 15 flavours from two Sydney shops, on 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -3610,7 +3615,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Sydney's favourite chocolate cake, made 100% eggless — deep, moist and rich. Custom designs in 15 flavours from two shops, on 48 hours notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Sydney's favourite chocolate cake, made 100% eggless — deep, moist and rich. Custom designs in 15 flavours from two shops, on 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -4468,7 +4473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
             <div style="padding:1.25rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1;">
-              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Looking for an eggless cake bakery near Quakers Hill? Num Num's Bakery at Riverstone is just 15 minutes away — 15 flavours, custom orders, 48 hr notice.</p>
+              <p style="font-family:'Jost',sans-serif;font-size:0.875rem;font-weight:300;color:rgba(44,26,14,0.65);line-height:1.75;margin:0 0 1.25rem;flex:1;">Looking for an eggless cake bakery near Quakers Hill? Num Num's Bakery at Riverstone is just 15 minutes away — 15 flavours, custom orders, 2 days' notice.</p>
               <div style="display:flex;align-items:center;gap:6px;font-family:'Jost',sans-serif;font-size:0.8rem;font-weight:600;color:#C85478;">Read article <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
             </div>
           </a>
@@ -4835,7 +4840,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="max-width:700px;margin:0 auto;text-align:center;" class="reveal">
       <div class="section-label" style="justify-content:center;margin-bottom:1rem;">Ready to Order?</div>
       <h2 class="font-display" style="font-size:clamp(2rem,4vw,3rem);font-weight:600;letter-spacing:-0.03em;color:#2C1A0E;margin:0 0 1rem;line-height:1.1;">Custom eggless cakes, made fresh for you.</h2>
-      <p style="font-family:'Jost',sans-serif;font-size:1rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0 0 2rem;">Order via WhatsApp with 48 hours notice. Pick up from Harris Park or Riverstone.</p>
+      <p style="font-family:'Jost',sans-serif;font-size:1rem;font-weight:300;color:rgba(44,26,14,0.65);margin:0 0 2rem;">Order via WhatsApp with 2 days' notice. Pick up from Harris Park or Riverstone.</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
         <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;color:#fff;background:#25D366;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.28);" onmouseenter="this.style.background='#1DAD56'" onmouseleave="this.style.background='#25D366'">WhatsApp Us</a><a href="/order" style="display:inline-flex;align-items:center;font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:500;color:rgba(255,255,255,0.6);text-decoration:underline;text-underline-offset:3px;">See how ordering works</a>
       </div>
@@ -4891,7 +4896,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="border-top:1px solid rgba(255,248,242,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2026 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
+        <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">© 2027 GNT Ventures Pty Ltd · ABN 39 634 402 412. All rights reserved.</span>
         <span style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);">100% Eggless · Made with Love · Sydney, Australia</span>
       </div>
     </div>
