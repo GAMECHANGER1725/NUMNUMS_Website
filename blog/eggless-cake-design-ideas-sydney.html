@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,28 +35,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Eggless Cake Design Ideas Sydney | Num Num's Bakery</title>
-  <meta name="description" content="Eggless cake design ideas for Sydney — drip, floral, photo, number &amp; tiered looks. All 15 flavours, 100% eggless, 2 shops, 48 hr notice. +61 425 697 725.">
+  <meta name="description" content="Eggless cake design ideas for Sydney — drip, floral, photo, number &amp; tiered looks. All 15 flavours, 100% eggless, 2 shops, 2 days' notice. +61 425 697 725.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/eggless-cake-design-ideas-sydney">
   <link rel="alternate" hreflang="en-AU" href="https://numnumsbakery.com.au/blog/eggless-cake-design-ideas-sydney">
   <link rel="alternate" hreflang="x-default" href="https://numnumsbakery.com.au/blog/eggless-cake-design-ideas-sydney">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Eggless Cake Design Ideas for Sydney Celebrations | Num Num's Bakery">
-  <meta property="og:description" content="Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 48 hours notice.">
+  <meta property="og:description" content="Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 2 days' notice.">
   <meta property="og:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
   <meta property="og:url" content="https://numnumsbakery.com.au/blog/eggless-cake-design-ideas-sydney">
   <meta property="og:site_name" content="Num Nums Bakery">
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Eggless Cake Design Ideas for Sydney Celebrations | Num Num's Bakery">
-  <meta name="twitter:description" content="Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 48 hours notice.">
+  <meta name="twitter:description" content="Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 2 days' notice.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -135,9 +153,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {
       "@type": "Article",
       "headline": "Eggless Cake Design Ideas for Sydney Celebrations",
-      "description": "Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 48 hours notice.",
+      "description": "Drip cakes, floral, minimalist, photo, number and tiered designs — every look made 100% eggless. 15 flavours, two Sydney shops, 2 days' notice.",
       "datePublished": "2026-06-14",
-      "dateModified": "2026-06-14",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -292,7 +310,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "What is the most popular eggless cake design in Sydney?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From our internal order data across both Sydney shops, buttercream cakes with a drip or fresh-flower finish are the most requested look, followed by number cakes for milestone birthdays. Minimalist single-tier designs have grown fastest among adult celebrations. Every one of these is made 100% eggless."
+            "text": "From our internal order data across both Sydney shops, buttercream cakes with a drip or fresh-flower finish are the most requested look, followed by number cakes for milestone birthdays. Minimalist single-tier designs have grown fastest among adult celebrations. Every one of these is made 100% eggless. See more on the Shop Cakes page."
           }
         },
         {
@@ -300,7 +318,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How do I brief a custom eggless cake design?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send a reference photo, your colour palette, the wording you want, the headcount and your event date to +61 425 697 725 on WhatsApp. We confirm flavour, size and finish in writing. Allow at least 48 hours for standard designs and 4–5 days for tiered or elaborately decorated cakes."
+            "text": "Send a reference photo, your colour palette, the wording you want, the headcount and your event date to +61 425 697 725 on WhatsApp. We confirm flavour, size and finish in writing. Allow at least 2 days for standard designs and 4–5 days for tiered or elaborately decorated cakes."
           }
         },
         {
@@ -316,13 +334,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Where do I collect a custom design cake in Sydney?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pick up from either Num Num's shop: Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150, open daily 11 am–10 pm) near the Parramatta CBD, or Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765) in the north-west. Every cake at both shops is 100% eggless."
+            "text": "Pick up from either shop: Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150, open daily 11 am–10 pm) near the Parramatta CBD, or Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765) in the north-west. Every cake at both shops is 100% eggless. See our Locations page."
           }
         }
       ]
     }
   ]
 }
+
   </script>
   <!-- menu-style-fix -->
   <style>
@@ -360,19 +379,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -538,7 +544,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>38.6% of Greater Sydney was born overseas — design tastes here are wonderfully varied (ABS Census, 2021)</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>An eggless design suits vegetarian and Jain guests as well as everyone else</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>15 eggless flavours and custom briefs — message +61 425 697 725 on WhatsApp with a reference photo</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park (near Parramatta CBD) or Riverstone — 48 hours notice for most designs</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park (near Parramatta CBD) or Riverstone — 2 days' notice for most designs</li>
           </ul>
         </div>
 
@@ -702,7 +708,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- CTA BLOCK (mid-article) -->
         <div style="background:#F5EBE0;border-radius:1.25rem;padding:2rem 1.75rem;margin:2.5rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;">
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#2C1A0E;line-height:1.2;">Have a design in mind?</div>
-          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Send us a reference photo, your colours and your event date on WhatsApp. 48 hours is all we need for most designs. We'll confirm flavour, size and finish in writing before you collect.</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Send us a reference photo, your colours and your event date on WhatsApp. 2 days is all we need for most designs. We'll confirm flavour, size and finish in writing before you collect.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;background:#25D366;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.30);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -713,7 +719,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <h2>How Do You Brief a Custom Eggless Cake Design?</h2>
 
-        <p>A good brief is five short answers, and from our internal ordering experience it takes most customers under five minutes on WhatsApp. Give us the occasion, the headcount, your colour palette, the wording you want, and a reference photo — then we confirm flavour, size, finish and price in writing. For standard designs that's 48 hours notice; for tiered or heavily decorated cakes, allow 4–5 days.</p>
+        <p>A good brief is five short answers, and from our internal ordering experience it takes most customers under five minutes on WhatsApp. Give us the occasion, the headcount, your colour palette, the wording you want, and a reference photo — then we confirm flavour, size, finish and price in writing. For standard designs that's 2 days' notice; for tiered or heavily decorated cakes, allow 4–5 days.</p>
 
         <p>The single most useful thing you can send is a picture. A photo settles the palette, the finish and the structure faster than any paragraph. If you've got two photos — one for the shape, one for the colours — even better. We'll be straight with you about what reproduces well in eggless buttercream or fondant and what we'd tweak for a cleaner result.</p>
 
@@ -756,7 +762,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">How do I brief a custom eggless cake design?</p>
-            <p class="faq-a">Send a reference photo, your colour palette, the wording you want, the headcount and your event date to <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> on WhatsApp. We confirm flavour, size and finish in writing. Allow at least 48 hours for standard designs and 4–5 days for tiered or elaborately decorated cakes.</p>
+            <p class="faq-a">Send a reference photo, your colour palette, the wording you want, the headcount and your event date to <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> on WhatsApp. We confirm flavour, size and finish in writing. Allow at least 2 days for standard designs and 4–5 days for tiered or elaborately decorated cakes.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Do printed photo cakes taste different because they're eggless?</p>
@@ -771,7 +777,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- CONCLUSION CTA -->
         <div style="background:#2C1A0E;border-radius:1.25rem;padding:2.25rem;margin-top:3rem;text-align:center;">
           <div style="font-family:'Jost',sans-serif;font-size:1.8rem;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:0.6rem;line-height:1.15;">Any design you can dream up — 100% eggless.</div>
-          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.6);margin:0 0 1.5rem;line-height:1.7;">15 flavours, custom drip, floral, photo, number and tiered designs, two Sydney pick-up points. WhatsApp us a reference photo at least 48 hours before your event.</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.6);margin:0 0 1.5rem;line-height:1.7;">15 flavours, custom drip, floral, photo, number and tiered designs, two Sydney pick-up points. WhatsApp us a reference photo at least 2 days before your event.</p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;background:#25D366;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.30);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -821,6 +827,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="/blog/number-cakes-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
               Number Cakes in Sydney
+            </a>
+            <a href="/blog/cake-display-ideas-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+              <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
+              Cake Display Ideas Sydney
             </a>
             <a href="/blog/eggless-cake-buttercream-vs-fondant" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
@@ -885,7 +895,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

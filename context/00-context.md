@@ -1,4 +1,4 @@
-Version 8 · Updated 2026-12-19 · Master copy: local folder (this repo, `main`)
+Version 9 · Updated 2027-01-02 · Master copy: local folder (this repo, `main`)
 
 # Num Num's Bakery website — context (READ THIS FIRST)
 
@@ -44,7 +44,7 @@ links to both and copies neither.
 | AOV | A$93.05 (custom A$102.86, normal A$58.75) | AI Brain *Num Nums Bakery*, 19 orders | known, small sample | 2026-09-11 |
 | Custom share / Fri–Sat share | 79% / 74% | same 19 orders | known, small sample | 2026-09-11 |
 | Phone share of sessions | 70% (3,264 of 4,671) | GA4, 90 days | known | 2026-10-08 |
-| Google rating / reviews | Harris Park 4.2 (666), Riverstone 4.6 (88) | read off both Maps profiles | known | 2026-11-21 |
+| Google rating / reviews | Harris Park 4.2 (682), Riverstone 4.5 (95) | read off both Maps profiles (commit `af9903d`) | known | 2026-12-22 |
 | AI share of voice | named in 20/20 answers, #1 in 19 (ChatGPT 11, Gemini 9; 7 buying questions) | logged-out test, AI Brain *SEO & GEO Status* | known, partial | 2026-11-21 |
 | PSI mobile performance (production) | `/` 100, `/order` 100, `/shop` 99–100 (3 runs each) | pagespeed.web.dev | known | 2026-12-15 |
 | SEO health | 86/100 | seo-audit routine | known | 2026-09-01 |
@@ -155,6 +155,8 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ## Open items only Vaidik (or someone else) can fill
 | Item | Who | Needed for | By when |
 | --- | --- | --- | --- |
+| Publish `main` in Netlify: production is still the build before the 24 Dec suburb merge (46 retired URLs return 200 live). Then resubmit `sitemap.xml` and remove the legacy `sitemap_index.xml` in Search Console (found 2027-01-02) | Vaidik | every Dec change, SEO | now |
+| Custom-cake (message/phone) deposit and cancellation rule: posts said 30% non-refundable / 72h; now say the deposit is confirmed with the quote. Also confirm: gluten-free / dairy-free (posts now say not offered), tasting boxes (`eggless-cake-tasting-sydney`), slab cakes and cupcake boxes (found 2027-01-02) | Vaidik | honest copy | open |
 | Roll the `sk_live` and `rk_live` keys pasted into chat on 2026-10-11, and put the new secret in Netlify | Vaidik | security of the live checkout | now |
 | [FILL: web orders per week target, and by when] | Vaidik | Success criteria | 2026-12-08 review |
 | [FILL: hours per week Vaidik spends on the website] | Vaidik | Plan | 2026-12-08 review |
@@ -182,6 +184,7 @@ Project-level calls only. The detailed rule behind each is in the file named on 
 ## Change log
 | Date | What changed | Why | Approved by |
 | --- | --- | --- | --- |
+| 2027-01-02 | SEO monthly routine (PR, not live until published): deposit/refund text matched to `terms.html`, gluten/dairy-free offers and a wrong $70–80 price removed, halal wording qualified, Menulog dropped, 2027 Holi/Easter/Ramadan dates, 307 FAQ schema answers synced to the page, 74 weakly linked posts linked, blog heads get deferred analytics + self-hosted fonts, `promo.js`/`style.css` no longer cached immutable, `48 hours` -> `2 days' notice` (1,004 strings). **Production still lacks the 24 Dec suburb merge** | routine audit | routine (unattended) |
 | 2026-12-19 | Closed dates 25–27 Dec 2026 for online shop (Stripe) orders only: cart calendar + checkout. Custom cakes unchanged. Christmas page notes it. Merged to `main` 2026-12-19, not live until published | chef away | Vaidik (dates, scope) |
 | 2026-09-03 | Ops app live; `/review` rebuilt | replace WhatsApp relays | from history |
 | 2026-09-11 | Shop-first build chosen | Vaidik's call | from history |

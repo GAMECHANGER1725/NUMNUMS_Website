@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +35,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Kids' Birthday Cakes in Sydney | Num Num's Bakery</title>
   <meta name="description" content="Kids' birthday cakes in Sydney — 100% eggless, 15 flavours, 2 shops. Custom designs, 48 hr min, 5–7 days custom. WhatsApp +61 425 697 725.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/kids-birthday-cake-sydney">
@@ -38,12 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Kids' Birthday Cakes in Sydney — Eggless and Custom | Num Num's Bakery">
   <meta name="twitter:description" content="Eggless kids' birthday cakes in Sydney in 15 flavours, with custom designs. Pick up from Harris Park or Riverstone. Order on WhatsApp.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -137,7 +155,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "headline": "Kids' Birthday Cakes in Sydney — Eggless and Made to Order",
       "description": "A guide to kids' birthday cakes in Sydney: why eggless is the inclusive choice for class parties, popular flavours and designs, party sizing, and pick-up from Harris Park or Riverstone.",
       "datePublished": "2026-06-03",
-      "dateModified": "2026-06-03",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -279,7 +297,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Are the kids' birthday cakes safe for egg allergies?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every cake is made without eggs, but we can't promise there are no traces of egg. Cakes also contain dairy and wheat, and none is nut-free. For any allergy at the party, tell us before you order (Allergy &amp; Anaphylaxis Australia)."
+            "text": "Every cake is made without eggs, but we can't promise there are no traces of egg. Cakes also contain dairy and wheat, and none is nut-free. For any allergy at the party, tell us before you order (Allergy & Anaphylaxis Australia)."
           }
         },
         {
@@ -287,7 +305,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "What size birthday cake do I need for a kids' party?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As a guide, a 6-inch round serves 6-8 children, an 8-inch covers 12-14, and a 10-inch round 20-22. Count the kids plus accompanying adults and round up. Send your guest number on WhatsApp and we'll recommend a size — see the Custom Cakes page for the full guide."
+            "text": "As a guide, a 6-inch round serves 6–8 children, an 8-inch covers 12–14, and a 10-inch round 20–22. Count the kids plus accompanying adults and round up. Send your guest number on WhatsApp and we'll recommend a size — see the Custom Cakes page for the full guide."
           }
         },
         {
@@ -295,7 +313,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Which flavours are most popular for kids?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chocolate, Butterscotch, Strawberry, Cookies &amp; Cream and Pineapple are the favourites — bright, sweet and crowd-pleasing. All 15 flavours are 100% eggless as standard. Browse them on the Shop Cakes page."
+            "text": "Chocolate, Butterscotch, Strawberry, Cookies & Cream and Pineapple are the favourites — bright, sweet and crowd-pleasing. All 15 flavours are 100% eggless as standard. Browse them on the Shop Cakes page."
           }
         },
         {
@@ -303,13 +321,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How much notice do I need for a custom kids' cake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "48 hours minimum for standard cakes, 5–7 days for custom themed designs. For weekend parties and school holidays, order a week or more ahead — popular dates book out fast. Message +61 425 697 725 to confirm availability."
+            "text": "2 days minimum for standard cakes, 5–7 days for custom themed designs. For weekend parties and school holidays, order a week or more ahead — popular dates book out fast. Message +61 425 697 725 to confirm availability."
           }
         }
       ]
     }
   ]
 }
+
   </script>
   <!-- menu-style-fix -->
   <style>
@@ -347,19 +366,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -524,7 +530,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Every kids' birthday cake at Num Num's is 100% eggless — inclusive for class parties by default</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Egg allergy affects around 9% of Australian infants — one of the most common childhood food allergies (Allergy &amp; Anaphylaxis Australia)</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Kid favourites: Chocolate, Butterscotch, Strawberry, Cookies &amp; Cream and Pineapple</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>48 hours notice minimum; 5–7 days for custom themed designs — longer in school holidays</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>2 days' notice minimum; 5–7 days for custom themed designs — longer in school holidays</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Pick up from Harris Park (daily 11 am–10 pm) or Riverstone — message +61 425 697 725 on WhatsApp</li>
           </ul>
         </div>
@@ -590,7 +596,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><strong>Red Velvet</strong> — striking colour that doubles as part of the decoration.</li>
         </ul>
 
-        <p>See every flavour with photos on the <a href="/shop">Shop Cakes page</a>, and for matching party treats, our guide to <a href="/blog/eggless-cupcakes-kids-birthday-party-sydney">eggless cupcakes for kids' parties</a> pairs well with a main cake.</p>
+        <p>See every flavour with photos on the <a href="/shop">Shop Cakes page</a>, and for matching party treats, our guide to <a href="/blog/eggless-cupcakes-kids-birthday-party-sydney">eggless cupcakes for kids' parties</a> pairs well with a main cake. If you want a favourite picture printed on top, a <a href="/blog/photo-cake-sydney">photo cake</a> is an easy option.</p>
 
         <img
           src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?fm=webp&q=80&w=1200&auto=format&fit=crop"
@@ -636,7 +642,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <h2>How Far Ahead Should You Order a Kids' Birthday Cake?</h2>
 
-        <p>Give at least 48 hours for a standard cake and 5–7 days for a custom themed design — every cake is baked fresh to order. From our internal data, the requests we most often can't fill are last-minute character cakes for a weekend party, simply because custom work needs lead time the kitchen has already committed.</p>
+        <p>Give at least 2 days for a standard cake and 5–7 days for a custom themed design — every cake is baked fresh to order. From our internal data, the requests we most often can't fill are last-minute character cakes for a weekend party, simply because custom work needs lead time the kitchen has already committed.</p>
 
         <p>Weekends and school holidays are the busy windows for kids' parties, so popular Saturday pick-up slots book out first. If your child's party is on a weekend or falls in the holidays, message us a week or more ahead. The earlier you order, the more design freedom you have — and the better your chance of the exact pick-up time you want.</p>
 
@@ -720,7 +726,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">How much notice do I need for a custom kids' cake?</p>
-            <p class="faq-a">48 hours minimum for standard cakes, 5–7 days for custom themed designs. For weekend parties and school holidays, order a week or more ahead — popular dates book out fast. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm availability.</p>
+            <p class="faq-a">2 days minimum for standard cakes, 5–7 days for custom themed designs. For weekend parties and school holidays, order a week or more ahead — popular dates book out fast. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm availability.</p>
           </div>
         </div>
 
@@ -776,6 +782,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="/blog/eggless-birthday-cakes-every-age-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
               Eggless Birthday Cakes for Every Age
+            </a>
+            <a href="/blog/sensory-friendly-cake-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+              <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
+              Sensory-Friendly Birthday Cakes Sydney
             </a>
             <a href="/blog/eggless-cake-for-egg-allergy" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
@@ -840,7 +850,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +35,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Lower-Sugar Eggless Cakes in Sydney | Num Num's Bakery</title>
   <meta name="description" content="Lower-sugar eggless cakes in Sydney: reduced icing ratios, 5+ fruit-led flavours, smaller serve sizes. Not diabetic-safe. Order 48 hrs, +61 425 697 725.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/eggless-cake-lower-sugar-options-sydney">
@@ -38,12 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Lower-Sugar Eggless Cake Options in Sydney | Num Num's Bakery">
   <meta name="twitter:description" content="Reduced-icing ratios, fruit-forward flavours and smaller serve sizes — a practical, honest guide to lower-sugar eggless cakes from Num Num's Bakery, Sydney.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Chocolate.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -137,7 +155,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "headline": "Lower-Sugar Eggless Cake Options in Sydney: A Practical, Honest Guide",
       "description": "Lower-sugar eggless cakes in Sydney: reduced icing ratios, 5+ fruit-led flavours, smaller serve sizes. Not diabetic-safe. Order 48 hrs, +61 425 697 725.",
       "datePublished": "2026-07-17",
-      "dateModified": "2026-07-17",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -274,7 +292,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "What does \"lower-sugar\" mean for an eggless cake from Num Num's Bakery?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means a custom cake built with a reduced icing-to-sponge ratio and a naturally sweeter fruit-forward flavour, so less added sugar is needed overall. It does not mean sugar-free — our cakes still contain sugar and carbohydrates, so \"lower-sugar than a standard bakery cake\" is the honest, accurate description."
+            "text": "It means a custom cake built with a reduced icing-to-sponge ratio (around 15-20% rather than the standard 30-35%) and a naturally sweeter fruit-forward flavour, so less added sugar is needed overall. It does not mean sugar-free — our cakes still contain sugar and carbohydrates."
           }
         },
         {
@@ -290,7 +308,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Can I ask for less frosting or icing on a custom cake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A standard iced celebration cake carries roughly 30-35% of its weight in frosting; our reduced-icing custom request brings that down to around 15-20%, based on our own recipe guide. Just mention \"reduced icing\" when you message us your order."
+            "text": "Yes. A standard iced celebration cake carries roughly 30-35% of its weight in frosting; our reduced-icing custom request brings that down to around 15-20%, based on our own recipe guide. Mention \"reduced icing\" when you message your order via +61 425 697 725."
           }
         },
         {
@@ -298,7 +316,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Is a lower-sugar cake safe for someone with diabetes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We cannot make a medical safety claim — a lower-sugar cake still contains sugar and carbohydrates and is not diabetic-safe. As at 30 June 2025 more than 1.5 million Australians were registered with the NDSS as living with diabetes; anyone managing diabetes should follow their own care team's advice or NDSS guidance (ndss.com.au) on carbohydrate counting before ordering."
+            "text": "We can't make that medical claim — a lower-sugar cake still contains sugar and carbohydrates and is not diabetic-safe. As at 30 June 2025, more than 1.5 million Australians were registered with the NDSS as living with diabetes; this is not a medical claim, so please follow your own care team's advice or NDSS guidance on carbohydrate counting before ordering."
           }
         },
         {
@@ -306,13 +324,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How much notice do I need to order a lower-sugar custom cake?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A minimum of 48 hours notice for standard flavour and size changes. For a fully custom design with a reduced-icing request, tiered structure, or during festival periods, we recommend 4-5 days notice. Message +61 425 697 725 on WhatsApp to confirm."
+            "text": "A minimum of 2 days for standard flavour and size changes. For a fully custom design with reduced icing, a tiered structure, or an order during a festival period, we recommend 4-5 days notice. Message +61 425 697 725 to confirm."
           }
         }
       ]
     }
   ]
 }
+
   </script>
   <!-- menu-style-fix -->
   <style>
@@ -350,19 +369,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -528,7 +534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Fruit-forward flavours — Mango, Lychee, Strawberry — lean on natural sweetness, so they need less added sugar than flavours like Ferrero Rocher.</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>As at 30 June 2025, over 1.5 million Australians were registered with the NDSS as living with diabetes (NDSS, 2025) — none of our cakes are diabetic-safe or sugar-free.</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Smaller cakes and individual serves let you control portion size directly — an 8-inch cake yields roughly double the serves of a 6-inch, at a similar sugar density per slice.</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Custom orders need 48 hours notice — message +61 425 697 725 on WhatsApp and mention "reduced icing" or your flavour preference.</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Custom orders need 2 days' notice — message +61 425 697 725 on WhatsApp and mention "reduced icing" or your flavour preference.</li>
           </ul>
         </div>
 
@@ -646,7 +652,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- CTA BLOCK (mid-article) -->
         <div style="background:#F5EBE0;border-radius:1.25rem;padding:2rem 1.75rem;margin:2.5rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;">
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#2C1A0E;line-height:1.2;">Ready to plan a lower-sugar cake?</div>
-          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Message us your flavour, size, and whether you'd like reduced icing. We'll confirm what's realistic before you order — 48 hours notice for most requests.</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(44,26,14,0.75);margin:0;line-height:1.7;">Message us your flavour, size, and whether you'd like reduced icing. We'll confirm what's realistic before you order — 2 days' notice for most requests.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20lower-sugar%20eggless%20cake.%20Flavour%3A%20%2F%20Size%3A%20%2F%20Reduced%20icing%3A%20yes%2Fno%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;background:#25D366;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.30);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -712,7 +718,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><strong>Choose a fruit-forward flavour (optional):</strong> Mango, Lychee or Strawberry naturally need less added sugar. Browse the <a href="/blog/eggless-cake-flavours">flavours guide</a> for all 15 options.</li>
           <li><strong>Decide on size:</strong> A smaller round or individual mini cakes cap total sugar per guest. See our <a href="/blog/cake-price-guide-sydney">pricing guide</a> for size-to-cost comparisons.</li>
           <li><strong>Message us on WhatsApp:</strong> Send <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20lower-sugar%20eggless%20cake.%20Flavour%3A%20%2F%20Size%3A%20%2F%20Reduced%20icing%3A%20yes%2Fno%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> with your flavour, size, and note "reduced icing" if you'd like less frosting.</li>
-          <li><strong>Give 48 hours notice:</strong> Standard requests need 48 hours; elaborate custom designs or festival-period orders need 4-5 days.</li>
+          <li><strong>Give 2 days' notice:</strong> Standard requests need 48 hours; elaborate custom designs or festival-period orders need 4-5 days.</li>
           <li><strong>Confirm and collect:</strong> We'll confirm the details in writing, then you collect from Harris Park or Riverstone. See the <a href="/blog/how-to-order-cake-sydney">online order guide</a> for the full walkthrough.</li>
         </ol>
 
@@ -749,14 +755,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">How much notice do I need to order a lower-sugar custom cake?</p>
-            <p class="faq-a">A minimum of 48 hours for standard flavour and size changes. For a fully custom design with reduced icing, a tiered structure, or an order during a festival period, we recommend 4-5 days notice. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20lower-sugar%20eggless%20cake.%20Flavour%3A%20%2F%20Size%3A%20%2F%20Reduced%20icing%3A%20yes%2Fno%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm.</p>
+            <p class="faq-a">A minimum of 2 days for standard flavour and size changes. For a fully custom design with reduced icing, a tiered structure, or an order during a festival period, we recommend 4-5 days notice. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20lower-sugar%20eggless%20cake.%20Flavour%3A%20%2F%20Size%3A%20%2F%20Reduced%20icing%3A%20yes%2Fno%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm.</p>
           </div>
         </div>
 
         <!-- CONCLUSION CTA -->
         <div style="background:#2C1A0E;border-radius:1.25rem;padding:2.25rem;margin-top:3rem;text-align:center;">
           <div style="font-family:'Jost',sans-serif;font-size:1.8rem;font-weight:600;color:#fff;letter-spacing:-0.02em;margin-bottom:0.6rem;line-height:1.15;">Lower sugar, honestly explained. Still 100% eggless.</div>
-          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.6);margin:0 0 1.5rem;line-height:1.7;">Reduced icing, fruit-forward flavours, and smaller serve sizes — tell us what you need and we'll tell you honestly what we can do. Message us at least 48 hours before your event.</p>
+          <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.6);margin:0 0 1.5rem;line-height:1.7;">Reduced icing, fruit-forward flavours, and smaller serve sizes — tell us what you need and we'll tell you honestly what we can do. Message us at least 2 days before your event.</p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
             <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20lower-sugar%20eggless%20cake.%20Flavour%3A%20%2F%20Size%3A%20%2F%20Reduced%20icing%3A%20yes%2Fno%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:9999px;background:#25D366;color:#fff;font-family:'Jost',sans-serif;font-weight:600;font-size:0.875rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.30);">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -806,6 +812,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="/blog/eggless-cake-calories-guide-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
               Eggless Cake Nutrition in Sydney
+            </a>
+            <a href="/blog/eggless-cake-for-diabetics-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+              <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
+              Eggless Cake for Diabetics in Sydney
+            </a>
+            <a href="/blog/eggless-cake-keto-low-carb-sydney" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+              <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
+              Eggless Cake and Keto Diets Sydney
             </a>
             <a href="/blog/eggless-cake-flavours" style="font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:400;color:#2C1A0E;text-decoration:none;display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
               <span style="color:#C85478;flex-shrink:0;margin-top:2px;">→</span>
@@ -870,7 +884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

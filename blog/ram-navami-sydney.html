@@ -1,20 +1,33 @@
 <!DOCTYPE html>
 <html lang="en-AU" class="scroll-smooth">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NM5H6SSZ');</script>
-  <!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6"></script>
   <script>
+    // Analytics + Meta pixel load on the first interaction, or 5s after load
+    // (speed pass, Vaidik 2026-12-14; extended to blog posts 2027-01-02).
+    // Everything pushed before then is queued in dataLayer / the fbq stub.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     gtag('js', new Date());
     gtag('config', 'G-WFVK3VJ6F6');
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+    fbq('init', '1545168307280017');
+    fbq('track', 'PageView');
+    (function(){
+      var done = false, evs = ['pointerdown','keydown','touchstart','scroll'];
+      function go(){
+        if (done) return; done = true;
+        evs.forEach(function(e){ removeEventListener(e, go, true); });
+        ['https://www.googletagmanager.com/gtm.js?id=GTM-NM5H6SSZ',
+         'https://www.googletagmanager.com/gtag/js?id=G-WFVK3VJ6F6',
+         'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      evs.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true}); });
+      function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(go, {timeout: 2000}); }, 5000); }
+      if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,8 +35,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Self-hosted fonts + metric-matched fallbacks, same as index.html (2027-01-02):
+       the Google Fonts CSS swapped in late with no defined fallback and moved text (CLS). */
+    @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');}
+    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');}
+    @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times');size-adjust:95.6%;ascent-override:96.6%;descent-override:30%;line-gap-override:0%;}
+    @font-face{font-family:'Jost Fallback';src:local('Arial'),local('Helvetica');size-adjust:95.3%;ascent-override:112.3%;descent-override:39.3%;line-gap-override:0%;}
+  </style>
   <title>Ram Navami Sydney: Eggless Cakes | Num Num's Bakery</title>
-  <meta name="description" content="Ram Navami cakes in Sydney: 100% eggless, 15 flavours, 2 shops, custom Rama designs. Order 48 hrs ahead, 4-5 days in festival season. WhatsApp +61 425 697 725.">
+  <meta name="description" content="Ram Navami cakes in Sydney: 100% eggless, 15 flavours, 2 shops, custom Rama designs. Order 2 days ahead, 4-5 days in festival season. WhatsApp +61 425 697 725.">
   <link rel="canonical" href="https://numnumsbakery.com.au/blog/ram-navami-sydney">
   <link rel="alternate" hreflang="en-AU" href="https://numnumsbakery.com.au/blog/ram-navami-sydney">
   <link rel="alternate" hreflang="x-default" href="https://numnumsbakery.com.au/blog/ram-navami-sydney">
@@ -38,12 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:title" content="Ram Navami Sydney — Eggless Cakes for Lord Rama's Birthday | Num Num's Bakery">
   <meta name="twitter:description" content="Celebrating Ram Navami in Sydney? Num Num's Bakery makes every cake 100% eggless — 15 flavours, custom Rama-themed designs, two shops at Harris Park and Riverstone.">
   <meta name="twitter:image" content="https://numnumsbakery.com.au/cake_photos/Product%20Images/Rasmalai.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <style>
     *{box-sizing:border-box;}
@@ -138,7 +156,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "headline": "Ram Navami Sydney — Eggless Cakes for Lord Rama's Birthday",
       "description": "Celebrating Ram Navami in Sydney? Num Num's Bakery makes every cake 100% eggless — 15 flavours, custom Rama-themed designs, two shops at Harris Park and Riverstone.",
       "datePublished": "2026-08-16",
-      "dateModified": "2026-08-16",
+      "dateModified": "2027-01-02",
       "author": {
         "@type": "Person",
         "name": "Tarun Patel",
@@ -293,7 +311,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Can I order a custom Rama-themed eggless cake for Ram Navami?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Popular Ram Navami designs include a bow-and-arrow (dhanush-baan) motif, saffron and gold colour schemes, a temple or Ayodhya silhouette, and simple 'Jai Shri Ram' lettering. Send your brief via WhatsApp to +61 425 697 725 with at least 48 hours notice; 4-5 days is safer during the festival period."
+            "text": "Yes. Popular designs include a bow-and-arrow (dhanush-baan) motif, saffron and gold colour schemes, a temple or Ayodhya silhouette, and simple \"Jai Shri Ram\" lettering. Send your brief to +61 425 697 725 with at least 2 days' notice; 4-5 days is safer during the festival period."
           }
         },
         {
@@ -301,7 +319,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Where can I collect an eggless Ram Navami cake in Sydney?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Num Num's Bakery has two Sydney shops: Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150, open daily 11 am-10 pm) and Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765, Daily 9 am-6:30 pm). Both are pick-up only — choose whichever suits your day."
+            "text": "From either of our two shops: Harris Park (Shop 1, 96–98 Wigram Street, Harris Park NSW 2150, open daily 11 am-10 pm) or Riverstone (Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765, Daily 9 am-6:30 pm). Both are pick-up only — see the Locations page for maps."
           }
         },
         {
@@ -309,7 +327,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "How much notice do I need for a Ram Navami cake order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A minimum of 48 hours for a standard cake. Because Ram Navami is a peak festival window for temples and community groups across Sydney, we recommend 4-5 days notice, and earlier still for an elaborate custom design. Message +61 425 697 725 on WhatsApp to confirm your date."
+            "text": "A minimum of 2 days for a standard cake. Because Ram Navami is a peak festival window for temples and community groups across Sydney, we recommend 4-5 days notice, and earlier still for an elaborate custom design. Message +61 425 697 725 to confirm your date."
           }
         },
         {
@@ -317,13 +335,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "name": "Are Num Num's cakes suitable for a Ram Navami vrat or vegetarian diet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — every cake is 100% eggless, suiting Hindu lacto-vegetarian households. The kitchen is not a certified vegetarian-only, kosher or halal facility, and cakes contain dairy and may involve nuts, so they are not appropriate for a strict grain-free or nirjala fasting day. Ask us for an ingredient breakdown before ordering."
+            "text": "Yes — every cake is 100% eggless, suiting Hindu lacto-vegetarian households. The kitchen is not a certified vegetarian-only, kosher or halal facility, and cakes contain dairy and may involve nuts, so they aren't appropriate for a strict grain-free or nirjala fasting day. Ask us for an ingredient breakdown before ordering."
           }
         }
       ]
     }
   ]
 }
+
   </script>
   <!-- menu-style-fix -->
   <style>
@@ -361,19 +380,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       border: none;
     }
   </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1545168307280017');
-fbq('track', 'PageView');
-</script>
 <noscript><img alt="" height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1545168307280017&ev=PageView&noscript=1"
 /></noscript>
@@ -538,7 +544,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Every Num Num's cake is 100% eggless, suiting the vegetarian food rules many families follow on Ram Navami.</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Hinduism grew 55.3% between the 2016 and 2021 Censuses, to 684,002 people nationally (ABS, 2021).</li>
             <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;margin-bottom:0.5rem;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Custom Rama-themed designs available — bow-and-arrow, saffron tones, temple motifs and lettering.</li>
-            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Order 48 hrs ahead, 4-5 days in festival season, from Harris Park or Riverstone.</li>
+            <li style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:400;color:rgba(44,26,14,0.8);padding-left:1.25rem;position:relative;line-height:1.65;"><span style="position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:#C85478;display:block;"></span>Order 2 days ahead, 4-5 days in festival season, from Harris Park or Riverstone.</li>
           </ul>
         </div>
 
@@ -612,7 +618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p style="margin:0;">Something we've noticed from taking festival orders across Ram Navami, Navratri and Diwali: families rarely swap the cake in for the traditional prasad — they add it alongside. The panakam and kosambari still go out on the puja thali first, and the cake is cut afterwards as the celebratory close to the day, once the devotional part is done.</p>
         </div>
 
-        <p>A cake doesn't need to compete with the traditional sweets table to earn its place at a Ram Navami gathering. Milk-forward flavours like <a href="/order">Rasmalai, Butterscotch and Vanilla</a> echo the same dairy-and-jaggery notes as the prasad, so the cake feels like an extension of the table rather than a Western add-on. For a wider look at how Indian sweets and cakes sit together at Sydney festivals, see our <a href="/blog/indian-sweets-harris-park-riverstone-sydney">Indian sweets guide</a> and our <a href="/blog/eggless-cake-indian-flavours">Indian flavours page</a>.</p>
+        <p>A cake doesn't need to compete with the traditional sweets table to earn its place at a Ram Navami gathering. Milk-forward flavours like <a href="/order">Rasmalai, Butterscotch and Vanilla</a> echo the same dairy-and-jaggery notes as the prasad, so the cake feels like an extension of the table rather than a Western add-on. For a wider look at how Indian sweets and cakes sit together at Sydney festivals, see our <a href="/blog/indian-sweets-harris-park-riverstone-sydney">Indian sweets guide</a> and our <a href="/blog/eggless-cake-indian-flavours">Indian flavours page</a>. For prasad sweets such as laddoo and peda, see our <a href="/indian-sweet">Indian sweets</a>.</p>
 
         <h2>Can You Order a Custom Eggless Cake for Ram Navami?</h2>
 
@@ -691,7 +697,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="suburb-card-detail">Shop 8, Riverstone Shopping Centre, Riverstone NSW 2765. Daily 9 am-6:30 pm. Convenient for Quakers Hill, Schofields, The Ponds and the north-west growth corridor.</div>
         </div>
 
-        <p>A minimum of 48 hours notice covers most standard cakes, but because Ram Navami is a peak window for temples and community groups across Sydney, we recommend ordering 4-5 days ahead — earlier still for an elaborate custom design or a large gathering cake.</p>
+        <p>A minimum of 2 days' notice covers most standard cakes, but because Ram Navami is a peak window for temples and community groups across Sydney, we recommend ordering 4-5 days ahead — earlier still for an elaborate custom design or a large gathering cake.</p>
 
         <ol>
           <li><strong>Choose your design and flavour:</strong> browse the <a href="/shop">Shop Cakes page</a>, then shortlist a flavour and a Rama-themed motif.</li>
@@ -723,7 +729,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">Can I order a custom Rama-themed eggless cake for Ram Navami?</p>
-            <p class="faq-a">Yes. Popular designs include a bow-and-arrow (dhanush-baan) motif, saffron and gold colour schemes, a temple or Ayodhya silhouette, and simple "Jai Shri Ram" lettering. Send your brief to <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> with at least 48 hours notice; 4-5 days is safer during the festival period.</p>
+            <p class="faq-a">Yes. Popular designs include a bow-and-arrow (dhanush-baan) motif, saffron and gold colour schemes, a temple or Ayodhya silhouette, and simple "Jai Shri Ram" lettering. Send your brief to <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> with at least 2 days' notice; 4-5 days is safer during the festival period.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Where can I collect an eggless Ram Navami cake in Sydney?</p>
@@ -731,7 +737,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="faq-item">
             <p class="faq-q">How much notice do I need for a Ram Navami cake order?</p>
-            <p class="faq-a">A minimum of 48 hours for a standard cake. Because Ram Navami is a peak festival window for temples and community groups across Sydney, we recommend 4-5 days notice, and earlier still for an elaborate custom design. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm your date.</p>
+            <p class="faq-a">A minimum of 2 days for a standard cake. Because Ram Navami is a peak festival window for temples and community groups across Sydney, we recommend 4-5 days notice, and earlier still for an elaborate custom design. Message <a href="https://wa.me/61425697725?text=Hi%20Num%20Num%27s%2C%20I%27d%20like%20a%20quote%20for%20a%20100%25%20eggless%20cake.%20Date%3A%20%2F%20Design%3A%20%2F%20Pickup%3A%20Harris%20Park%20or%20Riverstone" target="_blank" rel="noopener">+61 425 697 725</a> to confirm your date.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Are Num Num's cakes suitable for a Ram Navami vrat or vegetarian diet?</p>
@@ -856,7 +862,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding-top:1.75rem;flex-wrap:wrap;gap:1rem;">
-        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2026 Num Num's Bakery. All rights reserved.</p>
+        <p style="font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:300;color:rgba(255,248,242,0.3);margin:0;">&copy; 2027 Num Num's Bakery. All rights reserved.</p>
         <a href="/privacy-policy" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Privacy Policy</a><a href="/terms" style="font-family:'Jost',sans-serif;font-size:0.78rem;color:rgba(255,248,242,0.3);text-decoration:none;">Terms &amp; Conditions</a>
       </div>
     </div>

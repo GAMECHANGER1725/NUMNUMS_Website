@@ -1,7 +1,7 @@
-SEO/GSC-Analysis — weekly GSC + GA4 analysis output
+SEO/GSC-Analysis — monthly GSC + GA4 analysis output
 ====================================================
 
-Written by the NumNums-SEO-Weekly cloud routine. Machine-readable only —
+Written by the NumNums-SEO-Monthly (formerly -Weekly) cloud routine. Machine-readable only —
 these files are meant to be pasted into a Claude chat, not read for pleasure.
 
 FILES
@@ -15,15 +15,19 @@ history-index.txt             Append-only ledger, one line per run. Lets the
 FAILED-DD-MM-YYYY-...txt      Written instead of an analysis file when the run
                               aborts (e.g. git pull conflict).
 
-DATA SOURCES (Supermetrics MCP, both already authenticated via
-info.numnumsbakery@gmail.com)
+DATA SOURCES (since 2026-09: Google's own APIs via a service account;
+Supermetrics and Windsor.ai are retired for this routine)
 -----------------------------
-Google Search Console   ds_id: GW     account: sc-domain:numnumsbakery.com.au
-Google Analytics 4      ds_id: GAWA   account: 531794710 (Num Nums Bakery)
+Google Search Console   sc-domain:numnumsbakery.com.au
+                        skills/seo-audit/scripts/gsc_query.py
+Google Analytics 4      property 531794710
+                        skills/seo-audit/scripts/ga4_report.py (--days only)
+                        plus direct GA4 Data API v1beta calls for explicit
+                        windows, channels, audience and events
+Credentials             GOOGLE_SA_JSON_B64 env var, decoded to /tmp each run
+                        (outside the repo) and deleted at the end.
 
-Field IDs are NOT hardcoded anywhere. The routine runs field_discovery each
-run and uses only real returned IDs. Never guess a field ID or settings key,
-and never fabricate a metric value — write NO DATA instead.
+Never fabricate a metric value; write NO DATA instead.
 
 WINDOWS CAPTURED EACH RUN
 -------------------------

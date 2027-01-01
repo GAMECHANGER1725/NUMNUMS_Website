@@ -95,6 +95,7 @@ Added by Vaidik, 2026-12-14 (first agent-team run: the unslop + GSAP speed pass)
 - A temp dir outside the repo cannot `@import "tailwindcss"`; put Tailwind scratch files under `node_modules/.cache/`.
 - Never pipe a check through `tail` in an `&&` chain: the pipe returns tail's exit code, so a failing `verify-blog.mjs` let a stale-CSS commit through (2026-12-14). Tailwind scans inline `<script>` text too, so deleting script code can change the inlined CSS.
 - When regex-editing JSX class strings, keep the line's leading whitespace out of the substitution — collapsing double spaces flattened indentation (2026-12-14).
+- In netlify.toml the LATER `[[headers]]` rule wins for the same header: `/style.css` sat above `/*.css` and was served `immutable` for a year, as was `/promo.js` under `/*.js`. Put specific rules after the globs (SEO routine, 2027-01-02).
 
 ## Meta ads — the work lives outside this repo
 Before any Meta/Facebook/Instagram ad work, read
@@ -157,6 +158,7 @@ deployed as the `review/` directory; treat it as an independent subproject, not 
 - **netlify.toml** is the source of truth for redirects, rewrites, and CSP headers — check it before
   assuming a route exists or a third-party script/fetch will work in production (CSP is stricter than
   localhost, see the CSP memory notes below).
+- **Blog heads match the main pages since 2027-01-02** (SEO routine): analytics + pixel load on first interaction or ~5s idle (same loader as `index.html`), fonts are the self-hosted `/fonts/*.woff2` with metric-matched `Jost Fallback`/`Cormorant Fallback` faces (the Google Fonts CSS moved text: CLS 0.11–0.14 on the top posts), no Material Symbols CSS. A new post must copy that head; 4 posts with a non-standard pixel block (afternoon-tea, pooja, vegetarians, naked) still load analytics eagerly.
 - **Blog** (`blog/*.html`, 221 posts on disk 2026-11-20): each post is a standalone file. `blog/index.html` holds the
   card grid with topic filters. A new post must land in three places — `blog/index.html`, `sitemap.xml`,
   `llms.txt` — or `verify-blog.mjs` fails.
@@ -644,6 +646,7 @@ could not see from outside the repo. The research and the parked items are in
   ingredients are used as standard" while another says the opposite; the claim
   is gone (2026-11-01). Say "halal-friendly, ask about ingredients" unless Vaidik
   confirms a certification.
+- **Ratings re-read 2026-12-22 (commit `af9903d`): Riverstone 4.5★ / 95, Harris Park 4.2★ / 682.** The 4.6 / 88 figures below are the 2026-11-21 reading, kept for history; the site uses the new ones.
 - **AggregateRating sits on the Riverstone Bakery node only.** 4.6 is
   Riverstone's Google rating; it was also on the Harris Park node (2026-11-01).
   **Read off both profiles 2026-11-21: Harris Park 4.2★ / 666 reviews,
